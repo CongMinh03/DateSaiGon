@@ -36,6 +36,8 @@ enum PriceUnit {
 model User {
   id            String          @id @default(cuid())
   name          String?
+  username      String?         @unique @db.VarChar(30)
+  passwordHash  String?         @db.VarChar(255)
   email         String?         @unique
   emailVerified DateTime?
   image         String?         @db.Text
@@ -45,8 +47,10 @@ model User {
   favorites     Favorite[]
   plans         DatePlan[] // Legacy storage only; feature removed, no exposed routes.
   reviews       Review[]
+  reviewLikes   ReviewLike[]
   history       RandomHistory[]
   reports       PlaceReport[]
+  lastLoginAt   DateTime?
   createdAt     DateTime        @default(now())
 
   @@map("users")
@@ -134,6 +138,7 @@ model Place {
   verificationStatus VerificationStatus @default(PENDING)
   verifiedAt         DateTime?
   isIllustrative     Boolean            @default(false)
+  imageUrl           String?            @db.VarChar(1500)
   fingerprint        String             @unique @db.VarChar(64)
   activities         PlaceActivity[]
   links              PlaceLink[]
@@ -308,6 +313,7 @@ model AuditLog {
 }
 
 model Review {
+  likes      ReviewLike[]
   id         String   @id @default(cuid())
   userId     String
   placeId    String
@@ -324,4 +330,27 @@ model Review {
   @@unique([userId, placeId])
   @@index([placeId, published, updatedAt])
   @@map("reviews")
+}
+
+model ReviewLike {
+  userId String
+  reviewId String
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  @@id([userId, reviewId])
+  @@index([reviewId])
+  @@map("review_likes")
+}
+
+model SiteVisit {
+  id        String   @id @default(cuid())
+  visitorId String   @db.VarChar(64)
+  userId    String?
+  path      String   @db.VarChar(200)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorId, createdAt])
+  @@map("site_visits")
 }

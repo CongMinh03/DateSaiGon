@@ -1,0 +1,539 @@
+[
+  {
+    "name": "Dim Tu Tac Đông Du",
+    "address": "55 Đông Du, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-trung"
+    ],
+    "sourceUrl": "https://www.dimtutac.com/menu/kitchen/main-dish",
+    "description": "Nhà hàng chuyên ẩm thực Quảng Đông và dim sum.",
+    "slug": "dim-tu-tac-dong-du",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dim Tu Tac Topaz City",
+    "address": "Tòa B2, Topaz City, 39 Cao Lỗ, TP. Hồ Chí Minh",
+    "area": "Quận 8",
+    "activitySlugs": [
+      "an-uong-o-trung"
+    ],
+    "sourceUrl": "https://www.dimtutac.com/menu/kitchen/main-dish",
+    "description": "Nhà hàng chuyên ẩm thực Quảng Đông và dim sum.",
+    "slug": "dim-tu-tac-topaz-city",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dim Tu Tac Saigon Centre",
+    "address": "Tầng 5, Saigon Centre, 65 Lê Lợi, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-trung"
+    ],
+    "sourceUrl": "https://www.dimtutac.com/menu/kitchen/main-dish",
+    "description": "Nhà hàng chuyên ẩm thực Quảng Đông và dim sum.",
+    "slug": "dim-tu-tac-saigon-centre",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dim Tu Tac Estella Place",
+    "address": "Tầng 4, Estella Place, 88 Song Hành, TP. Hồ Chí Minh",
+    "area": "Thành phố Thủ Đức",
+    "activitySlugs": [
+      "an-uong-o-trung"
+    ],
+    "sourceUrl": "https://www.dimtutac.com/menu/kitchen/main-dish",
+    "description": "Nhà hàng chuyên ẩm thực Quảng Đông và dim sum.",
+    "slug": "dim-tu-tac-estella-place",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dim Tu Tac Hùng Vương Plaza",
+    "address": "Tầng 3, Hùng Vương Plaza, 126 Hồng Bàng, TP. Hồ Chí Minh",
+    "area": "Quận 5",
+    "activitySlugs": [
+      "an-uong-o-trung"
+    ],
+    "sourceUrl": "https://www.dimtutac.com/menu/kitchen/main-dish",
+    "description": "Nhà hàng chuyên ẩm thực Quảng Đông và dim sum.",
+    "slug": "dim-tu-tac-hung-vuong-plaza",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dim Tu Tac Cobi Tower",
+    "address": "Tầng 2, Cobi Tower 2, 2-4 Đường số 8, TP. Hồ Chí Minh",
+    "area": "Quận 7",
+    "activitySlugs": [
+      "an-uong-o-trung"
+    ],
+    "sourceUrl": "https://www.dimtutac.com/menu/kitchen/main-dish",
+    "description": "Nhà hàng chuyên ẩm thực Quảng Đông và dim sum.",
+    "slug": "dim-tu-tac-cobi-tower",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Tipsy Art",
+    "address": "6B Nguyễn Cảnh Chân, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "workshop-diy-ve-tranh"
+    ],
+    "sourceUrl": "https://tipsyart.vn/",
+    "description": "Workshop vẽ tranh có người hướng dẫn, phù hợp người mới bắt đầu. Cần chọn lịch và đặt vé trước.",
+    "slug": "tipsy-art",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Golden Lotus Healing Land",
+    "address": "139 Tôn Dật Tiên, TP. Hồ Chí Minh",
+    "area": "Quận 7",
+    "activitySlugs": [
+      "thu-gian-lam-dep-xong-hoi",
+      "thu-gian-lam-dep-massage"
+    ],
+    "sourceUrl": "https://goldenlotus.world/en/branches",
+    "description": "Không gian thư giãn với dịch vụ chăm sóc cơ thể, xông hơi và bồn tắm.",
+    "slug": "golden-lotus-healing-land",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Golden Lotus Healing World Thảo Điền",
+    "address": "16A Đường số 10, Thảo Điền, TP. Hồ Chí Minh",
+    "area": "Thành phố Thủ Đức",
+    "activitySlugs": [
+      "thu-gian-lam-dep-xong-hoi",
+      "thu-gian-lam-dep-massage"
+    ],
+    "sourceUrl": "https://goldenlotus.world/en/branches",
+    "description": "Không gian thư giãn với dịch vụ chăm sóc cơ thể, xông hơi và bồn tắm.",
+    "slug": "golden-lotus-healing-world-thao-dien",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dinh Độc Lập",
+    "address": "135 Nam Kỳ Khởi Nghĩa, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "van-hoa-nghe-thuat-tham-quan-di-tich",
+      "van-hoa-nghe-thuat-tham-quan-kien-truc"
+    ],
+    "sourceUrl": "https://ticket.dinhdoclap.gov.vn/din010",
+    "description": "Di tích lịch sử với các không gian tham quan kiến trúc và trưng bày.",
+    "slug": "dinh-doc-lap",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Công viên Văn hóa Đầm Sen",
+    "address": "3 Hòa Bình, TP. Hồ Chí Minh",
+    "area": "Quận 11",
+    "activitySlugs": [
+      "giai-tri-cong-vien-giai-tri",
+      "giai-tri-thuy-cung"
+    ],
+    "sourceUrl": "https://damsenpark.vn/",
+    "description": "Công viên giải trí có các trò chơi và khu thủy cung. Kiểm tra vé theo khu vực trước khi đến.",
+    "slug": "cong-vien-van-hoa-dam-sen",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Công viên nước Đầm Sen",
+    "address": "3 Hòa Bình, TP. Hồ Chí Minh",
+    "area": "Quận 11",
+    "activitySlugs": [
+      "giai-tri-cong-vien-giai-tri"
+    ],
+    "sourceUrl": "https://booking.damsenwaterpark.com.vn/support/terms-of-service/",
+    "description": "Công viên nước phục vụ các hoạt động vui chơi dưới nước.",
+    "slug": "cong-vien-nuoc-dam-sen",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Silverland Bến Thành",
+    "address": "14-16 Lê Lai, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "staycation-hotel-date"
+    ],
+    "sourceUrl": "https://benthanh.silverlandhotels.com/",
+    "description": "Khách sạn thuộc hệ thống Silverland tại khu vực chợ Bến Thành.",
+    "slug": "silverland-ben-thanh",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Workshop Sài Gòn Quận 6",
+    "address": "68 Kinh Dương Vương, TP. Hồ Chí Minh",
+    "area": "Quận 6",
+    "activitySlugs": [
+      "workshop-diy-ve-tranh",
+      "workshop-diy-lam-nen-thom",
+      "workshop-diy-lam-gom"
+    ],
+    "sourceUrl": "https://workshopsaigon.com/workshop-theo-trend",
+    "description": "Hệ thống tổ chức workshop vẽ, nến và gốm. Cần xác nhận lịch và hoạt động tại từng cơ sở trước khi đăng ký.",
+    "slug": "workshop-sai-gon-quan-6",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Workshop Sài Gòn Tên Lửa",
+    "address": "55 Tên Lửa, TP. Hồ Chí Minh",
+    "area": "Quận Bình Tân",
+    "activitySlugs": [
+      "workshop-diy-ve-tranh",
+      "workshop-diy-lam-nen-thom",
+      "workshop-diy-lam-gom"
+    ],
+    "sourceUrl": "https://workshopsaigon.com/workshop-theo-trend",
+    "description": "Hệ thống tổ chức workshop vẽ, nến và gốm. Cần xác nhận lịch và hoạt động tại từng cơ sở trước khi đăng ký.",
+    "slug": "workshop-sai-gon-ten-lua",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Workshop Sài Gòn Tây Thạnh",
+    "address": "014B Chung cư Tây Thạnh, đường C8, TP. Hồ Chí Minh",
+    "area": "Quận Tân Phú",
+    "activitySlugs": [
+      "workshop-diy-ve-tranh",
+      "workshop-diy-lam-nen-thom",
+      "workshop-diy-lam-gom"
+    ],
+    "sourceUrl": "https://workshopsaigon.com/workshop-theo-trend",
+    "description": "Hệ thống tổ chức workshop vẽ, nến và gốm. Cần xác nhận lịch và hoạt động tại từng cơ sở trước khi đăng ký.",
+    "slug": "workshop-sai-gon-tay-thanh",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Haidilao Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-lau-nuong"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "haidilao-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Manwah Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-lau-nuong"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "manwah-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Kichi Kichi Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-lau-nuong"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "kichi-kichi-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Gogi House Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-lau-nuong"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "gogi-house-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "King BBQ Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-lau-nuong"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "king-bbq-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Dookki Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-han"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "dookki-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Yakiniku Like Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-nhat"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "yakiniku-like-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Hokkaido Sachi Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-nhat"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "hokkaido-sachi-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Som Tum Thái Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-thai"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "som-tum-thai-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Chilli Thái Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-thai"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "chilli-thai-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Cơm Tấm Mộc Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-an-local"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "com-tam-moc-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Highlands Coffee Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "ca-phe-tra-sua-cafe-chill"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "highlands-coffee-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Cộng Cafe Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "ca-phe-tra-sua-cafe-chill"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "cong-cafe-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Koi Thé Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "ca-phe-tra-sua-tra-sua"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "koi-the-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "The Matcha Tokyo Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "ca-phe-tra-sua-matcha"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Gian hàng được đơn vị vận hành Vincom Đồng Khởi liệt kê trên website chính thức. Cần xác nhận vị trí tầng và giờ phục vụ.",
+    "slug": "the-matcha-tokyo-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  }
+]

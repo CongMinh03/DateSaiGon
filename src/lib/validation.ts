@@ -12,13 +12,16 @@ export const safeUrl = z
     );
   }, 'URL phải là HTTPS công khai');
 export const filtersSchema = z.object({
-  q: z.string().max(100).default(''),
+  q: z.string().trim().max(100).transform(v => v.replace(/\s+/g, ' ')).default(''),
   area: z.string().max(100).default(''),
   category: z.string().max(100).default(''),
   activityId: z.string().max(100).optional(),
-  budget: z.coerce.number().int().min(0).max(100000000).optional(),
+  budget: z.preprocess(
+    value => typeof value === 'string' && value.trim() === '' ? undefined : value,
+    z.coerce.number().int().min(0).max(100000000).optional(),
+  ),
   page: z.coerce.number().int().min(1).max(1000).default(1),
-  indoor: z.enum(['true', 'false']).optional(),
+  indoor: z.preprocess(value => value === '' ? undefined : value, z.enum(['true', 'false']).optional()),
   exclude: z.array(z.string().max(100)).max(20).default([]),
   recent: z.array(z.string().max(100)).max(20).default([]),
 });
@@ -37,11 +40,12 @@ export const placeInput = z
     priceUnit: z.enum(['PERSON', 'COUPLE', 'VISIT', 'HOUR', 'NIGHT']),
     durationMinutes: z.number().int().min(15).max(1440),
     activityIds: z.array(z.string().min(1).max(100)).min(1).max(10),
-    sourceUrl: safeUrl,
+    sourceUrl: safeUrl.optional(),
     licenseInformation: z
       .string()
       .max(1000)
       .default('Chờ kiểm tra quyền sử dụng'),
+    imageUrl: safeUrl.nullable().optional(),
     openingHours: z
       .record(
         z.string().regex(/^[0-6]$/),
@@ -58,4 +62,8 @@ export const placeInput = z
     (v) =>
       v.priceMin === null || v.priceMax === null || v.priceMax >= v.priceMin,
     'Khoảng giá không hợp lệ',
+  )
+  .refine(
+    (v) => Boolean(v.sourceUrl || v.imageUrl),
+    'Cần imageUrl hoặc sourceUrl để lưu nguồn dữ liệu',
   );

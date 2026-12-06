@@ -8,7 +8,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/explore',
     '/activities',
     '/random',
-    '/reviews',
     '/about',
   ];
   let places: { slug: string; updatedAt: Date }[] = [];

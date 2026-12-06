@@ -28,6 +28,6 @@ Stream có heartbeat, `no-store/no-transform` và `X-Accel-Buffering: no`. Tự 
 
 Khoảng 1 query/2 giây/stream khi không có thay đổi; khi có thay đổi thêm các query aggregate/list. Thiết kế này phù hợp bản đầu có lưu lượng thấp, chưa load-test đông người. Trước quy mô lớn cần shared pub/sub hoặc dịch vụ realtime chuyên dụng; không dùng MySQL polling per-viewer cho hàng chục nghìn kết nối.
 
-Google OAuth vẫn cần credential thật để người dùng đăng nhập/đăng đánh giá. E2E tạo database session ngắn hạn trong môi trường cục bộ để kiểm tra luồng có quyền, không thêm login bypass vào ứng dụng.
+Người dùng đăng ký tên đăng nhập/mật khẩu tại `/register` để đăng nhập/đăng đánh giá; OAuth đã tạm tắt. E2E tạo database session ngắn hạn trong môi trường cục bộ để kiểm tra luồng có quyền, không thêm login bypass vào ứng dụng.
 
 Tài liệu đối chiếu: [MDN SSE](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events), [Vercel streaming functions](https://vercel.com/docs/functions/streaming-functions).

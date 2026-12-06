@@ -1,11 +1,25 @@
 import { describe, it, expect } from 'vitest';
 import {
   coupleCost,
+  personCost,
   weightedPick,
   distanceKm,
   normalize,
 } from '@/features/engine';
 import { filtersSchema, safeUrl } from '@/lib/validation';
+describe('money for one person', () => {
+  it('never treats unknown price as free', () =>
+    expect(personCost(null, 'PERSON')).toBeNull());
+  it('keeps per-person prices and halves couple packages', () => {
+    expect(personCost(80000, 'PERSON')).toBe(80000);
+    expect(personCost(80000, 'COUPLE')).toBe(40000);
+  });
+  it('rounds hourly bookings up and preserves zero', () => {
+    expect(personCost(100000, 'HOUR', 90)).toBe(200000);
+    expect(personCost(0, 'VISIT')).toBe(0);
+    expect(personCost(400000, 'NIGHT')).toBe(400000);
+  });
+});
 describe('money for two people', () => {
   it('never treats unknown price as free', () =>
     expect(coupleCost(null, 'PERSON')).toBeNull());

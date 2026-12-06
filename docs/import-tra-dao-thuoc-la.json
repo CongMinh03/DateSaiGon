@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Trà Đào Thuốc Lá",
+    "slug": "tra-dao-thuoc-la",
+    "description": "Quán cà phê kết hợp âm nhạc DJ, không gian phù hợp tụ tập, trò chuyện cùng bạn bè và thư giãn vào buổi tối.",
+    "address": "120 Lý Thái Tổ, phường Bàn Cờ, TP. Hồ Chí Minh",
+    "area": "Quận 3",
+    "priceMin": null,
+    "priceMax": 100000,
+    "priceUnit": "PERSON",
+    "durationMinutes": 120,
+    "activityIds": ["cmxc1gu3j000typljg6foi8g3", "cmxc1gu5e0077ypljrw1jnuk6"],
+    "imageUrl": "/uploads/tradao.jpg",
+    "licenseInformation": "Ảnh do người gửi cung cấp; admin cần kiểm tra quyền sử dụng trước khi công khai."
+  }
+]

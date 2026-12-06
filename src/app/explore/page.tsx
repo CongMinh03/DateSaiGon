@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { filtersSchema } from '@/lib/validation';
-import { homeData, listPlaces } from '@/server/catalog';
+import { homeData, listPlaces, userFavoriteIds } from '@/server/catalog';
 import { PlaceCard } from '@/components/place-card';
+import { Pagination } from '@/components/pagination';
+import { PlaceSearchInput } from '@/components/place-search-input';
 export const metadata = { title: 'Khám phá địa điểm' };
 export const dynamic = 'force-dynamic';
 export default async function Explore({
@@ -13,10 +15,16 @@ export default async function Explore({
   const query = await searchParams;
   const parsed = filtersSchema.safeParse(query);
   const filters = parsed.success ? parsed.data : filtersSchema.parse({});
-  const home = await homeData();
-  const data = home.available
-    ? await listPlaces(filters)
-    : { items: [], total: 0, pages: 0, page: 1 };
+  const [home, data, favIds] = await Promise.all([
+    homeData(),
+    listPlaces(filters).catch(() => ({
+      items: [],
+      total: 0,
+      pages: 0,
+      page: 1,
+    })),
+    userFavoriteIds(),
+  ]);
   function pageLink(page: number) {
     const p = new URLSearchParams(query);
     p.set('page', page.toString());
@@ -27,7 +35,7 @@ export default async function Explore({
       <div className="page-title">
         <span className="pill">Một nơi mới, một câu chuyện mới</span>
         <h1>Hẹn nhau ở một góc thật xinh.</h1>
-        <p>Chọn theo sở thích, khu vực và ngân sách của hai đứa.</p>
+        <p>Chọn theo sở thích, khu vực và ngân sách của bạn.</p>
       </div>
       {home.demo && (
         <p className="notice">
@@ -36,15 +44,7 @@ export default async function Explore({
         </p>
       )}
       <form className="filter-form panel" action="/explore">
-        <label className="field">
-          Tìm kiếm
-          <input
-            name="q"
-            defaultValue={filters.q}
-            placeholder="Tên địa điểm, địa chỉ…"
-            maxLength={100}
-          />
-        </label>
+        <PlaceSearchInput defaultValue={filters.q} />
         <label className="field">
           Khu vực
           <select name="area" defaultValue={filters.area}>
@@ -66,7 +66,15 @@ export default async function Explore({
           </select>
         </label>
         <label className="field">
-          Ngân sách / hai người
+          Không gian
+          <select name="indoor" defaultValue={filters.indoor || ''}>
+            <option value="">Tất cả không gian</option>
+            <option value="true">Trong nhà</option>
+            <option value="false">Ngoài trời</option>
+          </select>
+        </label>
+        <label className="field">
+          Ngân sách / 1 người
           <select name="budget" defaultValue={filters.budget?.toString() || ''}>
             <option value="">Chưa giới hạn</option>
             <option value="200000">Đến 200.000đ</option>
@@ -83,9 +91,12 @@ export default async function Explore({
         {data.total} địa điểm phù hợp · Trang {data.page} /{' '}
         {Math.max(1, data.pages)}
       </p>
-      <div className="place-grid">
+      <div
+        key={[filters.q, filters.area, filters.category, filters.indoor, filters.budget].join('|')}
+        className="place-grid place-grid-live"
+      >
         {data.items.map((p) => (
-          <PlaceCard key={p.id} place={p} />
+          <PlaceCard key={p.id} place={p} saved={favIds.has(p.id)} />
         ))}
         {!data.items.length && (
           <div className="empty">
@@ -105,24 +116,7 @@ export default async function Explore({
           </div>
         )}
       </div>
-      <div className="pagination">
-        {data.page > 1 && (
-          <Link
-            className="button button-outline"
-            href={pageLink(data.page - 1)}
-          >
-            Trang trước
-          </Link>
-        )}
-        {data.page < data.pages && (
-          <Link
-            className="button button-outline"
-            href={pageLink(data.page + 1)}
-          >
-            Trang sau
-          </Link>
-        )}
-      </div>
+      <Pagination page={data.page} pages={data.pages} hrefForPage={pageLink} />
     </div>
   );
 }

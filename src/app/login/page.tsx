@@ -1,5 +1,6 @@
+import { redirect } from 'next/navigation';
 import { authEnabled, currentUser } from '@/lib/auth';
-import { LoginButton, LogoutButton } from '@/components/auth-buttons';
+import { AuthForm } from '@/components/auth-form';
 import { Mascot } from '@/components/mascot';
 import Link from 'next/link';
 export const dynamic = 'force-dynamic';
@@ -9,33 +10,18 @@ export const metadata = {
 };
 export default async function Page() {
   const user = await currentUser();
+  if (user) redirect('/profile');
   return (
     <div className="page-shell content-page">
       <div className="panel auth-panel">
         <Mascot small />
-        <h1>
-          {user
-            ? 'Chào ' + (user.name || 'bạn') + '!'
-            : 'Giữ lại những góc hẹn yêu thích.'}
-        </h1>
-        <p>
-          {user
-            ? 'Những cuộc hẹn nhỏ đang chờ hai đứa.'
-            : 'Đăng nhập để lưu địa điểm và chia sẻ đánh giá của mình.'}
-        </p>
-        {user ? (
-          <div className="button-row">
-            <Link className="button button-primary" href="/favorites">
-              Địa điểm đã lưu
-            </Link>
-            <LogoutButton />
-          </div>
-        ) : authEnabled ? (
-          <LoginButton />
+        <h1>Giữ lại những góc hẹn yêu thích.</h1>
+        <p>Đăng nhập để lưu địa điểm yêu thích cho những buổi hẹn sau.</p>
+        {authEnabled ? (
+          <AuthForm />
         ) : (
           <div className="notice">
-            Đăng nhập Google chưa được bật. Quản trị viên cần cấu hình Google
-            OAuth và khóa phiên đăng nhập trước khi sử dụng tài khoản.
+            Đăng nhập chưa sẵn sàng. Vui lòng thử lại sau.
           </div>
         )}
         <p style={{ fontSize: '.75rem', marginTop: 20 }}>

@@ -1,0 +1,189 @@
+[
+  {
+    "name": "Pizza 4P's Bến Thành",
+    "address": "8 Thủ Khoa Huân, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-au"
+    ],
+    "sourceUrl": "https://pizza4ps.com/vn/location/933/",
+    "description": "Nhà hàng pizza thuộc hệ thống Pizza 4P’s. Địa chỉ chi nhánh được công bố trên website chính thức.",
+    "slug": "pizza-4p-s-ben-thanh",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Pizza 4P's Lê Thánh Tôn",
+    "address": "8/15 Lê Thánh Tôn, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "an-uong-o-au"
+    ],
+    "sourceUrl": "https://pizza4ps.com/vn/location/931/",
+    "description": "Nhà hàng pizza thuộc hệ thống Pizza 4P’s. Địa chỉ chi nhánh được công bố trên website chính thức.",
+    "slug": "pizza-4p-s-le-thanh-ton",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Pizza 4P's Hai Bà Trưng",
+    "address": "151A–151B Hai Bà Trưng, TP. Hồ Chí Minh",
+    "area": "Quận 3",
+    "activitySlugs": [
+      "an-uong-o-au"
+    ],
+    "sourceUrl": "https://pizza4ps.com/vn/location/935/",
+    "description": "Nhà hàng pizza thuộc hệ thống Pizza 4P’s. Địa chỉ chi nhánh được công bố trên website chính thức.",
+    "slug": "pizza-4p-s-hai-ba-trung",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Pizza 4P's Estella Place",
+    "address": "Tầng 5, Estella Place, 88 Song Hành, TP. Hồ Chí Minh",
+    "area": "Thành phố Thủ Đức",
+    "activitySlugs": [
+      "an-uong-o-au"
+    ],
+    "sourceUrl": "https://pizza4ps.com/vn/location/938/",
+    "description": "Nhà hàng pizza thuộc hệ thống Pizza 4P’s. Địa chỉ chi nhánh được công bố trên website chính thức.",
+    "slug": "pizza-4p-s-estella-place",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Pizza 4P's SC Vivo City",
+    "address": "Tầng trệt, SC VivoCity, 1058 Nguyễn Văn Linh, TP. Hồ Chí Minh",
+    "area": "Quận 7",
+    "activitySlugs": [
+      "an-uong-o-au"
+    ],
+    "sourceUrl": "https://pizza4ps.com/vn/location/733/",
+    "description": "Nhà hàng pizza thuộc hệ thống Pizza 4P’s. Địa chỉ chi nhánh được công bố trên website chính thức.",
+    "slug": "pizza-4p-s-sc-vivo-city",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Pizza 4P's Aeon Mall Tân Phú",
+    "address": "Tầng trệt, AEON MALL Tân Phú Celadon, 30 Tân Thắng, TP. Hồ Chí Minh",
+    "area": "Quận Tân Phú",
+    "activitySlugs": [
+      "an-uong-o-au"
+    ],
+    "sourceUrl": "https://pizza4ps.com/vn/location/941/",
+    "description": "Nhà hàng pizza thuộc hệ thống Pizza 4P’s. Địa chỉ chi nhánh được công bố trên website chính thức.",
+    "slug": "pizza-4p-s-aeon-mall-tan-phu",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Vincom Center Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "mua-sam-i-mall"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Địa điểm được giới thiệu trên website chính thức của Vincom Center Đồng Khởi. Cần xác nhận giá và giờ hoạt động riêng trước khi đến.",
+    "slug": "vincom-center-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "CGV Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "giai-tri-xem-phim"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Địa điểm được giới thiệu trên website chính thức của Vincom Center Đồng Khởi. Cần xác nhận giá và giờ hoạt động riêng trước khi đến.",
+    "slug": "cgv-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Timezone Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "giai-tri-arcade"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Địa điểm được giới thiệu trên website chính thức của Vincom Center Đồng Khởi. Cần xác nhận giá và giờ hoạt động riêng trước khi đến.",
+    "slug": "timezone-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "Photo Time Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "chup-anh-photobooth"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Địa điểm được giới thiệu trên website chính thức của Vincom Center Đồng Khởi. Cần xác nhận giá và giờ hoạt động riêng trước khi đến.",
+    "slug": "photo-time-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  },
+  {
+    "name": "The New Playground Vincom Đồng Khởi",
+    "address": "Vincom Center Đồng Khởi, 72 Lê Thánh Tôn và 45A Lý Tự Trọng, TP. Hồ Chí Minh",
+    "area": "Quận 1",
+    "activitySlugs": [
+      "mua-sam-local-brand"
+    ],
+    "sourceUrl": "https://vincom.com.vn/vincom-center-dong-khoi/gioi-thieu",
+    "description": "Địa điểm được giới thiệu trên website chính thức của Vincom Center Đồng Khởi. Cần xác nhận giá và giờ hoạt động riêng trước khi đến.",
+    "slug": "the-new-playground-vincom-dong-khoi",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "PERSON",
+    "durationMinutes": 90,
+    "imageUrl": null,
+    "licenseInformation": "Thông tin địa chỉ từ website chính thức; mô tả biên soạn lại. Thời lượng 90 phút là gợi ý. Chưa sử dụng ảnh."
+  }
+]

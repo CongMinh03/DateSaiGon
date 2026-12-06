@@ -33,3 +33,7 @@ Kết quả chi tiết của lần chạy gần nhất nằm ở terminal và `t
 ## Kết quả cuối ngày 06/12/2026
 
 Lint và TypeScript: đạt. Unit: **19/19**. Integration MySQL: đạt. E2E: **14/14**, gồm luồng reviews trên desktop và mobile, mỗi luồng dùng hai browser contexts độc lập. Production build: thành công với các route reviews/SSE và không còn route lịch hẹn. Đây là kết quả local, chưa phải kết quả triển khai Vercel hoặc OAuth provider thật.
+
+## Cập nhật đăng nhập truyền thống
+
+OAuth đã tạm tắt. Kiểm tra local sau thay đổi: 21/21 unit tests, integration MySQL, lint, TypeScript và production build đạt. `tests/e2e/auth.spec.ts`: 2/2 đạt trên Chromium desktop và WebKit mobile, bao gồm đăng ký, xác nhận sai, tên trùng không phân biệt hoa/thường, hash trong DB, Origin khác site, đăng nhập sai/đúng, duy trì phiên, chặn quyền admin và thu hồi phiên khi đăng xuất. Các con số E2E ở mục trước là kết quả lịch sử; không chạy lại toàn bộ suite giao diện trong lần thay đổi auth này.

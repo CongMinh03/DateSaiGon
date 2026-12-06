@@ -20,11 +20,11 @@ export const infoPages: Record<
     ],
   },
   privacy: {
-    title: 'Quyền riêng tư của hai đứa',
+    title: 'Quyền riêng tư của bạn',
     sections: [
       {
         heading: 'Dữ liệu sử dụng',
-        text: 'Khi đăng nhập Google, ứng dụng lưu tên, email và ảnh đại diện phục vụ tài khoản. Địa điểm yêu thích được giữ riêng tư. Khi bạn đồng ý đăng đánh giá, tên hiển thị do bạn chọn, số sao, nội dung và thời gian đánh giá sẽ được công khai. Email và thông tin đăng nhập không xuất hiện trong đánh giá.',
+        text: 'Khi đăng ký, ứng dụng lưu tên đăng nhập và bản hash mật khẩu có salt riêng. Không lưu mật khẩu gốc hoặc mật khẩu xác nhận. Không yêu cầu email hay số điện thoại. Địa điểm yêu thích được giữ riêng tư. Khi bạn đồng ý đăng đánh giá, tên hiển thị do bạn chọn, số sao, nội dung và thời gian đánh giá sẽ được công khai. Email và thông tin đăng nhập không xuất hiện trong đánh giá.',
       },
       {
         heading: 'Vị trí và phiên đăng nhập',

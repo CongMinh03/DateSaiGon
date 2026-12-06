@@ -1,5 +1,5 @@
 'use client';
-import { Share2, Star, Flag } from 'lucide-react';
+import { Share2, Flag } from 'lucide-react';
 import { useState } from 'react';
 export function PlaceActions({ id, name }: { id: string; name: string }) {
   const [message, setMessage] = useState('');
@@ -7,10 +7,6 @@ export function PlaceActions({ id, name }: { id: string; name: string }) {
   return (
     <>
       <div className="button-row" style={{ justifyContent: 'flex-start' }}>
-        <a href="#reviews" className="button button-primary">
-          <Star size={17} />
-          Đánh giá địa điểm
-        </a>
         <button
           className="button button-outline"
           onClick={async () => {

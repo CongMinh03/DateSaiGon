@@ -33,7 +33,7 @@ Hôm nay hai đứa mình đi đâu? Hẹn Đâu Đây? giúp các cặp đôi k
 - [Giới hạn](#giới-hạn-và-việc-còn-lại)
 - [Tài liệu](#tài-liệu)
 
-**Trạng thái:** bản phát triển có luồng end-to-end, đánh giá realtime và database, chưa phải bản production hoàn chỉnh. Không đánh dấu toàn bộ MVP acceptance criteria đã đạt: Google OAuth chưa có thông tin dịch vụ, dữ liệu thật mới có 3 địa điểm và các giới hạn bên dưới còn tồn tại.
+**Trạng thái:** bản phát triển có luồng end-to-end, đánh giá realtime và database, chưa phải bản production hoàn chỉnh. Không đánh dấu toàn bộ MVP acceptance criteria đã đạt: dữ liệu thật mới có 3 địa điểm và các giới hạn bên dưới còn tồn tại.
 
 ## Chạy tại máy
 
@@ -42,7 +42,7 @@ Yêu cầu Node 22.20+, pnpm 10.28.2 và Docker Desktop. Nếu chưa có pnpm, t
 ```sh
 pnpm install --frozen-lockfile
 cp .env.example .env
-# Điền mật khẩu MySQL cục bộ và NEXTAUTH_SECRET ngẫu nhiên của riêng bạn.
+# Điền mật khẩu MySQL cục bộ của riêng bạn.
 docker compose up -d
 pnpm db:generate
 pnpm db:migrate
@@ -69,7 +69,7 @@ Theo yêu cầu cập nhật: **đã gỡ chức năng lên lịch hẹn** (giao
 - Trang chủ responsive với mascot SVG nguyên bản, font Nunito/Be Vietnam Pro tự host, quick filters và mobile navigation.
 - Danh mục/hoạt động lấy từ MySQL; tìm địa điểm, lọc khu vực/ngân sách/danh mục/không gian, phân trang phía server, trang chi tiết, Maps cho địa điểm thật, liên kết nguồn.
 - Random **hoạt động trước**, giảm trọng số hoạt động vừa xuất hiện; sau đó chọn tối đa 5 địa điểm không trùng. Đổi địa điểm giữ hoạt động, xử lý khi hết lựa chọn.
-- Auth.js/NextAuth phiên bản ổn định v4, Google OAuth, database sessions, hết hạn/đăng xuất. Luồng Google thực tế cần credential của bạn. Không triển khai mật khẩu hoặc tài khoản đăng nhập giả.
+- Đăng ký/đăng nhập bằng tên đăng nhập và mật khẩu; hash scrypt có salt riêng, database sessions 7 ngày, hết hạn/đăng xuất. OAuth tạm tắt.
 - Yêu thích và báo cáo sai dữ liệu có kiểm tra phiên trên server.
 - Đánh giá 1–5 sao, nhận xét, tên hiển thị có đồng ý công khai; mỗi tài khoản một đánh giá/địa điểm. Sửa/xóa có ownership và version chống ghi đè. SSE cập nhật danh sách, điểm trung bình và phân bố sao giữa các trình duyệt khoảng 2 giây; có kết nối lại và trạng thái mất mạng. Admin ẩn/khôi phục có audit. Không seed đánh giá hoặc số sao. Xem [realtime](docs/realtime-reviews.md).
 - Admin: thống kê, tạo/sửa/ẩn địa điểm, kiểm duyệt; CRUD danh mục/hoạt động; JSON/CSV import có preview, validation từng dòng, chống trùng, transaction và audit log. Form quản trị hiện dùng JSON editor có schema phía server.
@@ -78,12 +78,14 @@ Theo yêu cầu cập nhật: **đã gỡ chức năng lên lịch hẹn** (giao
 
 ## Xác thực và quản trị
 
-Tạo OAuth web client tại Google Cloud, điền `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_APP_URL`. Callback: `http://localhost:3000/api/auth/callback/google` (production dùng domain HTTPS thật).
+Mở `/register`: chỉ cần tên đăng nhập, mật khẩu và xác nhận mật khẩu. Tên đăng nhập dài 3–30 ký tự (chữ không dấu, số, `_`), không phân biệt hoa/thường. Mật khẩu dài 8–128 ký tự, lưu bằng scrypt (N=32768, r=8, p=3) với salt ngẫu nhiên; không lưu mật khẩu xác nhận. Đăng ký xong đăng nhập tại `/login`. Không cần email hay Google credentials. Chưa có khôi phục mật khẩu vì chưa thu thập email.
 
-Sau khi người dùng đăng nhập Google lần đầu, cấp quyền quản trị bằng công cụ vận hành trong môi trường tin cậy:
+Cookie phiên HttpOnly, SameSite=Lax, Secure ở production; phiên lưu MySQL và bị thu hồi khi đăng xuất. Cấu hình `DATABASE_URL`, `NEXT_PUBLIC_APP_URL` và Upstash khi deploy production.
+
+Sau khi người dùng đăng ký, cấp quyền quản trị bằng công cụ vận hành trong môi trường tin cậy:
 
 ```sh
-pnpm exec tsx scripts/set-admin.ts user@example.com
+pnpm exec tsx scripts/set-admin.ts ten_dang_nhap
 ```
 
 Không có mật khẩu admin mặc định, đăng nhập bypass hoặc API công khai để nâng quyền. Admin đọc/ghi đều kiểm tra quyền ở server.
@@ -101,7 +103,7 @@ pnpm exec playwright install chromium webkit
 pnpm test:e2e
 ```
 
-Integration tests tạo bản ghi/phiên ngẫu nhiên trong DB cục bộ, kiểm tra RBAC, ownership, import, audit và session expiry rồi dọn đúng dữ liệu do test tạo. Không đăng nhập Google và không tuyên bố kiểm tra OAuth nhà cung cấp. E2E chạy Chromium desktop và WebKit mobile. Xem [kiểm thử](docs/testing.md).
+Integration tests tạo bản ghi/phiên ngẫu nhiên trong DB cục bộ, kiểm tra RBAC, ownership, import, audit và session expiry rồi dọn đúng dữ liệu do test tạo. E2E auth kiểm tra đăng ký, đăng nhập sai/đúng, session và đăng xuất. E2E chạy Chromium desktop và WebKit mobile. Xem [kiểm thử](docs/testing.md).
 
 ## Tài liệu
 
@@ -129,7 +131,7 @@ docs/           Kiến trúc, API, bảo mật và vận hành
 
 ## Giới hạn và việc còn lại
 
-- Chưa deploy Vercel hoặc kết nối managed MySQL/Upstash/Google OAuth thật. Build thành công không đồng nghĩa đã deploy.
+- Chưa deploy Vercel hoặc kết nối managed MySQL/Upstash thật. Build thành công không đồng nghĩa đã deploy.
 - Kho dữ liệu thật còn nhỏ, mới có 1 hoạt động với 3 địa điểm; chưa đạt yêu cầu nhiều lựa chọn thật cho mỗi hoạt động.
 - Chưa có Couple Space/LoveMatch/mã mời, huy hiệu, passport, tự động discovery/crawler, ảnh upload, Excel import, map tương tác hoặc lịch sử khám phá riêng.
 - Chưa có mood/time/personalization nâng cao và phân nhóm gợi ý theo gần nhất/trend/hidden gem. Sampling ứng viên hiện dùng cửa sổ 30 bản ghi; cần cải thiện độ đa dạng khi dữ liệu lớn.

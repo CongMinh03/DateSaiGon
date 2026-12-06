@@ -60,7 +60,9 @@ export async function GET(
             }
             return;
           }
-          if (!stopped) timer = setTimeout(tick, 2000);
+          // Ten seconds keeps reviews responsive without querying the database
+          // every two seconds for every connected browser.
+          if (!stopped) timer = setTimeout(tick, 10000);
         };
         void tick();
       },

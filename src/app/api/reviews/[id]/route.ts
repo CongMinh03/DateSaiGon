@@ -7,11 +7,14 @@ import {
   bumpReviewRevision,
 } from '@/server/reviews';
 import { reviewEditInput } from '@/features/reviews/schema';
+import { allowedStrict } from '@/lib/rate-limit';
 export const dynamic = 'force-dynamic';
 type Context = { params: Promise<{ id: string }> };
 export async function PATCH(req: Request, ctx: Context) {
   return handle(async () => {
     const user = await guard(req, 'user');
+    if (!(await allowedStrict(`review-write:${user!.id}`, 20, 15 * 60 * 1000)))
+      throw new ApiError(429, 'Bạn thao tác hơi nhanh. Vui lòng thử lại sau.');
     const { id } = await ctx.params;
     const { version, consent, ...data } = reviewEditInput.parse(
       await body(req, 16384),
@@ -45,6 +48,8 @@ export async function PATCH(req: Request, ctx: Context) {
 export async function DELETE(req: Request, ctx: Context) {
   return handle(async () => {
     const user = await guard(req, 'user');
+    if (!(await allowedStrict(`review-write:${user!.id}`, 20, 15 * 60 * 1000)))
+      throw new ApiError(429, 'Bạn thao tác hơi nhanh. Vui lòng thử lại sau.');
     const { id } = await ctx.params;
     const owned = await db.review.findFirst({
       where: { id, userId: user!.id },

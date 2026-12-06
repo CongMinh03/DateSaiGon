@@ -1,13 +1,17 @@
 import { bumpReviewRevision } from '@/server/reviews';
 import { z } from 'zod';
 import { db } from '@/lib/prisma';
+import { currentUser } from '@/lib/auth';
 import { filtersSchema, placeInput } from '@/lib/validation';
 import { handle, guard, ok, body, ApiError } from '@/server/http';
 import {
   listPlaces,
   randomPlaces,
+  randomTrio,
+  randomDeck,
   publicPlace,
   placeInclude,
+  searchSuggestions,
 } from '@/server/catalog';
 import { importInput, importPlaces, fingerprint } from '@/server/import';
 export const dynamic = 'force-dynamic';
@@ -20,6 +24,18 @@ async function route(req: Request, ctx: Context) {
     if (key === 'health' && method === 'GET') {
       await db.$queryRaw`SELECT 1`;
       return ok({ status: 'ok' });
+    }
+    if (key === 'auth/me' && method === 'GET') {
+      const me = await currentUser();
+      if (!me) return ok({ user: null, favoriteIds: [] });
+      const favs = await db.favorite.findMany({
+        where: { userId: me.id },
+        select: { placeId: true },
+      });
+      return ok({
+        user: { name: me.name, username: me.username, role: me.role },
+        favoriteIds: favs.map((f) => f.placeId),
+      });
     }
     const admin = path[0] === 'admin';
     const privateRoute = ['favorites', 'reports', 'history'].includes(path[0]);
@@ -48,8 +64,10 @@ async function route(req: Request, ctx: Context) {
           take: 12,
         }),
       );
-    if (key === 'places' && method === 'GET')
+    if (key === 'places' && method === 'GET') {
+      if (query.suggest === '1') return ok(await searchSuggestions(query.q || ''));
       return ok(await listPlaces(filtersSchema.parse(query)));
+    }
     if (path[0] === 'places' && path.length === 2 && method === 'GET') {
       const place = await db.place.findFirst({
         where: { ...publicPlace(), OR: [{ id: path[1] }, { slug: path[1] }] },
@@ -76,6 +94,29 @@ async function route(req: Request, ctx: Context) {
       method === 'POST'
     )
       return ok(await randomPlaces(filtersSchema.parse(await body(req))));
+    if (key === 'random/trio' && method === 'POST')
+      return ok(await randomTrio(filtersSchema.parse(await body(req))));
+    if (key === 'random/deck' && method === 'POST')
+      return ok(await randomDeck(filtersSchema.parse(await body(req))));
+    if (key === 'visit' && method === 'POST') {
+      const payload = z
+        .object({
+          visitorId: z.string().min(8).max(64),
+          path: z.string().min(1).max(200),
+        })
+        .parse(await body(req, 1024));
+      if (!payload.path.startsWith('/admin')) {
+        const viewer = await currentUser().catch(() => null);
+        await db.siteVisit.create({
+          data: {
+            visitorId: payload.visitorId,
+            path: payload.path,
+            userId: viewer?.id ?? null,
+          },
+        });
+      }
+      return ok({ recorded: true });
+    }
     if (key === 'favorites' && method === 'GET')
       return ok(
         await db.favorite.findMany({
@@ -149,6 +190,32 @@ async function route(req: Request, ctx: Context) {
         ),
         201,
       );
+    if (key === 'admin/places/verify-all' && method === 'POST') {
+      return ok(
+        await db.$transaction(async (tx) => {
+          const result = await tx.place.updateMany({
+            where: {
+              isIllustrative: false,
+              verificationStatus: { not: 'VERIFIED' },
+              sources: { some: {} },
+            },
+            data: {
+              verificationStatus: 'VERIFIED',
+              verifiedAt: new Date(),
+            },
+          });
+          await tx.auditLog.create({
+            data: {
+              actorId: user!.id,
+              action: 'VERIFY_ALL_PLACES',
+              entityId: 'bulk',
+              metadata: { count: result.count },
+            },
+          });
+          return { verifiedCount: result.count };
+        }),
+      );
+    }
     if (
       path[0] === 'admin' &&
       path[1] === 'places' &&
@@ -210,7 +277,7 @@ async function route(req: Request, ctx: Context) {
       path.length === 3 &&
       method === 'PUT'
     ) {
-      const { activityIds, sourceUrl, licenseInformation, ...data } =
+      const { activityIds, sourceUrl, imageUrl, licenseInformation, ...data } =
         placeInput.parse(await body(req));
       const place = await db.place.findUnique({ where: { id: path[2] } });
       if (!place) throw new ApiError(404, 'Không tìm thấy địa điểm');
@@ -225,6 +292,7 @@ async function route(req: Request, ctx: Context) {
             where: { id: place.id },
             data: {
               ...data,
+              imageUrl: imageUrl || null,
               fingerprint: fingerprint(data.name, data.address),
               verificationStatus: 'PENDING',
               verifiedAt: null,
@@ -237,7 +305,7 @@ async function route(req: Request, ctx: Context) {
               sources: {
                 create: {
                   sourceType: 'ADMIN_EDIT',
-                  sourceUrl,
+                  sourceUrl: sourceUrl || imageUrl!,
                   licenseInformation,
                 },
               },

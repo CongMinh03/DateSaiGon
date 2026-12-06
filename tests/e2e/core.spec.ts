@@ -7,7 +7,7 @@ test('home, filtering and place detail', async ({ page }) => {
   await page
     .getByRole('link', { name: 'Khám phá địa điểm', exact: true })
     .click();
-  await page.getByLabel('Ngân sách / hai người').selectOption('200000');
+  await page.getByLabel('Ngân sách / 1 người').selectOption('200000');
   await page.getByRole('button', { name: 'Tìm kiếm', exact: true }).click();
   await expect(page).toHaveURL(/budget=200000/);
   await expect(page.locator('.place-card').first()).toBeVisible();
@@ -22,7 +22,7 @@ test('random returns one activity and handles exhausted alternatives', async ({
 }) => {
   await page.goto('/random');
   await page
-    .getByRole('button', { name: 'Mở hộp tình yêu', exact: true })
+    .getByRole('button', { name: 'Bồ ơi, đi đâu?', exact: true })
     .click();
   await expect(
     page.locator('.random-result .place-card').first(),

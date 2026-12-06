@@ -15,6 +15,7 @@ export const reviewEditInput = reviewInput.extend({
   version: z.number().int().positive(),
 });
 export type ReviewItem = {
+  _count?: { likes: number };
   id: string;
   authorName: string;
   rating: number;

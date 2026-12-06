@@ -12,7 +12,7 @@ flowchart TD
   Catalog --> Prisma[Prisma ORM]
   Prisma --> MySQL[(MySQL 8.4)]
   Security --> Redis[(Upstash Redis)]
-  Browser --> Auth[Auth.js / Google OAuth]
+  Browser --> Auth[Username / password / DB session]
   Auth --> MySQL
 ```
 
@@ -52,7 +52,7 @@ Tìm kiếm hiện dùng `contains` và pagination 12; chưa FULLTEXT. Random l�
 - `src/server/catalog.ts`: điều kiện công khai, query, random service.
 - `src/server/import.ts`: normalize/dedup, preview, transaction, audit.
 - `src/server/http.ts`: error envelope, bounded body, quyền và rate limit.
-- `src/lib`: Prisma, Auth.js, Zod, Upstash và tiện ích.
+- `src/lib`: Prisma, password/session, Zod, Upstash và tiện ích.
 - `src/components`: UI có tương tác; `src/app`: pages/metadata/API.
 
 Khi mở rộng, tách admin handlers khỏi catch-all route vào module services riêng. Worker discovery tương lai chạy ngoài Vercel; không có crawler ngầm trong request hiện tại.

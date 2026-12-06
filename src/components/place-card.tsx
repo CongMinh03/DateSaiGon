@@ -1,21 +1,24 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Heart,
   MapPin,
-  Clock,
   Coffee,
   Palette,
   Camera,
   Trees,
   Utensils,
   Ticket,
+  Star,
+  Clock,
 } from 'lucide-react';
 import { useState } from 'react';
 import type { PlaceView } from '@/server/catalog';
 import { money } from '@/lib/utils';
-import { coupleCost } from '@/features/engine';
+import { personCost } from '@/features/engine';
+import { useAppSession } from './session-context';
 export const artIcons = {
   cafe: Coffee,
   workshop: Palette,
@@ -24,26 +27,54 @@ export const artIcons = {
   'an-uong': Utensils,
   'giai-tri': Ticket,
 };
+function formatTodayHours(raw: unknown) {
+  if (!raw || typeof raw !== 'object') return null;
+  const record = raw as Record<string, { open?: number; close?: number }>;
+  // Use a fixed Vietnam timezone calculation so server and browser render the
+  // same day around midnight, avoiding hydration mismatches.
+  const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
+  const slot = record[String(vnNow.getUTCDay())] || record['0'];
+  if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
+    return null;
+  const fmt = (value: number) =>
+    `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
+  return `${fmt(slot.open)} – ${fmt(slot.close)}`;
+}
 export function PlaceCard({
   place,
   saved = false,
   onRemoved,
+  accentClass,
 }: {
   place: PlaceView;
   saved?: boolean;
   onRemoved?: () => void;
+  accentClass?: string;
 }) {
   const router = useRouter();
-  const [favorite, setFavorite] = useState(saved);
+  const { favoriteIds, loaded, setFavoriteLocal } = useAppSession();
+  const [override, setOverride] = useState<{
+    base: boolean;
+    value: boolean;
+  } | null>(null);
+  const resolvedSaved = loaded ? favoriteIds.has(place.id) : saved;
+  const favorite =
+    override && override.base === resolvedSaved
+      ? override.value
+      : resolvedSaved;
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [imageVisible, setImageVisible] = useState(Boolean(place.imageUrl));
   const category = place.activities[0]?.activity.category;
   const Icon = artIcons[category?.slug as keyof typeof artIcons] || Coffee;
-  const cost = coupleCost(
+  const cost = personCost(
     place.priceMax,
     place.priceUnit,
     place.durationMinutes,
   );
+  const ratingCount = place.ratingSummary?.count || 0;
+  const averageRating = place.ratingSummary?.average ?? null;
+  const hours = formatTodayHours(place.openingHours);
   async function toggle() {
     setBusy(true);
     try {
@@ -61,7 +92,8 @@ export function PlaceCard({
       }
       const result = await res.json();
       if (!res.ok) throw new Error(result.error);
-      setFavorite(!favorite);
+      setOverride({ base: resolvedSaved, value: !favorite });
+      setFavoriteLocal(place.id, !favorite);
       if (favorite) onRemoved?.();
       setMessage(favorite ? 'Đã bỏ lưu' : 'Đã lưu cho buổi hẹn sau ♡');
     } catch (e) {
@@ -72,13 +104,30 @@ export function PlaceCard({
   }
   return (
     <article className="place-card">
-      <div className={'place-art art-' + (category?.color || 'pink')}>
+      <div
+        className={
+          'place-art ' + (accentClass || 'art-' + (category?.color || 'pink'))
+        }
+      >
+        {place.imageUrl && imageVisible && (
+          <Image
+            fill
+            sizes="(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 380px"
+            unoptimized={!place.imageUrl.startsWith('/')}
+            className="place-photo"
+            src={place.imageUrl}
+            alt={`Ảnh ${place.name}`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImageVisible(false)}
+          />
+        )}
         <Link
           href={'/places/' + place.slug}
           className="art-link"
           aria-label={'Xem ' + place.name}
         >
-          <div className="art-window">
+            <div className={'art-window' + (imageVisible ? ' has-photo' : '')}>
             <Icon size={62} strokeWidth={1.3} />
             <span>{category?.name || 'Một cuộc hẹn mới'}</span>
           </div>
@@ -110,14 +159,22 @@ export function PlaceCard({
           <MapPin size={14} />
           {place.area}
         </p>
+        <div className="place-facts">
+          {averageRating !== null && (
+            <span title={`${averageRating.toFixed(1)}/5 từ ${ratingCount} đánh giá`}>
+              <Star size={14} fill="currentColor" /> {averageRating.toFixed(1)}
+            </span>
+          )}
+          {hours && (
+            <span title="Khung giờ hôm nay">
+              <Clock size={14} /> {hours}
+            </span>
+          )}
+        </div>
         <div className="place-bottom">
           <span>
             {cost === null ? 'Giá chưa cập nhật' : money(cost)}
-            <small> / hai người</small>
-          </span>
-          <span>
-            <Clock size={13} />
-            {place.durationMinutes}p
+            <small> / 1 người</small>
           </span>
         </div>
         {message && (

@@ -11,12 +11,13 @@ import {
   Ticket,
   MapPin,
   Check,
+  ArrowUpRight,
 } from 'lucide-react';
 import { Mascot } from '@/components/mascot';
 import { QuickFilter } from '@/components/quick-filter';
 import { PlaceCard } from '@/components/place-card';
 import { homeData } from '@/server/catalog';
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 const icons: Record<string, typeof Coffee> = {
   cafe: Coffee,
   workshop: Palette,
@@ -32,27 +33,24 @@ export default async function Home() {
       <section className="hero">
         <div className="hero-copy">
           <span className="pill">
-            <span className="tiny-heart">♥</span> Dành cho hai đứa, ở Sài Gòn
+            <span className="tiny-heart">♥</span> Rủ ai cũng vui, ở Sài Gòn
           </span>
           <h1>
-            Hôm nay hai đứa
+            Không biết đi đâu?
             <br />
-            mình <span>đi đâu?</span>
+            <span>Để tụi mình chọn giùm.</span>
             <svg viewBox="0 0 220 14" aria-hidden="true">
               <path d="M3 10Q110-3 217 8" />
             </svg>
           </h1>
           <p>
-            Đừng để buổi hẹn chỉ là “ăn gì cũng được”.
-            <br />
-            Cùng tụi mình tìm một nơi mới, thử một điều hay
-            <br className="desktop-only" /> và gom thêm những kỷ niệm của hai
-            đứa.
+            Ăn gì, uống gì, chơi gì? Chọn khu vực, đặt ngân sách,
+            rồi bốc một chỗ để đi cùng người thương hoặc hội bạn.
           </p>
           <div className="hero-buttons">
             <Link href="/random" className="button button-primary">
               <Gift size={20} />
-              Mở hộp tình yêu
+              Bốc đại một chỗ
             </Link>
             <Link href="/explore" className="button button-outline">
               Khám phá địa điểm
@@ -66,6 +64,7 @@ export default async function Home() {
           </div>
         </div>
         <div className="hero-visual">
+          <div className="hero-aura" aria-hidden="true" />
           <span className="floating-note note-top">
             <Sparkles size={15} /> Hẹn hò, thêm chút bất ngờ!
           </span>
@@ -78,10 +77,50 @@ export default async function Home() {
       </section>
       <div className="page-shell">
         <QuickFilter areas={data.areas} />
+        <section className="section">
+          <div className="section-heading"><div><h2>Chọn chỗ cũng vui mà!</h2><p>Đi một mình, đi hai người hay kéo cả hội — chọn kiểu bạn thích.</p></div></div>
+          <div className="discovery-games">
+            {[
+              [
+                'box',
+                'pastel-rose',
+                '🎁',
+                'Bốc đại một chỗ',
+                'Chọn bộ lọc rồi mở hộp gợi ý bất ngờ.',
+              ],
+              [
+                'trio',
+                'pastel-lavender',
+                '🎴',
+                'Bốc 3 chọn 1',
+                'Cùng gạch bớt lựa chọn để chốt kèo.',
+              ],
+              [
+                'match',
+                'pastel-peach',
+                '💖',
+                'Vuốt để chốt',
+                'Hai người chọn gu, tìm hoạt động cùng thích.',
+              ],
+            ].map(([mode, pastel, icon, title, description]) => (
+              <Link
+                className={'game-card ' + pastel}
+                key={mode}
+                href={'/random?mode=' + mode}
+              >
+                <span className="game-card-icon" aria-hidden="true">
+                  {icon}
+                </span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <strong className="game-card-cta">Chơi ngay →</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
         {!data.available && (
           <div className="notice">
-            Kho địa điểm chưa kết nối. Hãy khởi động MySQL và chạy
-            migration/seed theo README.
+            Chưa tải được địa điểm. Bạn thử tải lại trang sau một chút nhé.
           </div>
         )}
         {data.demo && (
@@ -90,53 +129,6 @@ export default async function Home() {
             minh họa, không dùng để đặt chuyến đi.
           </div>
         )}
-        <section className="section">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">MỖI TÂM TRẠNG, MỘT CUỘC HẸN</span>
-              <h2>
-                Hôm nay mình thích gì nhỉ? <span>✧</span>
-              </h2>
-              <p>Một chút quen thuộc hay một trải nghiệm hoàn toàn mới?</p>
-            </div>
-            <Link href="/activities" className="text-link">
-              Tất cả hoạt động
-            </Link>
-          </div>
-          <div className="category-grid">
-            {data.categories.slice(0, 6).map((c) => {
-              const Icon = icons[c.slug] || Heart;
-              return (
-                <Link
-                  className={'category-card art-' + c.color}
-                  href={'/explore?category=' + c.slug}
-                  key={c.id}
-                >
-                  <span className="category-icon">
-                    <Icon size={33} strokeWidth={1.6} />
-                  </span>
-                  <h3>{c.name}</h3>
-                  <span>{c._count.activities} ý tưởng hẹn hò</span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-        <section className="surprise-strip">
-          <div className="strip-icon">
-            <Gift size={37} />
-          </div>
-          <div>
-            <span className="eyebrow">ĐỂ VŨ TRỤ CHỌN GIÚP</span>
-            <h2>Không cần nghĩ nhiều, cứ yêu thôi.</h2>
-            <p>Mở một hộp quà. Nhận một hoạt động. Bắt đầu một kỷ niệm.</p>
-          </div>
-          <Link href="/random" className="button button-dark">
-            <Sparkles size={17} />
-            Thử vận may nào
-          </Link>
-          <span className="strip-star">✳</span>
-        </section>
         <section className="section">
           <div className="section-heading">
             <div>
@@ -169,25 +161,102 @@ export default async function Home() {
             </div>
           )}
         </section>
-        <section className="community-banner">
-          <div>
-            <span className="eyebrow">
-              TRẢI NGHIỆM CỦA BẠN, GỢI Ý CHO MỌI NGƯỜI
-            </span>
-            <h2>Đi rồi, kể tụi mình nghe nhé.</h2>
-            <p>
-              Một lời nhận xét chân thành giúp cuộc hẹn tiếp theo dễ chọn hơn.
-              <br />
-              Chấm sao và chia sẻ cảm nhận tại địa điểm bạn đã ghé.
-            </p>
-            <Link href="/reviews" className="button button-outline">
-              Khám phá góc đánh giá
+        <section className="section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">MỖI TÂM TRẠNG, MỘT CUỘC HẸN</span>
+              <h2>
+                Hôm nay mình thích gì nhỉ? <span>✧</span>
+              </h2>
+              <p>Một chút quen thuộc hay một trải nghiệm hoàn toàn mới?</p>
+            </div>
+            <Link href="/activities" className="text-link">
+              Tất cả hoạt động
             </Link>
           </div>
-          <div className="review-invitation" aria-hidden="true">
-            <span>♡</span>
-            <strong>Chuyện của những cuộc hẹn</strong>
-            <small>Không tạo đánh giá giả. Không tự thêm lượt sao.</small>
+          <div className="category-grid">
+            {data.categories.slice(0, 6).map((c) => {
+              const Icon = icons[c.slug] || Heart;
+              return (
+                <Link
+                  key={c.id}
+                  className={
+                    'category-card art-' + c.color + ' category-' + c.slug
+                  }
+                  href={'/explore?category=' + c.slug}
+                >
+                  <span className="category-icon">
+                    <Icon size={33} strokeWidth={1.6} />
+                  </span>
+                  <h3>{c.name}</h3>
+                  <span>{c._count.activities} ý tưởng hẹn hò</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+        <section className="outing-board" aria-labelledby="outing-board-title">
+          <div className="outing-board-copy">
+            <span className="outing-stamp">♥ SỔ TAY ĐI CHƠI / 01</span>
+            <h2 id="outing-board-title">
+              Một chiếc kèo
+              <br />
+              <em>đúng lúc.</em>
+            </h2>
+            <p>
+              Không chọn món, chọn hoàn cảnh.
+              <br />
+              Tụi mình lọc sẵn cho bạn rồi nè!
+            </p>
+            <svg
+              className="outing-doodle"
+              viewBox="0 0 120 44"
+              aria-hidden="true"
+            >
+              <path d="M6 34 C 36 8, 72 34, 108 14" />
+              <path d="M96 8 L 111 13 L 103 27" />
+            </svg>
+          </div>
+          <div className="outing-tickets">
+            {[
+              [
+                '01',
+                '💸',
+                'Ví mỏng vẫn vui',
+                'Ngân sách tối đa 200k / 1 người',
+                '/explore?budget=200000',
+              ],
+              [
+                '02',
+                '☂️',
+                'Trú mưa một chút',
+                'Khám phá hoạt động trong nhà ấm áp',
+                '/explore?indoor=true',
+              ],
+              [
+                '03',
+                '🌿',
+                'Muốn ra ngoài hít thở',
+                'Đổi không khí với hoạt động ngoài trời',
+                '/explore?indoor=false',
+              ],
+            ].map(([number, icon, title, subtitle, href]) => (
+              <Link className="outing-ticket" href={href} key={number}>
+                <span className="outing-ticket-icon" aria-hidden="true">
+                  {icon}
+                </span>
+                <span className="outing-ticket-text">
+                  <strong>{title}</strong>
+                  <small>{subtitle}</small>
+                </span>
+                <span className="outing-ticket-end">
+                  <small>{number}</small>
+                  <span className="outing-ticket-arrow" aria-hidden="true">
+                    <ArrowUpRight size={17} strokeWidth={2.6} />
+                  </span>
+                </span>
+              </Link>
+            ))}
           </div>
         </section>
       </div>

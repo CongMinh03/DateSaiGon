@@ -14,11 +14,11 @@
 
 ## Phase 4 — User
 
-Đã có tích hợp Google OAuth bằng Auth.js, database sessions, favorites, report, đánh giá lưu MySQL và realtime SSE. Đã kiểm thử phiên DB; chưa kiểm thử Google sign-in thật. Còn profile/settings, tự xóa tài khoản, lịch sử và chia sẻ riêng.
+Đã chuyển sang đăng ký/đăng nhập username/password với scrypt và database sessions; OAuth tạm tắt. Có favorites, report và API đánh giá lưu MySQL/realtime SSE. Còn profile/settings, tự xóa tài khoản, lịch sử và chia sẻ riêng.
 
 ## Phase 5 — Production
 
-Đã có build, tests, CI, security guards, health, SEO cơ bản, tài liệu deploy. Chưa có Vercel deployment/managed DB/Redis/OAuth thực tế, monitoring, policy vận hành, backup restore, perf/security/accessibility audit.
+Đã có build, tests, CI, security guards, health, SEO cơ bản, tài liệu deploy. Chưa có Vercel deployment/managed DB/Redis thực tế, monitoring, policy vận hành, backup restore, perf/security/accessibility audit.
 
 ## Phase 6 — Advanced
 
@@ -26,7 +26,7 @@ Chưa triển khai Couple Space, LoveMatch, LoveQuest, passport/badges, tự đ�
 
 ## Các đầu vào còn cần
 
-- Google OAuth credentials và domain/callback thực tế.
+- Domain HTTPS và kiểm thử đăng ký/đăng nhập trên môi trường triển khai.
 - Vercel/GitHub project được kết nối; managed MySQL và Upstash của môi trường triển khai.
 - Nguồn dữ liệu đủ quyền sử dụng, người kiểm duyệt và nhiều địa điểm thật cho mỗi hoạt động.
 - Quyết định vận hành: liên hệ hỗ trợ, retention, xóa tài khoản, chủ sở hữu backup/monitoring.

@@ -12,7 +12,7 @@ export default async function Page() {
     <div className="page-shell content-page">
       <div className="page-title">
         <h1>Một chủ đề, nhiều cuộc hẹn.</h1>
-        <p>Những bộ sưu tập địa điểm dành cho thời gian của hai đứa.</p>
+        <p>Những bộ sưu tập địa điểm dành cho thời gian của bạn.</p>
       </div>
       <div className="activity-list">
         {rows.map((c) => (

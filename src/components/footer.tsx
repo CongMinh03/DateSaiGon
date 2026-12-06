@@ -1,6 +1,10 @@
+'use client';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Heart } from 'lucide-react';
 export function Footer() {
+  const path = usePathname();
+  if (path.startsWith('/admin')) return null;
   return (
     <footer className="footer">
       <div>

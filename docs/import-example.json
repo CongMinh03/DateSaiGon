@@ -10,6 +10,7 @@
     "priceUnit": "COUPLE",
     "durationMinutes": 90,
     "activityIds": ["REPLACE_WITH_DATABASE_ACTIVITY_ID"],
+    "imageUrl": "https://example.com/place-photo.jpg",
     "sourceUrl": "https://example.com/replace-with-official-source",
     "licenseInformation": "Ghi rõ nguồn và quyền sử dụng; mẫu này không phải dữ liệu thực"
   }

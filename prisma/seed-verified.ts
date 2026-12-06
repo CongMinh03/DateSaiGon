@@ -8,7 +8,7 @@ const places = [
     slug: 'bao-tang-chung-tich-chien-tranh',
     name: 'Bảo tàng Chứng tích Chiến tranh',
     address: '28 Võ Văn Tần, Phường Xuân Hòa',
-    area: 'Xuân Hòa',
+    area: 'Quận 1',
     priceMin: 60000,
     priceMax: 60000,
     description:
@@ -22,7 +22,7 @@ const places = [
     slug: 'dinh-doc-lap',
     name: 'Dinh Độc Lập',
     address: '135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành',
-    area: 'Bến Thành',
+    area: 'Quận 1',
     priceMin: 40000,
     priceMax: 80000,
     description:
@@ -36,7 +36,7 @@ const places = [
     name: 'Bảo tàng Lịch sử Thành phố Hồ Chí Minh',
     address:
       '2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1 (địa chỉ theo website nguồn)',
-    area: 'Khu vực Quận 1',
+    area: 'Quận 1',
     priceMin: null,
     priceMax: null,
     description:

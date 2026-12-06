@@ -10,7 +10,12 @@ export function ImportPanel() {
   async function send(preview: boolean) {
     setBusy(true);
     try {
-      const rows: unknown = JSON.parse(text);
+      const parsed: unknown = JSON.parse(text);
+      // Accept both a normal JSON array and a copied/pasted nested array.
+      const rows =
+        Array.isArray(parsed) && parsed.length === 1 && Array.isArray(parsed[0])
+          ? parsed[0]
+          : parsed;
       const res = await fetch('/api/admin/import', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -102,6 +107,55 @@ export function ImportPanel() {
     </div>
   );
 }
+export function VerifyAllButton({ pendingCount }: { pendingCount: number }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+
+  return (
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+      <button
+        type="button"
+        className="button button-outline"
+        disabled={busy || pendingCount === 0}
+        onClick={async () => {
+          if (
+            !window.confirm(
+              `Xác minh tất cả ${pendingCount} địa điểm đã có nguồn dữ liệu?`,
+            )
+          )
+            return;
+          setBusy(true);
+          setMessage('');
+          try {
+            const res = await fetch('/api/admin/places/verify-all', {
+              method: 'POST',
+            });
+            const json = await res.json();
+            if (!res.ok) throw new Error(json.error);
+            setMessage(
+              `Đã xác minh ${json.data.verifiedCount} địa điểm thành công.`,
+            );
+            router.refresh();
+          } catch (e) {
+            setMessage(
+              e instanceof Error ? e.message : 'Chưa xác minh tất cả được',
+            );
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        {busy ? 'Đang xác minh…' : `Xác minh tất cả (${pendingCount})`}
+      </button>
+      {message && (
+        <span role="status" className="feedback" style={{ marginTop: 0 }}>
+          {message}
+        </span>
+      )}
+    </div>
+  );
+}
 export function VerifyButton({
   id,
   verified,
@@ -143,6 +197,44 @@ export function VerifyButton({
         {verified ? 'Cần cập nhật' : 'Xác minh'}
       </button>
       <p role="status">{message}</p>
+    </>
+  );
+}
+export function DeletePlaceButton({ id, name }: { id: string; name: string }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  async function remove() {
+    if (!window.confirm(`Ẩn địa điểm “${name}” khỏi website?`)) return;
+    setBusy(true);
+    setMessage('');
+    try {
+      const response = await fetch('/api/admin/places/' + id, {
+        method: 'DELETE',
+      });
+      const result = await response.json();
+      if (!response.ok)
+        throw new Error(result.error || 'Chưa xoá được địa điểm');
+      router.refresh();
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : 'Chưa xoá được địa điểm',
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="button button-danger"
+        onClick={remove}
+        disabled={busy}
+      >
+        {busy ? 'Đang xoá…' : 'Xoá'}
+      </button>
+      {message && <span role="alert">{message}</span>}
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 JSON response thành công `{ "data": ... }`; lỗi `{ "error": "...", "details": [...]? }`. HTTP 400 validation, 401 thiếu/phiên hết hạn, 403 quyền/Origin, 404 không tìm thấy, 409 trùng/quan hệ khóa ngoại, 413 quá dung lượng, 429 rate limit, 503 dịch vụ chưa sẵn sàng. Unsupported HTTP verbs trả 405 từ Next.js; đường dẫn/verb không có handler nghiệp vụ trong catch-all hiện trả 404.
 
-Mutations dùng `Content-Type: application/json` và `Origin` cùng `NEXT_PUBLIC_APP_URL`. Body được đọc stream, chặn quá 128 KB. Auth routes dùng CSRF của Auth.js. Không dùng URL fetch trong import.
+Mutations dùng `Content-Type: application/json` và `Origin` cùng `NEXT_PUBLIC_APP_URL`. Body được đọc stream, chặn quá 128 KB. Auth routes kiểm tra Origin và giới hạn body 4 KB. Không dùng URL fetch trong import.
 
 | API                                                             | Quyền / chức năng                                            |
 | --------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -50,3 +50,10 @@ Chưa có API couple/match/invite/upload, user management hay export tài khoả
 | PATCH /api/admin/reviews/:id       | ADMIN, `{published:false}` để ẩn hoặc true để khôi phục; audit          |
 
 Đánh giá: rating integer 1–5; tên 2–40 ký tự; nội dung 10–2000 ký tự; max body 16 KB. Tất cả được validate lại trên server. `/planner`, `/my-plans` và API lịch trình đã bị gỡ, không còn nhận yêu cầu.
+
+### Tài khoản mật khẩu
+
+- `POST /api/auth/register`: `{username, password, confirmPassword}` → 201; tên trùng 409, dữ liệu sai 400.
+- `POST /api/auth/login`: `{username, password}` → cookie phiên 7 ngày; sai thông tin 401.
+- `POST /api/auth/logout`: thu hồi phiên DB và xóa cookie.
+- OAuth đã tạm tắt. Các API trên dùng Origin cùng site và rate limiting.

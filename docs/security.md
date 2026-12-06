@@ -3,9 +3,9 @@
 ## Đã triển khai
 
 - Zod validate độ dài, enum, số nguyên VND, ngân sách, giờ/ngày, URL và batch. Body stream tối đa 128 KB; max 100 dòng import.
-- Database session Auth.js; tra lại user/role hiện tại trên server; API favorites/reviews dùng userId từ session. Không nhận userId tự khai từ client.
+- Database session với token ngẫu nhiên 256 bit; tra lại user/role hiện tại trên server; API favorites/reviews dùng userId từ session. Không nhận userId tự khai từ client.
 - Admin layouts **và pages** kiểm tra quyền trước đọc; mọi admin API kiểm tra ADMIN. Không có admin bypass, seed mật khẩu hoặc endpoint tự nâng quyền.
-- Origin chính xác cho mutations, Auth.js CSRF cho auth. DB queries Prisma và `$queryRaw` tagged template cố định cho health. Không nối SQL từ người dùng.
+- Origin chính xác cho mutations, kiểm tra Origin cho cả đăng ký/đăng nhập/đăng xuất. DB queries Prisma và `$queryRaw` tagged template cố định cho health. Không nối SQL từ người dùng.
 - React escape text; không dangerouslySetInnerHTML. HTTPS URL nguồn, không tự fetch URL hoặc render HTML nguồn.
 - CSP frame-ancestors/object-src/base-uri, HSTS, nosniff, Referrer-Policy, Permissions-Policy; font tự host.
 - Upstash distributed sliding window production; local Map chỉ development. API fail closed nếu thiếu cấu hình Redis; log lỗi chỉ tên, không stack/connection string trả client.
@@ -17,7 +17,7 @@
 - CSP script-src còn unsafe-inline cho Next.js; cần nonce/strict CSP audit trước phát hành. Header không thay thế XSS testing.
 - Rate-limit theo user/IP trên Vercel; ngoài Vercel production dùng bucket chung bảo thủ. Cần cấu hình trusted proxy khi self-host, không tin header client tự gửi.
 - Role MODERATOR/CONTRIBUTOR chưa có action matrix riêng. Session revoke UI và xóa toàn bộ tài khoản chưa có.
-- OAuth nhà cung cấp chưa chạy do thiếu credential; DB session tests không thay thế OAuth end-to-end.
+- OAuth tạm tắt. Mật khẩu hash scrypt N=32768/r=8/p=3, salt ngẫu nhiên 16 byte; so sánh timing-safe. Không trả hash qua session/API. Chưa có khôi phục mật khẩu hoặc email.
 - Chưa có signed image upload, MIME/content checks hoặc crawler. Không tuyên bố đã test các bề mặt chưa tồn tại.
 - URL validation giảm protocol/userinfo/private-literal rủi ro nhưng không phải DNS-aware SSRF defense. Phải bổ sung trước bất kỳ tính năng fetch URL nào.
 - Chưa audit dependency CVE đầy đủ, pentest độc lập, load/DoS test, backup restore drill hoặc accessibility audit WCAG AA toàn diện.

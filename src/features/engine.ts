@@ -1,4 +1,13 @@
 export type PriceUnit = 'PERSON' | 'COUPLE' | 'VISIT' | 'HOUR' | 'NIGHT';
+export function personCost(
+  price: number | null,
+  unit: PriceUnit,
+  duration = 60,
+): number | null {
+  if (price === null) return null;
+  if (unit === 'COUPLE') return Math.ceil(price / 2);
+  return price * (unit === 'HOUR' ? Math.ceil(duration / 60) : 1);
+}
 export function coupleCost(
   price: number | null,
   unit: PriceUnit,

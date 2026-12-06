@@ -8,9 +8,16 @@ export function fingerprint(name: string, address: string) {
     .update(normalize(name) + ':' + normalize(address))
     .digest('hex');
 }
+const importRows = z.preprocess(
+  (value) =>
+    Array.isArray(value) && value.length === 1 && Array.isArray(value[0])
+      ? value[0]
+      : value,
+  z.array(z.unknown()).min(1).max(100),
+);
 export const importInput = z.object({
   preview: z.boolean().default(true),
-  rows: z.array(z.unknown()).min(1).max(100),
+  rows: importRows,
 });
 export async function importPlaces(
   input: z.infer<typeof importInput>,
@@ -53,10 +60,12 @@ export async function importPlaces(
     return { committed: false, rows, valid: valid.length };
   const job = await db.$transaction(async (tx) => {
     for (const row of valid) {
-      const { activityIds, sourceUrl, licenseInformation, ...data } = row.data!;
+      const { activityIds, sourceUrl, imageUrl, licenseInformation, ...data } =
+        row.data!;
       await tx.place.create({
         data: {
           ...data,
+          imageUrl: imageUrl || null,
           fingerprint: row.key!,
           activities: {
             create: [...new Set(activityIds)].map((activityId) => ({
@@ -66,7 +75,7 @@ export async function importPlaces(
           sources: {
             create: {
               sourceType: 'MANUAL_IMPORT',
-              sourceUrl,
+              sourceUrl: sourceUrl || imageUrl!,
               licenseInformation,
             },
           },

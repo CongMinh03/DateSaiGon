@@ -1,15 +1,18 @@
 import { db } from '@/lib/prisma';
-import { publicPlace, placeInclude } from '@/server/catalog';
+import { publicPlace, placeInclude, userFavoriteIds } from '@/server/catalog';
 import { PlaceCard } from '@/components/place-card';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Địa điểm được yêu thích' };
 export default async function Page() {
-  const places = await db.place.findMany({
-    where: { ...publicPlace(), favorites: { some: {} } },
-    include: placeInclude,
-    orderBy: { favorites: { _count: 'desc' } },
-    take: 12,
-  });
+  const [places, favIds] = await Promise.all([
+    db.place.findMany({
+      where: { ...publicPlace(), favorites: { some: {} } },
+      include: placeInclude,
+      orderBy: { favorites: { _count: 'desc' } },
+      take: 12,
+    }),
+    userFavoriteIds(),
+  ]);
   return (
     <div className="page-shell content-page">
       <div className="page-title">
@@ -19,7 +22,7 @@ export default async function Page() {
       </div>
       <div className="place-grid">
         {places.map((p) => (
-          <PlaceCard key={p.id} place={p} />
+          <PlaceCard key={p.id} place={p} saved={favIds.has(p.id)} />
         ))}
         {!places.length && (
           <div className="empty">

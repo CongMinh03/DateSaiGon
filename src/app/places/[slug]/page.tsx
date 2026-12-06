@@ -1,6 +1,3 @@
-import { Reviews } from '@/components/reviews';
-import { currentUser } from '@/lib/auth';
-import { reviewSnapshot, reviewSelect } from '@/server/reviews';
 import { notFound } from 'next/navigation';
 import { MapPin, Clock, Wallet, ExternalLink } from 'lucide-react';
 import { db } from '@/lib/prisma';
@@ -8,6 +5,7 @@ import { publicPlace, placeInclude, estimatedCost } from '@/server/catalog';
 import { money } from '@/lib/utils';
 import { Mascot } from '@/components/mascot';
 import { PlaceActions } from '@/components/place-actions';
+import { PlaceReviews } from '@/components/place-reviews';
 export const dynamic = 'force-dynamic';
 export async function generateMetadata({
   params,
@@ -24,6 +22,38 @@ export async function generateMetadata({
     robots: place?.isIllustrative ? { index: false, follow: false } : undefined,
   };
 }
+function fmtTime(mins: number) {
+  const h = Math.floor(mins / 60)
+    .toString()
+    .padStart(2, '0');
+  const m = (mins % 60).toString().padStart(2, '0');
+  return `${h}:${m}`;
+}
+function getOpeningInfo(raw: unknown) {
+  if (!raw || typeof raw !== 'object') return null;
+  const record = raw as Record<string, { open?: number; close?: number }>;
+  const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
+  const day = String(vnNow.getUTCDay());
+  const slot = record[day] || record['0'];
+  if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
+    return null;
+  const nowMin = vnNow.getUTCHours() * 60 + vnNow.getUTCMinutes();
+  const isOpen = nowMin >= slot.open && nowMin < slot.close;
+  const closingSoon = isOpen && slot.close - nowMin <= 45;
+  return {
+    range: `${fmtTime(slot.open)} – ${fmtTime(slot.close)}`,
+    status: closingSoon
+      ? ('closing' as const)
+      : isOpen
+        ? ('open' as const)
+        : ('closed' as const),
+    label: closingSoon
+      ? 'Sắp đóng cửa'
+      : isOpen
+        ? 'Đang mở cửa'
+        : 'Đã đóng cửa',
+  };
+}
 export default async function Page({
   params,
 }: {
@@ -36,16 +66,7 @@ export default async function Page({
   });
   if (!p) notFound();
   const cost = estimatedCost(p);
-  const user = await currentUser();
-  const [snapshot, mine] = await Promise.all([
-    reviewSnapshot(p.id),
-    user
-      ? db.review.findUnique({
-          where: { userId_placeId: { userId: user.id, placeId: p.id } },
-          select: reviewSelect,
-        })
-      : null,
-  ]);
+  const hours = getOpeningInfo(p.openingHours);
   return (
     <div className="page-shell content-page" style={{ paddingTop: 40 }}>
       {p.isIllustrative && (
@@ -56,7 +77,15 @@ export default async function Page({
       )}
       <div className="detail-grid">
         <div className="detail-art">
-          <Mascot />
+          {p.imageUrl ? (
+            <img
+              className="detail-photo"
+              src={p.imageUrl}
+              alt={`Ảnh ${p.name}`}
+            />
+          ) : (
+            <Mascot />
+          )}
         </div>
         <div className="detail-copy">
           <span className="pill">
@@ -67,17 +96,28 @@ export default async function Page({
           <div className="detail-meta">
             <p>
               <MapPin size={20} />
-              {p.address}, {p.area}
+              <span>
+                {p.address}, {p.area}
+              </span>
             </p>
             <p>
               <Wallet size={20} />
               {cost === null
                 ? 'Chi phí chưa cập nhật'
-                : `${money(cost)} / hai người (ước tính)`}
+                : `${money(cost)} / 1 người (ước tính)`}
             </p>
             <p>
               <Clock size={20} />
-              {p.durationMinutes} phút (thời lượng gợi ý)
+              {hours ? (
+                <>
+                  Giờ mở cửa hôm nay: {hours.range}
+                  <span className={'status-badge ' + hours.status}>
+                    {hours.label}
+                  </span>
+                </>
+              ) : (
+                'Giờ mở cửa chưa cập nhật'
+              )}
             </p>
           </div>
           <div className="button-row" style={{ justifyContent: 'flex-start' }}>
@@ -116,21 +156,7 @@ export default async function Page({
           <PlaceActions id={p.id} name={p.name} />
         </div>
       </div>
-      <Reviews
-        placeId={p.id}
-        initial={snapshot}
-        mine={
-          mine
-            ? {
-                ...mine,
-                createdAt: mine.createdAt.toISOString(),
-                updatedAt: mine.updatedAt.toISOString(),
-              }
-            : null
-        }
-        signedIn={Boolean(user)}
-        illustrative={p.isIllustrative}
-      />
+      <PlaceReviews placeId={p.id} />
       <div className="source-list">
         <h2 style={{ fontSize: '1.2rem', marginBottom: 14 }}>
           Thông tin & nguồn dữ liệu

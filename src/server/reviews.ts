@@ -4,6 +4,7 @@ import { publicPlace } from './catalog';
 import { ApiError } from './http';
 import type { ReviewSnapshot } from '@/features/reviews/schema';
 export const reviewSelect = {
+  _count: { select: { likes: true } },
   id: true,
   authorName: true,
   rating: true,

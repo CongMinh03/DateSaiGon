@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { db } from '@/lib/prisma';
+import { ActivityIcon } from '@/components/activity-icon';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Ý tưởng hẹn hò' };
 export default async function Page() {
@@ -11,8 +12,8 @@ export default async function Page() {
     <div className="page-shell content-page">
       <div className="page-title">
         <span className="pill">Làm điều gì đó cùng nhau</span>
-        <h1>Một cuộc hẹn không chỉ là đi ăn.</h1>
-        <p>Chọn một hoạt động, rồi tìm nơi phù hợp với hai đứa.</p>
+        <h1 className="single-line-title">Một cuộc hẹn không chỉ là đi ăn.</h1>
+        <p>Chọn một hoạt động, rồi tìm nơi phù hợp với bạn.</p>
       </div>
       <div className="activity-list">
         {categories.map((c) => (
@@ -20,6 +21,7 @@ export default async function Page() {
             <h2>{c.name}</h2>
             {c.activities.map((a) => (
               <Link key={a.id} href={'/activities/' + a.slug}>
+                <ActivityIcon name={a.name} categorySlug={c.slug} />
                 {a.name}
               </Link>
             ))}
