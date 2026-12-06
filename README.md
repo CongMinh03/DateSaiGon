@@ -1,6 +1,6 @@
 # Hẹn Đâu Đây? 💞
 
-> **DateQuest** — tìm một cuộc hẹn vừa vặn cho hai đứa, rồi kể lại trải nghiệm của mình.
+> **DateSaiGon** — tìm một cuộc hẹn vừa vặn cho hai đứa, rồi kể lại trải nghiệm của mình.
 
 <p align="center">
   <img src="public/illustrations/couple.svg" alt="Thỏ Hồng và Gấu Kem mở hộp quà tình yêu" width="420" />
