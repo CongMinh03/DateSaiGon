@@ -1,0 +1,54 @@
+name: Verify
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: datequest
+          MYSQL_USER: datequest
+          MYSQL_PASSWORD: ci_disposable_only
+          MYSQL_ROOT_PASSWORD: ci_disposable_root_only
+        ports:
+          - 3307:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DATABASE_URL: mysql://datequest:ci_disposable_only@127.0.0.1:3307/datequest
+      DEMO_MODE: 'true'
+      NEXTAUTH_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: echo "NEXTAUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate && pnpm db:migrate && pnpm db:seed
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm build
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm dev > /tmp/datequest-dev.log 2>&1 &
+      - run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail http://localhost:3000/api/health; then break; fi
+            sleep 2
+          done
+          pnpm test:integration
+          pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-failures
+          path: test-results/

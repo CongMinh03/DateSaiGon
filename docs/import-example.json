@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Thay bằng tên địa điểm đã có nguồn",
+    "slug": "thay-bang-slug-duy-nhat",
+    "description": "Viết mô tả ngắn từ dữ kiện đã kiểm tra, không sao chép bài viết.",
+    "address": "Thay bằng địa chỉ từ nguồn chính thức",
+    "area": "Thay bằng khu vực",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "COUPLE",
+    "durationMinutes": 90,
+    "activityIds": ["REPLACE_WITH_DATABASE_ACTIVITY_ID"],
+    "sourceUrl": "https://example.com/replace-with-official-source",
+    "licenseInformation": "Ghi rõ nguồn và quyền sử dụng; mẫu này không phải dữ liệu thực"
+  }
+]

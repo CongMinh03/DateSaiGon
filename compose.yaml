@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - '127.0.0.1:3307:3306'
+    environment:
+      MYSQL_DATABASE: datequest
+      MYSQL_USER: datequest
+      MYSQL_PASSWORD: ${LOCAL_MYSQL_PASSWORD:?Set LOCAL_MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${LOCAL_MYSQL_ROOT_PASSWORD:?Set LOCAL_MYSQL_ROOT_PASSWORD in .env}
+    command:
+      [
+        '--character-set-server=utf8mb4',
+        '--collation-server=utf8mb4_unicode_ci',
+      ]
+    volumes:
+      - datequest_mysql:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  datequest_mysql:

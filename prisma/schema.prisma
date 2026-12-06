@@ -1,0 +1,327 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  CONTRIBUTOR
+  MODERATOR
+  ADMIN
+}
+
+enum PlaceStatus {
+  ACTIVE
+  CLOSED
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  NEEDS_UPDATE
+}
+
+enum PriceUnit {
+  PERSON
+  COUPLE
+  VISIT
+  HOUR
+  NIGHT
+}
+
+model User {
+  id            String          @id @default(cuid())
+  name          String?
+  email         String?         @unique
+  emailVerified DateTime?
+  image         String?         @db.Text
+  role          Role            @default(USER)
+  accounts      Account[]
+  sessions      Session[]
+  favorites     Favorite[]
+  plans         DatePlan[] // Legacy storage only; feature removed, no exposed routes.
+  reviews       Review[]
+  history       RandomHistory[]
+  reports       PlaceReport[]
+  createdAt     DateTime        @default(now())
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model Category {
+  id         String     @id @default(cuid())
+  name       String     @db.VarChar(100)
+  slug       String     @unique
+  icon       String     @default("heart")
+  color      String     @default("pink")
+  activities Activity[]
+
+  @@map("categories")
+}
+
+model Activity {
+  id          String          @id @default(cuid())
+  name        String          @db.VarChar(100)
+  slug        String          @unique
+  description String          @db.Text
+  categoryId  String
+  indoor      Boolean         @default(true)
+  category    Category        @relation(fields: [categoryId], references: [id])
+  places      PlaceActivity[]
+
+  @@index([categoryId])
+  @@map("activities")
+}
+
+model Place {
+  id                 String             @id @default(cuid())
+  name               String             @db.VarChar(150)
+  slug               String             @unique
+  description        String             @db.Text
+  address            String             @db.VarChar(250)
+  city               String             @default("TP. Hồ Chí Minh")
+  area               String             @db.VarChar(100)
+  latitude           Float?
+  longitude          Float?
+  priceMin           Int?
+  priceMax           Int?
+  priceUnit          PriceUnit          @default(COUPLE)
+  durationMinutes    Int                @default(90)
+  openingHours       Json?
+  status             PlaceStatus        @default(ACTIVE)
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedAt         DateTime?
+  isIllustrative     Boolean            @default(false)
+  fingerprint        String             @unique @db.VarChar(64)
+  activities         PlaceActivity[]
+  links              PlaceLink[]
+  sources            PlaceSource[]
+  favorites          Favorite[]
+  collectionPlaces   CollectionPlace[]
+  reports            PlaceReport[]
+  planItems          DatePlanItem[] // Legacy storage only.
+  reviews            Review[]
+  reviewVersion      Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([city, area, status, verificationStatus])
+  @@index([status, verificationStatus, isIllustrative, createdAt])
+  @@index([priceMin, priceMax])
+  @@map("places")
+}
+
+model PlaceActivity {
+  id              String     @id @default(cuid())
+  placeId         String
+  activityId      String
+  priceMin        Int?
+  priceMax        Int?
+  priceUnit       PriceUnit?
+  durationMinutes Int?
+  bookingRequired Boolean    @default(false)
+  place           Place      @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  activity        Activity   @relation(fields: [activityId], references: [id])
+
+  @@unique([placeId, activityId])
+  @@index([activityId, placeId])
+  @@map("place_activities")
+}
+
+model PlaceLink {
+  id         String    @id @default(cuid())
+  placeId    String
+  platform   String    @db.VarChar(30)
+  url        String    @db.VarChar(1500)
+  isOfficial Boolean   @default(false)
+  verifiedAt DateTime?
+  place      Place     @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@index([placeId])
+  @@map("place_links")
+}
+
+model PlaceSource {
+  id                 String    @id @default(cuid())
+  placeId            String
+  sourceType         String
+  sourceUrl          String    @db.VarChar(1500)
+  externalId         String?
+  licenseInformation String?   @db.Text
+  lastCheckedAt      DateTime?
+  createdAt          DateTime  @default(now())
+  place              Place     @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@index([placeId])
+  @@map("place_sources")
+}
+
+model Collection {
+  id          String            @id @default(cuid())
+  name        String
+  slug        String            @unique
+  description String            @db.Text
+  places      CollectionPlace[]
+
+  @@map("collections")
+}
+
+model CollectionPlace {
+  collectionId String
+  placeId      String
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  place        Place      @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, placeId])
+  @@index([placeId])
+  @@map("collection_places")
+}
+
+model Favorite {
+  userId    String
+  placeId   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, placeId])
+  @@index([placeId])
+  @@map("favorites")
+}
+
+model RandomHistory {
+  id         String   @id @default(cuid())
+  userId     String
+  activityId String
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("random_history")
+}
+
+model DatePlan {
+  id        String         @id @default(cuid())
+  userId    String
+  title     String
+  date      String
+  budget    Int
+  items     DatePlanItem[]
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now())
+
+  @@index([userId, createdAt])
+  @@map("date_plans")
+}
+
+model DatePlanItem {
+  id            String   @id @default(cuid())
+  planId        String
+  placeId       String
+  startMinute   Int
+  endMinute     Int
+  estimatedCost Int
+  plan          DatePlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  place         Place    @relation(fields: [placeId], references: [id])
+
+  @@index([planId])
+  @@index([placeId])
+  @@map("date_plan_items")
+}
+
+model PlaceReport {
+  id        String   @id @default(cuid())
+  userId    String
+  placeId   String
+  reason    String   @db.VarChar(1000)
+  resolved  Boolean  @default(false)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([resolved, createdAt])
+  @@map("place_reports")
+}
+
+model ImportJob {
+  id        String   @id @default(cuid())
+  actorId   String
+  count     Int
+  status    String
+  createdAt DateTime @default(now())
+
+  @@map("import_jobs")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  entityId  String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  userId     String
+  placeId    String
+  authorName String   @db.VarChar(40)
+  rating     Int
+  content    String   @db.VarChar(2000)
+  published  Boolean  @default(true)
+  version    Int      @default(1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place      Place    @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, placeId])
+  @@index([placeId, published, updatedAt])
+  @@map("reviews")
+}
