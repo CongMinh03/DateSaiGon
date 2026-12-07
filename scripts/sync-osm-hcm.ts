@@ -11,14 +11,22 @@ const OVERPASS_SERVERS = [
   process.env.OVERPASS_URL,
   'https://overpass-api.de/api/interpreter',
   'https://overpass.kumi.systems/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
   'https://overpass.nchc.org.tw/api/interpreter',
 ].filter((value): value is string => Boolean(value));
-const boxes = [
-  [10.35, 106.3, 10.65, 106.65],
-  [10.35, 106.65, 10.65, 107.1],
-  [10.65, 106.3, 11.05, 106.65],
-  [10.65, 106.65, 11.05, 107.1],
-] as const;
+// Smaller cells keep Overpass queries responsive and allow a failed cell to
+// be retried without losing the rest of the city.
+const boxes: number[][] = [];
+for (let lat = 10.35; lat < 10.95; lat += 0.2) {
+  for (let lon = 106.3; lon < 107; lon += 0.2) {
+    boxes.push([
+      Number(lat.toFixed(2)),
+      Number(lon.toFixed(2)),
+      Number(Math.min(lat + 0.2, 10.95).toFixed(2)),
+      Number(Math.min(lon + 0.2, 107).toFixed(2)),
+    ]);
+  }
+}
 
 const tags = [
   'amenity~"^(cafe|restaurant|fast_food|cinema|theatre|pub|bar|photo_booth)$"',
@@ -165,10 +173,18 @@ async function fetchBox(box: readonly number[]) {
       const response = await fetch(
         `${server}?data=${encodeURIComponent(query)}`,
         {
-          headers: { 'User-Agent': 'DateQuest-OSM-Sync/1.0' },
-          signal: AbortSignal.timeout(12000),
+          headers: {
+            'User-Agent':
+              'DateQuest-OSM-Sync/1.0 (https://github.com/CongMinh03/DateSaiGon)',
+          },
+          signal: AbortSignal.timeout(60000),
         },
       );
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('json')) {
+        lastError = `${server} returned non-JSON response`;
+        continue;
+      }
       if (!response.ok) {
         lastError = `${server} ${response.status}`;
         continue;
@@ -205,6 +221,7 @@ async function main() {
     let data: SyncData;
     try {
       data = await fetchBox(box);
+      console.log(`OSM cell ${box.join(',')}: ${data.elements.length} elements`);
     } catch (error) {
       console.error(String(error));
       continue;
