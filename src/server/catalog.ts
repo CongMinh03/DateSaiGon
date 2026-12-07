@@ -267,7 +267,7 @@ export async function userFavoriteIds(): Promise<Set<string>> {
 }
 export async function homeData() {
   try {
-    const [categories, places, areas] = await Promise.all([
+    const [categories, places] = await Promise.all([
       db.category.findMany({
         include: { _count: { select: { activities: true } } },
         orderBy: { name: 'asc' },
@@ -278,27 +278,11 @@ export async function homeData() {
         take: 6,
         orderBy: { updatedAt: 'desc' },
       }),
-      db.place.findMany({
-        where: publicPlace(),
-        select: { area: true },
-        distinct: ['area'],
-        take: 100,
-      }),
     ]);
     return {
       categories,
       places: await withRatings(places),
-      areas: [
-        ...legacyDistricts,
-        ...areas
-          .map((v) => v.area)
-          .filter(
-            (area) =>
-              !legacyDistricts.includes(
-                area as (typeof legacyDistricts)[number],
-              ),
-          ),
-      ],
+      areas: [...legacyDistricts],
       available: true,
       demo: demoMode,
     };
