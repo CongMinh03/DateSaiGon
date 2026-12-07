@@ -159,6 +159,14 @@ function activitySlugs(tags: Record<string, string>) {
   };
   return [...new Set(Object.entries(tags).map(([key, value]) => mapping[`${key}:${value}`]).filter(Boolean))];
 }
+function publicImageUrl(tags: Record<string, string>) {
+  const direct = tags.image || tags.thumbnail || tags['image:0'];
+  if (direct?.startsWith('https://')) return direct.slice(0, 1500);
+  const commons = tags.wikimedia_commons || tags['wikimedia_commons:0'];
+  if (commons?.startsWith('File:'))
+    return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(commons.slice(5))}`;
+  return null;
+}
 async function fetchBox(box: readonly number[]) {
   const selector = tags
     .map((tag) => {
@@ -251,6 +259,12 @@ async function main() {
         select: { id: true },
       });
       if (existing) {
+        const imageUrl = publicImageUrl(t);
+        if (imageUrl)
+          await db.place.updateMany({
+            where: { id: existing.id, imageUrl: null },
+            data: { imageUrl },
+          });
         skipped++;
         continue;
       }
@@ -271,6 +285,7 @@ async function main() {
           status: 'ACTIVE',
           verificationStatus: 'PENDING',
           isIllustrative: false,
+          imageUrl: publicImageUrl(t),
           fingerprint: key,
           activities: {
             create: activityIds.map((activityId: string) => ({ activityId })),
