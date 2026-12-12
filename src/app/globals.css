@@ -1284,6 +1284,30 @@ select.control:focus {
   font-size: 0.72rem;
   font-weight: 600;
 }
+.admin-hours-row {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  flex-basis: 100%;
+}
+.admin-hours-row .field {
+  flex: 0 1 240px;
+}
+.admin-hours-row > small {
+  padding-bottom: 13px;
+}
+@media (max-width: 760px) {
+  .admin-hours-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .admin-hours-row .field {
+    flex-basis: auto;
+  }
+  .admin-hours-row > small {
+    padding-bottom: 0;
+  }
+}
 .empty {
   text-align: center;
   padding: 50px 22px;
