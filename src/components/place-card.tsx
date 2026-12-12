@@ -36,6 +36,7 @@ function formatTodayHours(raw: unknown) {
   const slot = record[String(vnNow.getUTCDay())] || record['0'];
   if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
     return null;
+  if (slot.open === 0 && slot.close === 1440) return 'Mở cửa 24 giờ';
   const fmt = (value: number) => {
     const normalized = value % 1440;
     return `${String(Math.floor(normalized / 60)).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}`;

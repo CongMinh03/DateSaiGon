@@ -54,6 +54,7 @@ export function PlaceEditor({
   const router = useRouter();
   const [draft, setDraft] = useState<PlaceDraft>(initial);
   const initialSlot = firstOpeningSlot(initial.openingHours);
+  const [allDay, setAllDay] = useState(initialSlot.open === '00:00' && initialSlot.close === '24:00');
   const [price, setPrice] = useState<number | null>(initial.priceMax ?? initial.priceMin ?? null);
   const [openTime, setOpenTime] = useState(initialSlot.open);
   const [closeTime, setCloseTime] = useState(initialSlot.close);
@@ -67,16 +68,18 @@ export function PlaceEditor({
     setBusy(true);
     setMessage('');
     try {
-      if ((openTime && !closeTime) || (!openTime && closeTime))
+      if (!allDay && (openTime && !closeTime) || (!allDay && (!openTime && closeTime)))
         throw new Error('Hãy chọn đủ giờ mở cửa và giờ đóng cửa');
       const toMinutes = (time: string) => {
         const [hours, minutes] = time.split(':').map(Number);
         return hours * 60 + minutes;
       };
       let closeMinutes = closeTime ? toMinutes(closeTime) : 0;
-      if (openTime && closeTime && closeMinutes <= toMinutes(openTime))
+      if (!allDay && openTime && closeTime && closeMinutes <= toMinutes(openTime))
         closeMinutes += 1440;
-      const openingHours = openTime && closeTime
+      const openingHours = allDay
+        ? Object.fromEntries(Array.from({ length: 7 }, (_, day) => [day, { open: 0, close: 1440 }]))
+        : openTime && closeTime
         ? Object.fromEntries(Array.from({ length: 7 }, (_, day) => [day, { open: toMinutes(openTime), close: closeMinutes }]))
         : undefined;
       const payload = {
@@ -125,7 +128,7 @@ export function PlaceEditor({
         <label className="field admin-field-wide">Link ảnh công khai<input type="url" value={draft.imageUrl || ''} onChange={(e) => update('imageUrl', e.target.value)} placeholder="https://…" /></label>
         <label className="field admin-field-wide">Nguồn địa điểm hoặc website chính thức<input type="url" value={draft.sourceUrl || ''} onChange={(e) => update('sourceUrl', e.target.value)} placeholder="https://…" /></label>
         <label className="field admin-field-wide">Thông tin quyền sử dụng ảnh/nguồn<input value={draft.licenseInformation || ''} onChange={(e) => update('licenseInformation', e.target.value)} placeholder="Ảnh từ website chính thức…" /></label>
-        <div className="admin-hours-row admin-field-wide"><label className="field">Giờ mở cửa<input type="time" value={openTime} onChange={(e) => setOpenTime(e.target.value)} /></label><label className="field">Giờ đóng cửa<input type="time" value={closeTime} onChange={(e) => setCloseTime(e.target.value)} /></label><small>Khung giờ áp dụng cả tuần. Nếu đóng sớm hơn giờ mở, hệ thống hiểu là đóng vào ngày hôm sau.</small></div>
+        <div className="admin-hours-row admin-field-wide"><label className="admin-all-day"><input type="checkbox" checked={allDay} onChange={(e) => setAllDay(e.target.checked)} /> Mở cửa 24 giờ</label><label className="field">Giờ mở cửa<input type="time" disabled={allDay} value={openTime} onChange={(e) => setOpenTime(e.target.value)} /></label><label className="field">Giờ đóng cửa<input type="time" disabled={allDay} value={closeTime} onChange={(e) => setCloseTime(e.target.value)} /></label><small>Khung giờ áp dụng cả tuần. Nếu đóng sớm hơn giờ mở, hệ thống hiểu là đóng vào ngày hôm sau.</small></div>
       </div>
       <div className="button-row">
         <button className="button button-primary" disabled={busy} onClick={() => void save()}>{busy ? 'Đang lưu…' : 'Lưu địa điểm'}</button>

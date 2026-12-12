@@ -40,6 +40,8 @@ function getOpeningInfo(raw: unknown) {
   if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
     return null;
   const nowMin = vnNow.getUTCHours() * 60 + vnNow.getUTCMinutes();
+  if (slot.open === 0 && slot.close === 1440)
+    return { range: 'Mở cửa 24 giờ', status: 'open' as const, label: 'Mở cửa 24 giờ' };
   const validPrevious: { open: number; close: number } | null =
     previous &&
     typeof previous.open === 'number' &&
