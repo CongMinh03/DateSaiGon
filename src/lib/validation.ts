@@ -11,6 +11,7 @@ export const safeUrl = z
       !/^(localhost|127\.|10\.|192\.168\.|169\.254\.|\[|0\.)/i.test(u.hostname)
     );
   }, 'URL phải là HTTPS công khai');
+const localImage = z.string().regex(/^\/uploads\/[A-Za-z0-9._/-]+$/, 'Ảnh local phải nằm trong /uploads');
 export const filtersSchema = z.object({
   q: z.string().trim().max(100).transform(v => v.replace(/\s+/g, ' ')).default(''),
   area: z.string().max(100).default(''),
@@ -45,7 +46,7 @@ export const placeInput = z
       .string()
       .max(1000)
       .default('Chờ kiểm tra quyền sử dụng'),
-    imageUrl: safeUrl.nullable().optional(),
+    imageUrl: z.union([safeUrl, localImage]).nullable().optional(),
     openingHours: z
       .record(
         z.string().regex(/^[0-6]$/),
