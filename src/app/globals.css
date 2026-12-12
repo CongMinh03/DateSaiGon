@@ -1836,7 +1836,11 @@ select.control:focus {
   line-height: 1.55;
 }
 .detail-meta p:first-child span {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.94rem;
 }
 .status-badge {
   display: inline-flex;
