@@ -54,6 +54,7 @@ export default async function Page({
         priceMax: p.priceMax,
         priceUnit: p.priceUnit,
         activityIds: p.activities.map((a) => a.activityId),
+        imageUrl: p.imageUrl || '',
         sourceUrl: p.sources[0]?.sourceUrl || '',
         licenseInformation: p.sources[0]?.licenseInformation || '',
         ...(p.openingHours ? { openingHours: p.openingHours } : {}),
