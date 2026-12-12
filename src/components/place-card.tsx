@@ -36,8 +36,11 @@ function formatTodayHours(raw: unknown) {
   const slot = record[String(vnNow.getUTCDay())] || record['0'];
   if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
     return null;
-  const fmt = (value: number) =>
-    `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
+  const fmt = (value: number) => {
+    const overnight = value >= 1440;
+    const normalized = value % 1440;
+    return `${String(Math.floor(normalized / 60)).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}${overnight ? ' (hôm sau)' : ''}`;
+  };
   return `${fmt(slot.open)} – ${fmt(slot.close)}`;
 }
 export function PlaceCard({
