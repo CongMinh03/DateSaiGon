@@ -21,6 +21,7 @@
     "db:seed:verified": "tsx prisma/seed-verified.ts",
     "db:seed:q2": "tsx prisma/seed-q2-cafes.ts",
     "db:sync:osm": "tsx scripts/sync-osm-hcm.ts",
+    "db:sync:osm:q1:cafes": "OSM_AREA=quan1 OSM_ONLY_CAFE=1 tsx scripts/sync-osm-hcm.ts",
     "db:normalize:areas": "tsx scripts/normalize-legacy-areas.ts",
     "db:seed:taxonomy": "tsx prisma/seed-taxonomy.ts"
   },

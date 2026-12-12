@@ -16,24 +16,30 @@ const OVERPASS_SERVERS = [
 ].filter((value): value is string => Boolean(value));
 // Smaller cells keep Overpass queries responsive and allow a failed cell to
 // be retried without losing the rest of the city.
-const boxes: number[][] = [];
-for (let lat = 10.35; lat < 10.95; lat += 0.2) {
-  for (let lon = 106.3; lon < 107; lon += 0.2) {
-    boxes.push([
-      Number(lat.toFixed(2)),
-      Number(lon.toFixed(2)),
-      Number(Math.min(lat + 0.2, 10.95).toFixed(2)),
-      Number(Math.min(lon + 0.2, 107).toFixed(2)),
-    ]);
+const boxes: number[][] = process.env.OSM_AREA === 'quan1'
+  ? [[10.752, 106.676, 10.787, 106.710]]
+  : [];
+if (boxes.length === 0) {
+  for (let lat = 10.35; lat < 10.95; lat += 0.2) {
+    for (let lon = 106.3; lon < 107; lon += 0.2) {
+      boxes.push([
+        Number(lat.toFixed(2)),
+        Number(lon.toFixed(2)),
+        Number(Math.min(lat + 0.2, 10.95).toFixed(2)),
+        Number(Math.min(lon + 0.2, 107).toFixed(2)),
+      ]);
+    }
   }
 }
 
-const tags = [
-  'amenity~"^(cafe|restaurant|fast_food|cinema|theatre|pub|bar|photo_booth)$"',
-  'leisure~"^(park|garden|fitness_centre|escape_game|swimming_pool|bowling_alley)$"',
-  'tourism~"^(museum|gallery|zoo|aquarium|theme_park|hotel|camp_site)$"',
-  'shop~"^(books|mall|clothes|massage|photo)$"',
-];
+const tags = process.env.OSM_ONLY_CAFE === '1'
+  ? ['amenity~"^(cafe)$"']
+  : [
+      'amenity~"^(cafe|restaurant|fast_food|cinema|theatre|pub|bar|photo_booth)$"',
+      'leisure~"^(park|garden|fitness_centre|escape_game|swimming_pool|bowling_alley)$"',
+      'tourism~"^(museum|gallery|zoo|aquarium|theme_park|hotel|camp_site)$"',
+      'shop~"^(books|mall|clothes|massage|photo)$"',
+    ];
 type SyncElement = {
   id: number;
   type: string;
@@ -167,6 +173,48 @@ function publicImageUrl(tags: Record<string, string>) {
     return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(commons.slice(5))}`;
   return null;
 }
+function officialWebsite(tags: Record<string, string>) {
+  const value = tags.website || tags['contact:website'];
+  return value?.startsWith('https://') || value?.startsWith('http://')
+    ? value.slice(0, 1500)
+    : null;
+}
+function parsedOpeningHours(tags: Record<string, string>) {
+  const raw = tags.opening_hours?.trim();
+  if (!raw) return undefined;
+  const allDay = Object.fromEntries(
+    Array.from({ length: 7 }, (_, day) => [day, { open: 0, close: 1440 }]),
+  );
+  if (raw === '24/7') return allDay;
+  const dayIndex: Record<string, number> = {
+    Mo: 0, Tu: 1, We: 2, Th: 3, Fr: 4, Sa: 5, Su: 6,
+  };
+  const result: Record<string, { open: number; close: number }> = {};
+  for (const part of raw.split(';')) {
+    const range = part.match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/);
+    if (!range) continue;
+    const open = Number(range[1]) * 60 + Number(range[2]);
+    let close = Number(range[3]) * 60 + Number(range[4]);
+    if (close === 0 && range[3] === '24') close = 1440;
+    if (close <= open) close += 1440;
+    const days = part.match(/^\s*(Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-–]\s*(Mo|Tu|We|Th|Fr|Sa|Su))?/);
+    const indexes = days
+      ? days[2]
+        ? Array.from({ length: dayIndex[days[2]] - dayIndex[days[1]] + 1 }, (_, i) => dayIndex[days[1]] + i)
+        : [dayIndex[days[1]]]
+      : Array.from({ length: 7 }, (_, day) => day);
+    for (const day of indexes) result[String(day)] = { open, close };
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+function nameKey(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+}
 async function fetchBox(box: readonly number[]) {
   const selector = tags
     .map((tag) => {
@@ -221,6 +269,9 @@ async function main() {
     activities.map((item) => [item.slug, item.id]),
   );
   const seen = new Set<string>();
+  const existingNames = new Set(
+    (await db.place.findMany({ select: { name: true } })).map((item) => nameKey(item.name)),
+  );
   let fetched = 0;
   let imported = 0;
   let skipped = 0;
@@ -242,6 +293,10 @@ async function main() {
         .map((s: string) => activityBySlug.get(s))
         .filter((id: string | undefined): id is string => Boolean(id));
       if (!name || activityIds.length === 0) {
+        skipped++;
+        continue;
+      }
+      if (existingNames.has(nameKey(name))) {
         skipped++;
         continue;
       }
@@ -269,19 +324,27 @@ async function main() {
         continue;
       }
       const placeSlug = `${slug(name)}-${item.type}-${item.id}-${key.slice(0, 8)}`;
+      const website = officialWebsite(t);
+      const details = [
+        t.cuisine && `Loại hình: ${t.cuisine}`,
+        t.opening_hours && `Giờ OSM: ${t.opening_hours}`,
+        (t.operator || t.brand) && `Thương hiệu: ${t.operator || t.brand}`,
+      ].filter(Boolean).join('. ');
+      const hours = parsedOpeningHours(t);
       await db.place.create({
         data: {
           name: name.slice(0, 150),
           slug: placeSlug,
-          description: `Địa điểm được phát hiện từ OpenStreetMap; cần xác minh trước khi công khai. Tọa độ: ${point.lat}, ${point.lon}.`,
+          description: `Địa điểm được phát hiện từ OpenStreetMap; cần xác minh trước khi công khai. Tọa độ: ${point.lat}, ${point.lon}.${details ? ` ${details}.` : ''}`,
           address: placeAddress.slice(0, 250),
-          area: legacyDistrict(t),
+          area: process.env.OSM_AREA === 'quan1' ? 'Quận 1' : legacyDistrict(t),
           latitude: point.lat,
           longitude: point.lon,
           priceMin: null,
           priceMax: null,
           priceUnit: 'COUPLE',
           durationMinutes: 90,
+          ...(hours ? { openingHours: hours } : {}),
           status: 'ACTIVE',
           verificationStatus: 'PENDING',
           isIllustrative: false,
@@ -294,10 +357,20 @@ async function main() {
             create: {
               sourceType: 'OPENSTREETMAP',
               sourceUrl: `https://www.openstreetmap.org/${item.type}/${item.id}`,
+              lastCheckedAt: new Date(),
               licenseInformation:
                 '© OpenStreetMap contributors, ODbL 1.0. Imported as an unverified candidate.',
             },
           },
+          ...(website ? {
+            links: {
+              create: {
+                platform: 'WEBSITE',
+                url: website,
+                isOfficial: false,
+              },
+            },
+          } : {}),
         },
       });
       imported++;
