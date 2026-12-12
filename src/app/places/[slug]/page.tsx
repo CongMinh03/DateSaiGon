@@ -169,6 +169,27 @@ export default async function Page({
                   {l.platform}
                 </a>
               ))}
+            {p.sources
+              .filter(
+                (source) =>
+                  source.sourceUrl.startsWith('https://') &&
+                  source.sourceUrl !== p.imageUrl &&
+                  !/\.(?:jpe?g|png|webp|gif)(?:\?|$)/i.test(source.sourceUrl) &&
+                  !source.sourceUrl.includes('fbcdn.net'),
+              )
+              .slice(0, 1)
+              .map((source) => (
+                <a
+                  key={source.id}
+                  className="button button-outline"
+                  href={source.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink size={15} />
+                  Website / Instagram
+                </a>
+              ))}
           </div>
           <PlaceActions id={p.id} name={p.name} />
         </div>
