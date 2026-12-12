@@ -23,11 +23,13 @@ export async function generateMetadata({
   };
 }
 function fmtTime(mins: number) {
-  const h = Math.floor(mins / 60)
+  const overnight = mins >= 1440;
+  const normalized = mins % 1440;
+  const h = Math.floor(normalized / 60)
     .toString()
     .padStart(2, '0');
-  const m = (mins % 60).toString().padStart(2, '0');
-  return `${h}:${m}`;
+  const m = (normalized % 60).toString().padStart(2, '0');
+  return `${h}:${m}${overnight ? ' (hôm sau)' : ''}`;
 }
 function getOpeningInfo(raw: unknown) {
   if (!raw || typeof raw !== 'object') return null;
@@ -35,13 +37,27 @@ function getOpeningInfo(raw: unknown) {
   const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
   const day = String(vnNow.getUTCDay());
   const slot = record[day] || record['0'];
+  const previous = record[String((vnNow.getUTCDay() + 6) % 7)];
   if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
     return null;
   const nowMin = vnNow.getUTCHours() * 60 + vnNow.getUTCMinutes();
-  const isOpen = nowMin >= slot.open && nowMin < slot.close;
-  const closingSoon = isOpen && slot.close - nowMin <= 45;
+  const validPrevious: { open: number; close: number } | null =
+    previous &&
+    typeof previous.open === 'number' &&
+    typeof previous.close === 'number'
+      ? { open: previous.open, close: previous.close }
+      : null;
+  const overnightPrevious =
+    validPrevious !== null &&
+    validPrevious.close > 1440 &&
+    nowMin < validPrevious.close - 1440;
+  const activeSlot: { open: number; close: number } = overnightPrevious
+    ? validPrevious!
+    : { open: slot.open as number, close: slot.close as number };
+  const isOpen = overnightPrevious || (nowMin >= slot.open && nowMin < slot.close);
+  const closingSoon = isOpen && activeSlot.close - (overnightPrevious ? nowMin + 1440 : nowMin) <= 45;
   return {
-    range: `${fmtTime(slot.open)} – ${fmtTime(slot.close)}`,
+    range: `${fmtTime(activeSlot.open)} – ${fmtTime(activeSlot.close)}`,
     status: closingSoon
       ? ('closing' as const)
       : isOpen

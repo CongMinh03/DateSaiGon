@@ -73,10 +73,11 @@ export function PlaceEditor({
         const [hours, minutes] = time.split(':').map(Number);
         return hours * 60 + minutes;
       };
-      if (openTime && closeTime && toMinutes(closeTime) <= toMinutes(openTime))
-        throw new Error('Giờ đóng cửa phải sau giờ mở cửa');
+      let closeMinutes = closeTime ? toMinutes(closeTime) : 0;
+      if (openTime && closeTime && closeMinutes <= toMinutes(openTime))
+        closeMinutes += 1440;
       const openingHours = openTime && closeTime
-        ? Object.fromEntries(Array.from({ length: 7 }, (_, day) => [day, { open: toMinutes(openTime), close: toMinutes(closeTime) }]))
+        ? Object.fromEntries(Array.from({ length: 7 }, (_, day) => [day, { open: toMinutes(openTime), close: closeMinutes }]))
         : undefined;
       const payload = {
         ...draft,
@@ -124,7 +125,7 @@ export function PlaceEditor({
         <label className="field admin-field-wide">Link ảnh công khai<input type="url" value={draft.imageUrl || ''} onChange={(e) => update('imageUrl', e.target.value)} placeholder="https://…" /></label>
         <label className="field admin-field-wide">Nguồn địa điểm hoặc website chính thức<input type="url" value={draft.sourceUrl || ''} onChange={(e) => update('sourceUrl', e.target.value)} placeholder="https://…" /></label>
         <label className="field admin-field-wide">Thông tin quyền sử dụng ảnh/nguồn<input value={draft.licenseInformation || ''} onChange={(e) => update('licenseInformation', e.target.value)} placeholder="Ảnh từ website chính thức…" /></label>
-        <div className="admin-hours-row admin-field-wide"><label className="field">Giờ mở cửa<input type="time" value={openTime} onChange={(e) => setOpenTime(e.target.value)} /></label><label className="field">Giờ đóng cửa<input type="time" value={closeTime} onChange={(e) => setCloseTime(e.target.value)} /></label><small>Khung giờ này sẽ áp dụng cho cả 7 ngày.</small></div>
+        <div className="admin-hours-row admin-field-wide"><label className="field">Giờ mở cửa<input type="time" value={openTime} onChange={(e) => setOpenTime(e.target.value)} /></label><label className="field">Giờ đóng cửa<input type="time" value={closeTime} onChange={(e) => setCloseTime(e.target.value)} /></label><small>Khung giờ áp dụng cả tuần. Nếu đóng sớm hơn giờ mở, hệ thống hiểu là đóng vào ngày hôm sau.</small></div>
       </div>
       <div className="button-row">
         <button className="button button-primary" disabled={busy} onClick={() => void save()}>{busy ? 'Đang lưu…' : 'Lưu địa điểm'}</button>

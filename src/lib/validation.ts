@@ -52,7 +52,7 @@ export const placeInput = z
         z
           .object({
             open: z.number().int().min(0).max(1439),
-            close: z.number().int().min(1).max(1440),
+            close: z.number().int().min(1).max(2880),
           })
           .refine((v) => v.close > v.open),
       )
