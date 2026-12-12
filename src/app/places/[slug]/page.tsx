@@ -23,13 +23,12 @@ export async function generateMetadata({
   };
 }
 function fmtTime(mins: number) {
-  const overnight = mins >= 1440;
   const normalized = mins % 1440;
   const h = Math.floor(normalized / 60)
     .toString()
     .padStart(2, '0');
   const m = (normalized % 60).toString().padStart(2, '0');
-  return `${h}:${m}${overnight ? ' (hôm sau)' : ''}`;
+  return `${h}:${m}`;
 }
 function getOpeningInfo(raw: unknown) {
   if (!raw || typeof raw !== 'object') return null;

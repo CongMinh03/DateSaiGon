@@ -37,9 +37,8 @@ function formatTodayHours(raw: unknown) {
   if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
     return null;
   const fmt = (value: number) => {
-    const overnight = value >= 1440;
     const normalized = value % 1440;
-    return `${String(Math.floor(normalized / 60)).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}${overnight ? ' (hôm sau)' : ''}`;
+    return `${String(Math.floor(normalized / 60)).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}`;
   };
   return `${fmt(slot.open)} – ${fmt(slot.close)}`;
 }
