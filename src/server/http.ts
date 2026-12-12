@@ -73,7 +73,13 @@ export async function guard(
   if (!['GET', 'HEAD'].includes(request.method)) {
     const expected = new URL(process.env.NEXT_PUBLIC_APP_URL || request.url)
       .origin;
-    if (request.headers.get('origin') !== expected)
+    const requestOrigin = request.headers.get('origin');
+    const allowedOrigins = new Set([expected]);
+    if (process.env.NODE_ENV !== 'production') {
+      allowedOrigins.add('http://localhost:3000');
+      allowedOrigins.add('http://127.0.0.1:3000');
+    }
+    if (!requestOrigin || !allowedOrigins.has(requestOrigin))
       throw new ApiError(403, 'Nguồn yêu cầu không hợp lệ');
   }
   const user = role === 'public' ? null : await currentUser();
