@@ -1270,6 +1270,20 @@ select.control:focus {
 .field textarea {
   min-height: 150px;
 }
+.admin-place-form {
+  align-items: flex-start;
+}
+.admin-place-form .admin-field-wide {
+  flex-basis: 100%;
+}
+.admin-place-form select[multiple] {
+  min-height: 180px;
+}
+.admin-place-form small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
 .empty {
   text-align: center;
   padding: 50px 22px;

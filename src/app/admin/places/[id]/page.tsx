@@ -2,6 +2,7 @@ import { requireAdmin } from '@/lib/auth';
 import { db } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import { PlaceEditor } from '@/components/place-editor';
+import { legacyDistricts } from '@/lib/areas';
 export default async function Page({
   params,
 }: {
@@ -9,9 +10,15 @@ export default async function Page({
 }) {
   await requireAdmin();
   const { id } = await params;
+  const activities = await db.activity.findMany({
+    select: { id: true, name: true, category: { select: { name: true } } },
+    orderBy: [{ category: { name: 'asc' } }, { name: 'asc' }],
+  });
   if (id === 'new')
     return (
       <PlaceEditor
+        areas={[...legacyDistricts]}
+        activities={activities}
         initial={{
           name: '',
           slug: '',
@@ -36,6 +43,8 @@ export default async function Page({
   return (
     <PlaceEditor
       id={id}
+      areas={[...legacyDistricts]}
+      activities={activities}
       initial={{
         name: p.name,
         slug: p.slug,
