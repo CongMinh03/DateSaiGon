@@ -68,7 +68,7 @@ export function QuickFilter({ areas }: { areas: string[] }) {
               } else setSuggestionsOpen(true);
             }}
             onFocus={() => query.trim().length >= 2 && setSuggestionsOpen(true)}
-            placeholder="Pizza 4P's, rooftop, photobooth…"
+            placeholder="Tìm quán, cafe, photobooth…"
             maxLength={100}
             autoComplete="off"
             aria-autocomplete="list"
@@ -124,7 +124,7 @@ export function QuickFilter({ areas }: { areas: string[] }) {
         <span>
           Ngân sách / 1 người
           <select name="budget">
-            <option value="">Thoải mái một chút</option>
+            <option value="">Tất cả mức giá</option>
             <option value="200000">Dưới 200.000đ</option>
             <option value="500000">Dưới 500.000đ</option>
             <option value="1000000">Dưới 1.000.000đ</option>
@@ -136,9 +136,9 @@ export function QuickFilter({ areas }: { areas: string[] }) {
         <span>
           Không gian
           <select name="indoor">
-            <option value="">Tùy hứng hôm nay</option>
-            <option value="true">Ấm áp trong nhà</option>
-            <option value="false">Hít thở ngoài trời</option>
+            <option value="">Mọi không gian</option>
+            <option value="true">Trong nhà</option>
+            <option value="false">Ngoài trời</option>
           </select>
         </span>
       </label>

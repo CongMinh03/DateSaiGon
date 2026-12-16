@@ -40,18 +40,6 @@ const icons: Record<string, typeof Coffee> = {
   'thu-gian-lam-dep': Flower2,
   'van-hoa-nghe-thuat': Landmark,
 };
-const QUICK_DISTRICTS = [
-  'Quận 1',
-  'Quận 3',
-  'Quận 5',
-  'Quận 7',
-  'Quận 10',
-  'Quận Bình Thạnh',
-  'Quận Phú Nhuận',
-  'Quận Gò Vấp',
-  'Quận Tân Bình',
-  'Thành phố Thủ Đức',
-];
 export default async function Home() {
   const data = await homeData();
   return (

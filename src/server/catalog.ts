@@ -89,6 +89,7 @@ export function wherePlaces(f: Filters): Prisma.PlaceWhereInput {
       some: {
         ...(f.activityId && { activityId: f.activityId }),
         activity: {
+          ...(f.activity && { slug: f.activity }),
           ...(f.category && { category: { slug: f.category } }),
           ...(f.indoor && { indoor: f.indoor === 'true' }),
         },
@@ -180,6 +181,7 @@ export async function searchSuggestions(query: string) {
     }));
 }
 export async function randomPlaces(f: Filters) {
+  const TARGET_PLACES = 6;
   const eligible = await db.activity.findMany({
     where: {
       ...(f.category && { category: { slug: f.category } }),
@@ -187,32 +189,85 @@ export async function randomPlaces(f: Filters) {
       ...(f.activityId && { id: f.activityId }),
       places: { some: { place: wherePlaces(f) } },
     },
-    select: { id: true, name: true, slug: true, description: true },
+    select: {
+      id: true,
+      name: true,
+      slug: true,
+      description: true,
+      category: { select: { slug: true } },
+      _count: {
+        select: {
+          places: { where: { place: wherePlaces(f) } },
+        },
+      },
+    },
     take: 500,
   });
   const activity = weightedPick(
-    eligible.map((value) => ({
-      value,
-      weight: f.recent.includes(value.id) ? 0.25 : 1,
-    })),
+    eligible.map((value) => {
+      const recency = f.recent.includes(value.id) ? 0.25 : 1;
+      const richness = Math.min(4, Math.sqrt(Math.max(1, value._count.places)));
+      return { value, weight: recency * richness };
+    }),
   );
   if (!activity) return { activity: null, places: [] };
-  const where = wherePlaces({ ...f, activityId: activity.id });
-  const count = await db.place.count({ where });
-  const offset = Math.floor(Math.random() * Math.max(1, count - 29));
-  const candidates = await db.place.findMany({
-    where,
-    include: placeInclude,
-    orderBy: { id: 'asc' },
-    skip: offset,
-    take: 30,
-  });
-  const places = candidates
-    .map((place) => ({ place, score: Math.random() }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5)
-    .map((e) => e.place);
-  return { activity, places: await withRatings(places) };
+
+  const pickShuffled = async (
+    where: Prisma.PlaceWhereInput,
+    limit: number,
+  ): Promise<PlaceView[]> => {
+    if (limit <= 0) return [];
+    const count = await db.place.count({ where });
+    if (count === 0) return [];
+    const offset = Math.floor(Math.random() * Math.max(1, count - 29));
+    const candidates = await db.place.findMany({
+      where,
+      include: placeInclude,
+      orderBy: { id: 'asc' },
+      skip: offset,
+      take: 30,
+    });
+    return candidates
+      .map((place) => ({ place, score: Math.random() }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit)
+      .map((e) => e.place);
+  };
+
+  // 1. Primary matches for the exact picked activity
+  const primary = await pickShuffled(
+    wherePlaces({ ...f, activityId: activity.id }),
+    TARGET_PLACES,
+  );
+
+  // 2. If fewer than 6 places match this exact sub-activity, top up with other
+  // places in the SAME category (still strictly respecting area & budget).
+  let combined = primary;
+  if (combined.length < TARGET_PLACES && activity.category?.slug) {
+    const excludeIds = [
+      ...(f.exclude || []),
+      ...combined.map((p) => p.id),
+    ];
+    const extras = await pickShuffled(
+      wherePlaces({
+        ...f,
+        activityId: undefined,
+        category: activity.category.slug,
+        exclude: excludeIds,
+      }),
+      TARGET_PLACES - combined.length,
+    );
+    combined = [...combined, ...extras];
+  }
+
+  return {
+    activity: {
+      id: activity.id,
+      name: activity.name,
+      description: activity.description,
+    },
+    places: await withRatings(combined),
+  };
 }
 export async function randomTrio(f: Filters) {
   return randomPool(f, 3);
@@ -233,6 +288,11 @@ async function randomPool(f: Filters, count: number) {
       slug: true,
       description: true,
       category: { select: { name: true, color: true, slug: true } },
+      _count: {
+        select: {
+          places: { where: { place: wherePlaces(f) } },
+        },
+      },
     },
     take: 500,
   });
@@ -240,17 +300,26 @@ async function randomPool(f: Filters, count: number) {
   const picked: typeof eligible = [];
   while (pool.length > 0 && picked.length < count) {
     const chosen = weightedPick(
-      pool.map((value) => ({
-        value,
-        weight: f.recent.includes(value.id) ? 0.25 : 1,
-      })),
+      pool.map((value) => {
+        const recency = f.recent.includes(value.id) ? 0.25 : 1;
+        const richness = Math.min(
+          4,
+          Math.sqrt(Math.max(1, value._count.places)),
+        );
+        return { value, weight: recency * richness };
+      }),
     );
     if (!chosen) break;
     picked.push(chosen);
     const idx = pool.findIndex((item) => item.id === chosen.id);
     if (idx >= 0) pool.splice(idx, 1);
   }
-  return { activities: picked };
+  return {
+    activities: picked.map(({ _count: _unused, ...rest }) => {
+      void _unused;
+      return rest;
+    }),
+  };
 }
 export async function userFavoriteIds(): Promise<Set<string>> {
   try {
@@ -299,7 +368,7 @@ export async function homeData() {
 export type PlaceView = Prisma.PlaceGetPayload<{
   include: typeof placeInclude;
 }> & { ratingSummary?: { average: number | null; count: number } };
-async function withRatings<T extends { id: string }>(places: T[]) {
+export async function withRatings<T extends { id: string }>(places: T[]) {
   if (!places.length) return [];
   const groups = await db.review.groupBy({
     by: ['placeId'],
