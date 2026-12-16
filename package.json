@@ -4,6 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.28.2",
   "scripts": {
+    "admin": "node scripts/admin-local.mjs",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "npx --yes serve@14 out",

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Quản lý địa điểm · Hẹn Đâu Đây?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #fff5f8;
+      color: #58243b;
+      font: 15px/1.5 system-ui;
+      margin: auto;
+      max-width: 1040px;
+      padding: 24px;
+    }
+    header,
+    nav,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #e9b7c9;
+      padding-bottom: 16px;
+    }
+    strong {
+      font-size: 20px;
+    }
+    h1 {
+      margin-bottom: 0;
+    }
+    p {
+      margin-top: 6px;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      background: white;
+      border: 1px solid #ab7489;
+      border-radius: 12px;
+      color: inherit;
+      font: inherit;
+      padding: 10px 14px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    button:hover {
+      background: #ffe3ef;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .pink {
+      color: white;
+      background: #b82254;
+      border-color: #b82254;
+    }
+    .pink:hover {
+      background: #94183e;
+    }
+    nav input {
+      flex: 1;
+      min-width: 175px;
+    }
+    section,
+    dialog {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid #d5a1b6;
+      margin: 18px 0;
+      padding: 6px 20px;
+    }
+    .row {
+      padding: 14px 0;
+      border-bottom: 1px solid #f4dae4;
+    }
+    .row:last-child {
+      border: 0;
+    }
+    .row div {
+      flex: 1;
+      min-width: 140px;
+      overflow-wrap: anywhere;
+    }
+    .row small {
+      display: block;
+      color: #7e5164;
+    }
+    dialog {
+      width: min(640px, 95%);
+      margin: auto;
+      color: inherit;
+      padding: 20px;
+    }
+    dialog::backdrop {
+      background: #36192980;
+    }
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    label > * {
+      display: block;
+      width: 100%;
+      font-weight: 400;
+    }
+    #notice {
+      color: #a51a4d;
+      font-weight: 600;
+    }
+  </style>
+  <header>
+    <strong>♥ hẹn đâu đây? · Quản trị</strong>
+    <form action="/admin/logout" method="post"><button>Đăng xuất</button></form>
+  </header>
+  <h1>Quản lý địa điểm</h1>
+  <p id="source">Đang kiểm tra kết nối GitHub…</p>
+  <nav>
+    <input
+      id="search"
+      type="search"
+      placeholder="Tìm tên quán, địa chỉ, quận"
+      aria-label="Tìm địa điểm"
+    /><button id="add">+ Thêm địa điểm</button
+    ><button id="download" disabled>Xuất JSON</button>
+    <button class="pink" id="publish" disabled>Lưu lên GitHub</button>
+  </nav>
+  <p id="notice" role="status">Đang tải…</p>
+  <section id="list"></section>
+  <footer>
+    <button id="prev">← Trước</button><span id="count"></span
+    ><button id="next">Sau →</button>
+  </footer>
+  <dialog id="modal">
+    <form id="edit">
+      <h2 id="heading"></h2>
+      <label>Tên địa điểm<input name="name" required maxlength="150" /></label>
+      <label
+        >Slug<input
+          name="slug"
+          required
+          pattern="[a-z0-9]+(-[a-z0-9]+)*"
+          maxlength="160"
+      /></label>
+      <label>Khu vực<select name="area" required></select></label>
+      <label>Địa chỉ<input name="address" required maxlength="250" /></label>
+      <label
+        >Mô tả<textarea name="description" required rows="3"></textarea>
+      </label>
+      <label
+        >Giá tham khảo (đ)<input
+          name="price"
+          type="number"
+          min="0"
+          max="100000000"
+          placeholder="Chưa cập nhật"
+      /></label>
+      <label
+        >Đơn vị<select name="priceUnit">
+          <option value="PERSON">Mỗi người</option>
+          <option value="COUPLE">Hai người</option>
+          <option value="VISIT">Mỗi lượt</option>
+          <option value="HOUR">Mỗi giờ</option>
+          <option value="NIGHT">Mỗi đêm</option>
+        </select></label
+      >
+      <label
+        >Hoạt động<select name="activities" multiple required size="5"></select
+      ></label>
+      <label>Ảnh (đường dẫn /uploads/ hoặc HTTPS)<input name="image" /></label>
+      <label
+        >Website hoặc Instagram<input
+          name="website"
+          type="url"
+          pattern="https://.*"
+      /></label>
+      <footer>
+        <button type="button" id="remove">Xóa</button
+        ><button type="button" id="cancel">Hủy</button
+        ><button class="pink">Lưu vào bản nháp</button>
+      </footer>
+    </form>
+  </dialog>
+  <script nonce="__NONCE__">
+    const el = (id) => document.getElementById(id);
+    const form = el('edit'),
+      fields = form.elements;
+    let sha,
+      baseline,
+      changes = [],
+      busy = false,
+      message = '',
+      catalog,
+      page = 0,
+      current,
+      dirty = false;
+    const normalize = (s) =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/đ/g, 'd');
+    function editable(p) {
+      const {
+        name,
+        address,
+        description,
+        area,
+        priceUnit,
+        activitySlugs,
+        imageUrl,
+      } = p;
+      return {
+        name,
+        address,
+        description,
+        area,
+        priceUnit,
+        activitySlugs,
+        imageUrl,
+        price: p.priceMax ?? p.priceMin,
+        website:
+          p.links.find((l) => l.isOfficial && l.url.startsWith('https://'))
+            ?.url || '',
+      };
+    }
+    function snapshot() {
+      return new Map(
+        catalog.places.map((p) => [p.slug, JSON.stringify(editable(p))]),
+      );
+    }
+    function updateChanges() {
+      const now = snapshot();
+      changes = [];
+      for (const [slug, value] of now)
+        if (baseline.get(slug) !== value)
+          changes.push({ slug, fields: JSON.parse(value) });
+      for (const slug of baseline.keys())
+        if (!now.has(slug)) changes.push({ slug, fields: null });
+      dirty = changes.length > 0;
+    }
+    function render() {
+      const q = normalize(el('search').value.trim());
+      const matches = catalog.places.filter((p) =>
+        normalize([p.name, p.address, p.area].join(' ')).includes(q),
+      );
+      const pages = Math.max(1, Math.ceil(matches.length / 15));
+      page = Math.max(0, Math.min(page, pages - 1));
+      el('list').replaceChildren();
+      for (const p of matches.slice(page * 15, page * 15 + 15)) {
+        const row = document.createElement('div'),
+          text = document.createElement('div'),
+          address = document.createElement('small'),
+          button = document.createElement('button');
+        row.className = 'row';
+        text.textContent = p.name;
+        address.textContent = p.address + ' · ' + p.area;
+        text.append(address);
+        button.textContent = 'Chỉnh sửa';
+        button.disabled = busy;
+        button.onclick = () => openEditor(p);
+        row.append(text, button);
+        el('list').append(row);
+      }
+      el('prev').disabled = page === 0;
+      el('next').disabled = page === pages - 1;
+      el('count').textContent =
+        matches.length + ' địa điểm · Trang ' + (page + 1) + ' / ' + pages;
+      el('publish').disabled = busy || !sha || !dirty;
+      el('add').disabled = busy;
+      el('download').disabled = busy;
+      el('publish').textContent = busy
+        ? 'Đang lưu…'
+        : 'Lưu lên GitHub' + (dirty ? ' (' + changes.length + ')' : '');
+      el('notice').textContent =
+        message ||
+        (dirty
+          ? 'Bạn còn thay đổi chưa được lưu lên GitHub.'
+          : matches.length
+            ? ''
+            : 'Không tìm thấy địa điểm.');
+    }
+    function openEditor(p) {
+      current = p;
+      form.reset();
+      el('heading').textContent = p ? 'Chỉnh sửa địa điểm' : 'Thêm địa điểm';
+      el('remove').hidden = !p;
+      fields.slug.readOnly = !!p;
+      if (p) {
+        for (const k of [
+          'name',
+          'slug',
+          'description',
+          'address',
+          'area',
+          'priceUnit',
+        ])
+          fields.namedItem(k).value = p[k];
+        fields.price.value = p.priceMax ?? p.priceMin ?? '';
+        fields.image.value = p.imageUrl || '';
+        fields.website.value =
+          p.links.find((l) => l.isOfficial && l.url.startsWith('https://'))
+            ?.url || '';
+        for (const o of fields.activities.options)
+          o.selected = p.activitySlugs.includes(o.value);
+      }
+      el('modal').showModal();
+    }
+    function changed() {
+      message = '';
+      updateChanges();
+      el('modal').close();
+      render();
+    }
+    fields.namedItem('name').oninput = (e) => {
+      if (!current)
+        fields.slug.value = normalize(e.target.value)
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+    };
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const d = new FormData(form),
+        slug = d.get('slug');
+      if (!current && catalog.places.some((p) => p.slug === slug))
+        return alert('Slug đã tồn tại');
+      const img = d.get('image').trim();
+      if (img && !/^(https:\/\/[^\s]+|\/uploads\/[\w./-]+)$/.test(img))
+        return alert('Đường dẫn ảnh không hợp lệ');
+      const p = current || {
+        slug,
+        city: catalog.city,
+        latitude: null,
+        longitude: null,
+        priceMin: null,
+        priceMax: null,
+        durationMinutes: 90,
+        openingHours: null,
+        links: [],
+        sources: [],
+      };
+      for (const k of ['name', 'address', 'area', 'description', 'priceUnit'])
+        p[k] = d.get(k).trim();
+      if (String(p.priceMax ?? p.priceMin ?? '') !== d.get('price'))
+        p.priceMax = p.priceMin =
+          d.get('price') === '' ? null : Number(d.get('price'));
+      p.imageUrl = img || null;
+      const selected = d.getAll('activities');
+      p.activitySlugs = [
+        ...(p.activitySlugs || []).filter((s) => selected.includes(s)),
+        ...selected.filter((s) => !p.activitySlugs?.includes(s)),
+      ];
+      const link = p.links.find(
+        (l) => l.isOfficial && l.url.startsWith('https://'),
+      );
+      const url = d.get('website').trim();
+      if (link && url) link.url = url;
+      else if (link) p.links = p.links.filter((l) => l !== link);
+      else if (url)
+        p.links.push({ platform: 'WEBSITE', url, isOfficial: true });
+      if (!current) {
+        catalog.places.unshift(p);
+        page = 0;
+        el('search').value = '';
+      }
+      changed();
+    };
+    el('cancel').onclick = () => el('modal').close();
+    el('remove').onclick = () => {
+      if (
+        !current ||
+        !confirm('Xóa ' + current.name + ' khỏi bản nháp và các bộ sưu tập?')
+      )
+        return;
+      catalog.places = catalog.places.filter((p) => p !== current);
+      for (const c of catalog.collections)
+        c.placeSlugs = c.placeSlugs.filter((s) => s !== current.slug);
+      changed();
+    };
+    window.onbeforeunload = (e) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    };
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) location.reload();
+    });
+    fetch('/admin/catalog', { cache: 'no-store' })
+      .then((r) => {
+        if (!r.ok)
+          throw Error(
+            'Không tải được danh sách. Kiểm tra phiên đăng nhập và quyền đọc GitHub.',
+          );
+        return r.json();
+      })
+      .then((data) => {
+        catalog = data.catalog;
+        sha = data.sha;
+        baseline = snapshot();
+        el('source').textContent = sha
+          ? 'Đang sửa bản GitHub · static-version. Lưu một lần để gửi tất cả thay đổi.'
+          : 'Chưa kết nối GitHub. Bạn vẫn có thể chỉnh và xuất JSON.';
+        el('publish').onclick = async () => {
+          if (!sha || !dirty || busy) return;
+          const removed = changes.filter((c) => !c.fields).length;
+          if (
+            !confirm(
+              'Ghi ' +
+                changes.length +
+                ' thay đổi lên nhánh static-version, bao gồm ' +
+                removed +
+                ' địa điểm bị xóa?',
+            )
+          )
+            return;
+          busy = true;
+          message = 'Đang kiểm tra phiên bản và lưu lên GitHub…';
+          render();
+          try {
+            const r = await fetch('/admin/publish', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ sha, changes }),
+            });
+            if (!r.ok) throw Error((await r.text()).slice(0, 250));
+            const saved = await r.json();
+            sha = saved.sha;
+            baseline = snapshot();
+            updateChanges();
+            message =
+              'Đã lưu lên GitHub · ' +
+              saved.commit.slice(0, 7) +
+              '. Nếu Vercel đã kết nối nhánh này, web sẽ cập nhật sau khi triển khai xong.';
+          } catch (error) {
+            message = error.message + ' Bản nháp vẫn còn trong tab này.';
+          } finally {
+            busy = false;
+            render();
+          }
+        };
+        for (const area of new Set(catalog.places.map((p) => p.area)))
+          fields.area.add(new Option(area, area));
+        for (const c of data.taxonomy)
+          for (const a of c.activities)
+            fields.activities.add(new Option(c.name + ' · ' + a.name, a.slug));
+        el('search').oninput = () => {
+          page = 0;
+          render();
+        };
+        el('prev').onclick = () => {
+          page--;
+          render();
+        };
+        el('next').onclick = () => {
+          page++;
+          render();
+        };
+        el('add').onclick = () => openEditor(null);
+        el('download').onclick = () => {
+          catalog.totalPlaces = catalog.places.length;
+          catalog.generatedAt = new Date().toISOString();
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(
+            new Blob([JSON.stringify(catalog, null, 2)], {
+              type: 'application/json',
+            }),
+          );
+          a.download = 'hcm-places.json';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+          message = 'Đã xuất JSON.' + (dirty ? ' Chưa lưu lên GitHub.' : '');
+          render();
+        };
+        render();
+      })
+      .catch((error) => (el('notice').textContent = error.message));
+  </script>
+</html>

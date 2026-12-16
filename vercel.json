@@ -3,6 +3,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/admin/publish", "destination": "/api/admin?action=publish" },
+    { "source": "/admin", "destination": "/api/admin" },
+    { "source": "/admin/login", "destination": "/api/admin?action=login" },
+    { "source": "/admin/logout", "destination": "/api/admin?action=logout" },
+    { "source": "/admin/catalog", "destination": "/api/admin?action=catalog" }
+  ],
+  "functions": {
+    "api/admin.js": {
+      "includeFiles": "{admin/*.html,prisma/data/*.json}"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

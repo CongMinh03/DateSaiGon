@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Đăng nhập quản trị · Hẹn Đâu Đây?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+      background:
+        radial-gradient(#ffd2df 1px, transparent 1px) 0 0/22px 22px,
+        #fff5f8;
+      color: #58243b;
+      font: 16px system-ui;
+    }
+    form {
+      width: min(90%, 410px);
+      background: white;
+      border: 2px solid;
+      border-radius: 26px;
+      box-shadow: 0 6px #58243b;
+      padding: 32px;
+    }
+    strong {
+      color: #bb2758;
+    }
+    h1 {
+      font-size: 26px;
+      margin: 12px 0 24px;
+    }
+    input,
+    button {
+      width: 100%;
+      border: 1.5px solid #58243b;
+      border-radius: 14px;
+      padding: 14px;
+      font: inherit;
+      margin-top: 9px;
+    }
+    button {
+      background: #b82254;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    small {
+      display: block;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+  </style>
+  <form action="/admin/login" method="post">
+    <strong>♥ hẹn đâu đây?</strong>
+    <h1>Đăng nhập quản trị</h1>
+    <label
+      >Mã truy cập<input
+        type="password"
+        name="key"
+        autocomplete="current-password"
+        maxlength="64"
+        required /></label
+    ><button>Vào trang quản trị</button
+    ><small>Phiên quản trị hết hạn sau 60 phút.</small>
+  </form>
+</html>
