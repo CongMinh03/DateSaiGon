@@ -1,75 +1,29 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { MapPin, Clock, Wallet, ExternalLink } from 'lucide-react';
-import { db } from '@/lib/prisma';
-import { publicPlace, placeInclude, estimatedCost } from '@/server/catalog';
+import {
+  MapPin,
+  Clock,
+  Wallet,
+  ExternalLink,
+  ArrowLeft,
+  ChevronRight,
+} from 'lucide-react';
+import { places, bySlug } from '@/lib/static-data';
+import { personCost } from '@/features/engine';
+import { OpeningInfo } from '@/components/opening-info';
 import { money } from '@/lib/utils';
-import { Mascot } from '@/components/mascot';
+import { ActivityIllustration } from '@/components/activity-illustration';
 import { PlaceActions } from '@/components/place-actions';
-import { PlaceReviews } from '@/components/place-reviews';
-export const dynamic = 'force-dynamic';
+import { PlaceCard } from '@/components/place-card';
+export function generateStaticParams() {
+  return places.map(({ slug }) => ({ slug }));
+}
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
-  const place = await db.place.findFirst({
-    where: { slug, ...publicPlace() },
-    select: { name: true, isIllustrative: true },
-  });
-  return {
-    title: place?.name || 'Địa điểm',
-    robots: place?.isIllustrative ? { index: false, follow: false } : undefined,
-  };
-}
-function fmtTime(mins: number) {
-  const normalized = mins % 1440;
-  const h = Math.floor(normalized / 60)
-    .toString()
-    .padStart(2, '0');
-  const m = (normalized % 60).toString().padStart(2, '0');
-  return `${h}:${m}`;
-}
-function getOpeningInfo(raw: unknown) {
-  if (!raw || typeof raw !== 'object') return null;
-  const record = raw as Record<string, { open?: number; close?: number }>;
-  const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
-  const day = String(vnNow.getUTCDay());
-  const slot = record[day] || record['0'];
-  const previous = record[String((vnNow.getUTCDay() + 6) % 7)];
-  if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
-    return null;
-  const nowMin = vnNow.getUTCHours() * 60 + vnNow.getUTCMinutes();
-  if (slot.open === 0 && slot.close === 1440)
-    return { range: 'Mở cửa 24 giờ', status: 'open' as const, label: 'Mở cửa 24 giờ' };
-  const validPrevious: { open: number; close: number } | null =
-    previous &&
-    typeof previous.open === 'number' &&
-    typeof previous.close === 'number'
-      ? { open: previous.open, close: previous.close }
-      : null;
-  const overnightPrevious =
-    validPrevious !== null &&
-    validPrevious.close > 1440 &&
-    nowMin < validPrevious.close - 1440;
-  const activeSlot: { open: number; close: number } = overnightPrevious
-    ? validPrevious!
-    : { open: slot.open as number, close: slot.close as number };
-  const isOpen = overnightPrevious || (nowMin >= slot.open && nowMin < slot.close);
-  const closingSoon = isOpen && activeSlot.close - (overnightPrevious ? nowMin + 1440 : nowMin) <= 45;
-  return {
-    range: `${fmtTime(activeSlot.open)} – ${fmtTime(activeSlot.close)}`,
-    status: closingSoon
-      ? ('closing' as const)
-      : isOpen
-        ? ('open' as const)
-        : ('closed' as const),
-    label: closingSoon
-      ? 'Sắp đóng cửa'
-      : isOpen
-        ? 'Đang mở cửa'
-        : 'Đã đóng cửa',
-  };
+  return { title: bySlug.get((await params).slug)?.name };
 }
 export default async function Page({
   params,
@@ -77,15 +31,38 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const p = await db.place.findFirst({
-    where: { slug, ...publicPlace() },
-    include: placeInclude,
-  });
+  const p = bySlug.get(slug);
   if (!p) notFound();
-  const cost = estimatedCost(p);
-  const hours = getOpeningInfo(p.openingHours);
+  const cost = personCost(p.priceMax, p.priceUnit, p.durationMinutes);
+  const primaryCat = p.activities[0]?.activity.category;
+  const relatedPlaces = places
+    .filter(
+      (x) =>
+        x.slug !== slug &&
+        x.area === p.area &&
+        x.activities.some((a) => a.activity.category.slug === primaryCat?.slug),
+    )
+    .slice(0, 3);
   return (
-    <div className="page-shell content-page" style={{ paddingTop: 40 }}>
+    <div className="page-shell content-page" style={{ paddingTop: 28 }}>
+      <nav className="detail-breadcrumb" aria-label="Điều hướng">
+        <Link href="/explore" className="breadcrumb-back">
+          <ArrowLeft size={15} />
+          Khám phá
+        </Link>
+        <ChevronRight size={14} className="breadcrumb-sep" />
+        <Link href={'/explore?area=' + encodeURIComponent(p.area)}>
+          {p.area}
+        </Link>
+        {primaryCat && (
+          <>
+            <ChevronRight size={14} className="breadcrumb-sep" />
+            <Link href={'/explore?category=' + primaryCat.slug}>
+              {primaryCat.name}
+            </Link>
+          </>
+        )}
+      </nav>
       {p.isIllustrative && (
         <p className="notice">
           Địa điểm minh họa — tên, địa chỉ, giá và giờ mở cửa chỉ dùng để kiểm
@@ -101,7 +78,16 @@ export default async function Page({
               alt={`Ảnh ${p.name}`}
             />
           ) : (
-            <Mascot />
+            <ActivityIllustration
+              categorySlug={p.activities[0]?.activity.category.slug}
+              activitySlug={p.activities[0]?.activity.slug}
+              label={
+                p.activities[0]?.activity.name ||
+                p.activities[0]?.activity.category.name ||
+                'Địa điểm'
+              }
+              large
+            />
           )}
         </div>
         <div className="detail-copy">
@@ -114,7 +100,9 @@ export default async function Page({
             <p>
               <MapPin size={20} />
               <span>
-                {p.address}, {p.area}
+                {p.address.includes(p.area)
+                  ? p.address
+                  : p.address + ', ' + p.area}
               </span>
             </p>
             <p>
@@ -125,16 +113,7 @@ export default async function Page({
             </p>
             <p>
               <Clock size={20} />
-              {hours ? (
-                <>
-                  Giờ mở cửa hôm nay: {hours.range}
-                  <span className={'status-badge ' + hours.status}>
-                    {hours.label}
-                  </span>
-                </>
-              ) : (
-                'Giờ mở cửa chưa cập nhật'
-              )}
+              <OpeningInfo raw={p.openingHours} />
             </p>
           </div>
           <div className="button-row" style={{ justifyContent: 'flex-start' }}>
@@ -153,61 +132,54 @@ export default async function Page({
               </a>
             )}
             {p.links
-              .filter(
-                (l) =>
-                  l.isOfficial && l.verifiedAt && l.url.startsWith('https://'),
-              )
+              .filter((l) => l.isOfficial && l.url.startsWith('https://'))
+              .slice(0, 1)
               .map((l) => (
                 <a
-                  key={l.id}
+                  key={l.url}
                   className="button button-outline"
                   href={l.url}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <ExternalLink size={15} />
-                  {l.platform}
-                </a>
-              ))}
-            {p.sources
-              .filter(
-                (source) =>
-                  source.sourceUrl.startsWith('https://') &&
-                  source.sourceUrl !== p.imageUrl &&
-                  !/\.(?:jpe?g|png|webp|gif)(?:\?|$)/i.test(source.sourceUrl) &&
-                  !source.sourceUrl.includes('fbcdn.net'),
-              )
-              .slice(0, 1)
-              .map((source) => (
-                <a
-                  key={source.id}
-                  className="button button-outline"
-                  href={source.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ExternalLink size={15} />
-                  Website / Instagram
+                  Website
                 </a>
               ))}
           </div>
-          <PlaceActions id={p.id} name={p.name} />
+          <PlaceActions name={p.name} />
         </div>
       </div>
-      <PlaceReviews placeId={p.id} />
+      {relatedPlaces.length > 0 && (
+        <section className="section" style={{ marginTop: 42 }}>
+          <div className="section-heading">
+            <div>
+              <h2>Gợi ý thêm tại {p.area}</h2>
+              <p>Những địa điểm cùng khu vực bạn có thể ghé thử.</p>
+            </div>
+            <Link
+              href={'/explore?area=' + encodeURIComponent(p.area)}
+              className="text-link"
+            >
+              Xem thêm ở {p.area}
+            </Link>
+          </div>
+          <div className="place-grid">
+            {relatedPlaces.map((rel) => (
+              <PlaceCard key={rel.id} place={rel} />
+            ))}
+          </div>
+        </section>
+      )}
       <div className="source-list">
         <h2 style={{ fontSize: '1.2rem', marginBottom: 14 }}>
           Thông tin & nguồn dữ liệu
         </h2>
         <p>
-          Cập nhật:{' '}
-          {p.updatedAt.toLocaleDateString('vi-VN', {
-            timeZone: 'Asia/Ho_Chi_Minh',
-          })}
-          . Giá chỉ mang tính tham khảo; hãy xác nhận với địa điểm trước khi đi.
+          Giá chỉ mang tính tham khảo; hãy xác nhận với địa điểm trước khi đi.
         </p>
         {p.sources.map((s) => (
-          <p key={s.id}>
+          <p key={s.sourceUrl}>
             {s.sourceType === 'ILLUSTRATIVE' ? (
               s.licenseInformation
             ) : (

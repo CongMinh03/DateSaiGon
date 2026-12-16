@@ -11,11 +11,11 @@ export const infoPages: Record<
       },
       {
         heading: 'Nguồn dữ liệu',
-        text: 'Địa điểm thực tế cần có nguồn, ngày kiểm tra và trạng thái xác minh. Dữ liệu minh họa được gắn nhãn, chỉ bật trong môi trường phát triển và bị loại khỏi truy vấn production. Hình minh họa hoạt động và mascot được tạo riêng cho dự án; không phải ảnh chụp cơ sở.',
+        text: 'Thông tin được tổng hợp từ OpenStreetMap (© OpenStreetMap contributors, ODbL) và các nguồn ghi trên trang địa điểm. Hình vẽ hoạt động là minh họa.',
       },
       {
         heading: 'Giá và thông tin',
-        text: 'Giá chỉ mang tính tham khảo. Giờ mở cửa có thể thay đổi. Luôn liên hệ cơ sở trước khi tới. Dùng chức năng báo thông tin sai trên trang địa điểm để gửi yêu cầu kiểm tra.',
+        text: 'Giá chỉ mang tính tham khảo. Giờ mở cửa có thể thay đổi. Luôn liên hệ cơ sở trước khi tới.',
       },
     ],
   },
@@ -24,15 +24,15 @@ export const infoPages: Record<
     sections: [
       {
         heading: 'Dữ liệu sử dụng',
-        text: 'Khi đăng ký, ứng dụng lưu tên đăng nhập và bản hash mật khẩu có salt riêng. Không lưu mật khẩu gốc hoặc mật khẩu xác nhận. Không yêu cầu email hay số điện thoại. Địa điểm yêu thích được giữ riêng tư. Khi bạn đồng ý đăng đánh giá, tên hiển thị do bạn chọn, số sao, nội dung và thời gian đánh giá sẽ được công khai. Email và thông tin đăng nhập không xuất hiện trong đánh giá.',
+        text: 'Địa điểm đã lưu chỉ nằm trong trình duyệt của bạn. Xóa dữ liệu trang web sẽ xóa danh sách này.',
       },
       {
-        heading: 'Vị trí và phiên đăng nhập',
-        text: 'Bạn chọn khu vực thủ công. Ứng dụng không yêu cầu truy cập GPS. Cookie phiên đăng nhập dùng để xác thực; được bảo vệ bằng HttpOnly và Secure khi sử dụng HTTPS.',
+        heading: 'Vị trí',
+        text: 'Bạn chọn khu vực thủ công. Ứng dụng không yêu cầu truy cập GPS.',
       },
       {
-        heading: 'Quản lý dữ liệu',
-        text: 'Bạn có thể bỏ lưu địa điểm, sửa/xóa đánh giá của mình và đăng xuất. Luồng tự xóa toàn bộ tài khoản chưa được triển khai; bản phát hành công khai cần bổ sung đầu mối hỗ trợ và chính sách lưu giữ trước khi nhận người dùng thực tế.',
+        heading: 'Nhạc và liên kết ngoài',
+        text: 'Trình phát nhạc YouTube và các trang liên kết ngoài có chính sách bảo mật riêng.',
       },
     ],
   },
@@ -42,14 +42,6 @@ export const infoPages: Record<
       {
         heading: 'Sử dụng thông tin',
         text: 'Hẹn Đâu Đây? cung cấp gợi ý hoạt động, không nhận đặt chỗ hay thanh toán. Bạn cần kiểm tra giá, giờ mở cửa và điều kiện dịch vụ trực tiếp với địa điểm.',
-      },
-      {
-        heading: 'Nội dung đóng góp',
-        text: 'Chỉ gửi thông tin bạn có quyền sử dụng, kèm nguồn để kiểm tra. Không gửi thông tin riêng tư của người khác. Thông tin địa điểm mới được kiểm duyệt trước khi công bố. Đánh giá được đăng công khai sau khi bạn đồng ý và có thể bị quản trị viên ẩn nếu vi phạm.',
-      },
-      {
-        heading: 'Bản phát triển',
-        text: 'Đây là bản phát triển. Các bản ghi gắn nhãn minh họa không đại diện cho địa điểm thật. Chức năng tài khoản chỉ khả dụng sau khi cấu hình dịch vụ xác thực.',
       },
     ],
   },

@@ -12,7 +12,19 @@ import {
 } from 'lucide-react';
 import { Mascot } from './mascot';
 import { PlaceCard, artIcons } from './place-card';
-import type { PlaceView } from '@/server/catalog';
+import {
+  activities,
+  loadPlaces,
+  filterPlaces,
+  type PlaceView,
+} from '@/lib/static-catalog';
+function shuffle<T>(items: T[]) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
 
 type ActivityChoice = {
   id: string;
@@ -76,43 +88,50 @@ export function RandomExperience({
 
   const reduced = useReducedMotion();
 
+  async function pool() {
+    const places = filterPlaces(await loadPlaces(), {
+      area,
+      category,
+      budget: budget ? Number(budget) : undefined,
+    });
+    const ids = new Set(places.flatMap((p) => p.activitySlugs));
+    const choices = shuffle(
+      activities.filter(
+        (a) => ids.has(a.id) && (!category || category === a.category.slug),
+      ),
+    ).sort(
+      (a, b) => Number(recent.includes(a.id)) - Number(recent.includes(b.id)),
+    );
+    return { places, choices };
+  }
   async function draw(keep = false, forcedActivityId?: string) {
     setBusy(true);
     setError('');
     try {
       const targetId =
         forcedActivityId || (keep ? result?.activity?.id : undefined);
-      const res = await fetch(
-        '/api/random/' + (targetId ? 'places' : 'activity'),
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            area,
-            category,
-            ...(budget ? { budget: Number(budget) } : {}),
-            recent,
-            ...(targetId
-              ? {
-                  activityId: targetId,
-                  exclude: keep ? result?.places.map((p) => p.id) || [] : [],
-                }
-              : {}),
-          }),
-        },
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      if (keep && !data.data.places.length) {
+      const { places, choices } = await pool();
+      const activity = targetId
+        ? choices.find((a) => a.id === targetId)
+        : choices[0];
+      if (!activity)
+        throw Error('Chưa có hoạt động phù hợp. Thử mở rộng bộ lọc nhé!');
+      const selected = shuffle(
+        places.filter(
+          (p) =>
+            p.activitySlugs.includes(activity.id) &&
+            (!keep || !result?.places.some((old) => old.id === p.id)),
+        ),
+      ).slice(0, 3);
+      if (!selected.length) {
         setError(
           'Bạn đã xem hết địa điểm phù hợp của hoạt động này. Thử đổi hoạt động hoặc mở rộng bộ lọc nhé.',
         );
         return;
       }
-      setResult(data.data);
+      setResult({ activity, places: selected });
       if (!keep) setChallenge(CHALLENGES[recent.length % CHALLENGES.length]);
-      if (data.data.activity)
-        setRecent((r) => [...r.slice(-9), data.data.activity.id]);
+      setRecent((r) => [...r.slice(-9), activity.id]);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Chưa mở được hộp quà');
     } finally {
@@ -126,19 +145,7 @@ export function RandomExperience({
     setResult(null);
     setVetoed([]);
     try {
-      const res = await fetch('/api/random/trio', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          area,
-          category,
-          ...(budget ? { budget: Number(budget) } : {}),
-          recent,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      const list: ActivityChoice[] = data.data.activities || [];
+      const list = (await pool()).choices.slice(0, 3);
       if (!list.length) {
         setTrio([]);
         setError(
@@ -175,19 +182,7 @@ export function RandomExperience({
     setP2Likes([]);
     setCardIndex(0);
     try {
-      const res = await fetch('/api/random/deck', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          area,
-          category,
-          ...(budget ? { budget: Number(budget) } : {}),
-          recent,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-      const list: ActivityChoice[] = data.data.activities || [];
+      const list = (await pool()).choices.slice(0, 10);
       if (!list.length) {
         setDeck([]);
         setMatchPhase('idle');
@@ -207,7 +202,8 @@ export function RandomExperience({
 
   useEffect(() => {
     if (initialMode === 'trio') void Promise.resolve().then(() => drawTrio());
-    if (initialMode === 'match') void Promise.resolve().then(() => startMatchDeck());
+    if (initialMode === 'match')
+      void Promise.resolve().then(() => startMatchDeck());
     // The page key remounts this component when a mode link is opened.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialMode]);
@@ -313,7 +309,10 @@ export function RandomExperience({
             className={'mode-tab ' + (mode === 'match' ? 'active' : '')}
             onClick={() => switchMode('match')}
           >
-            <Heart size={16} fill={mode === 'match' ? 'currentColor' : 'none'} />
+            <Heart
+              size={16}
+              fill={mode === 'match' ? 'currentColor' : 'none'}
+            />
             Vuốt để chốt
           </button>
         </div>
@@ -695,7 +694,9 @@ export function RandomExperience({
                               </span>
                               <span className="match-badge">
                                 <Heart size={12} fill="currentColor" />
-                                {selected ? 'Đang xem địa điểm' : 'Xem địa điểm'}
+                                {selected
+                                  ? 'Đang xem địa điểm'
+                                  : 'Xem địa điểm'}
                               </span>
                             </div>
                             <h3>{m.name}</h3>
@@ -732,9 +733,7 @@ export function RandomExperience({
                       onClick={() =>
                         void draw(
                           false,
-                          anyLikedIds[
-                            Math.floor(anyLikedIds.length / 2)
-                          ],
+                          anyLikedIds[Math.floor(anyLikedIds.length / 2)],
                         )
                       }
                     >
@@ -776,7 +775,10 @@ export function RandomExperience({
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2>
-              <Sparkles size={24} style={{ display: 'inline', marginRight: 8 }} />
+              <Sparkles
+                size={24}
+                style={{ display: 'inline', marginRight: 8 }}
+              />
               {result.activity?.name || 'Chiếc hộp chưa có lựa chọn phù hợp'}
             </h2>
             <p>

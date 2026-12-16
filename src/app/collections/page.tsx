@@ -1,13 +1,7 @@
 import Link from 'next/link';
-import { db } from '@/lib/prisma';
-import { publicPlace } from '@/server/catalog';
-export const dynamic = 'force-dynamic';
+import { collections as rows } from '@/lib/static-data';
 export const metadata = { title: 'Bộ sưu tập hẹn hò' };
 export default async function Page() {
-  const rows = await db.collection.findMany({
-    where: { places: { some: { place: publicPlace() } } },
-    take: 30,
-  });
   return (
     <div className="page-shell content-page">
       <div className="page-title">
@@ -17,7 +11,7 @@ export default async function Page() {
       <div className="activity-list">
         {rows.map((c) => (
           <Link
-            key={c.id}
+            key={c.slug}
             href={'/collections/' + c.slug}
             className="panel art-lavender"
           >

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { MusicPlayer } from '@/components/music-player';
-import { VisitTracker } from '@/components/visit-tracker';
+
 import { SessionProvider } from '@/components/session-context';
 import '@fontsource/nunito/latin-800.css';
 import '@fontsource/nunito/vietnamese-800.css';
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s | Hẹn Đâu Đây?',
   },
   description:
-    'Tìm một hoạt động mới, khám phá địa điểm và chia sẻ đánh giá chân thành. Bắt đầu một kỷ niệm tại Sài Gòn.',
+    'Tìm một hoạt động mới, khám phá địa điểm và chia sẻ nơi hẹn với bạn bè. Bắt đầu một kỷ niệm tại Sài Gòn.',
   openGraph: { locale: 'vi_VN', type: 'website', siteName: 'Hẹn Đâu Đây?' },
 };
 export default function RootLayout({
@@ -46,7 +46,6 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
           <MusicPlayer src={musicSrc} />
-          <VisitTracker />
         </SessionProvider>
       </body>
     </html>

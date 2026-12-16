@@ -9,3 +9,6 @@ test-results/
 .DS_Store
 .local/
 backups/
+out/
+.vercel/
+!public/uploads/places/.gitkeep

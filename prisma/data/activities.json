@@ -1,0 +1,904 @@
+[
+  {
+    "slug": "an-uong",
+    "name": "Ăn uống",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "an-uong-an-local",
+        "name": "Ăn local",
+        "indoor": true,
+        "description": "Gợi ý ăn local cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-an-vat",
+        "name": "Ăn vặt",
+        "indoor": true,
+        "description": "Gợi ý ăn vặt cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-buffet",
+        "name": "Buffet",
+        "indoor": true,
+        "description": "Gợi ý buffet cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-o-au",
+        "name": "Đồ Âu",
+        "indoor": true,
+        "description": "Gợi ý đồ âu cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-o-han",
+        "name": "Đồ Hàn",
+        "indoor": true,
+        "description": "Gợi ý đồ hàn cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-o-nhat",
+        "name": "Đồ Nhật",
+        "indoor": true,
+        "description": "Gợi ý đồ nhật cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-o-thai",
+        "name": "Đồ Thái",
+        "indoor": true,
+        "description": "Gợi ý đồ thái cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-o-trung",
+        "name": "Đồ Trung",
+        "indoor": true,
+        "description": "Gợi ý đồ trung cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-fast-food",
+        "name": "Fast Food",
+        "indoor": true,
+        "description": "Gợi ý fast food cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-fine-dining",
+        "name": "Fine Dining",
+        "indoor": true,
+        "description": "Gợi ý fine dining cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-food-tour",
+        "name": "Food Tour",
+        "indoor": true,
+        "description": "Gợi ý food tour cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "an-uong-lau-nuong",
+        "name": "Lẩu & nướng",
+        "indoor": true,
+        "description": "Gợi ý lẩu & nướng cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "cafe",
+    "name": "Cà phê",
+    "color": "cream",
+    "activities": [
+      {
+        "slug": "cafe-4",
+        "name": "Cà phê đặc sản & trò chuyện",
+        "indoor": true,
+        "description": "Thưởng thức cà phê pha máy, cold brew và dành thời gian trò chuyện cùng nhau."
+      },
+      {
+        "slug": "cafe-2",
+        "name": "Cà phê sách",
+        "indoor": true,
+        "description": "Không gian yên tĩnh ấm cúng để cùng đọc sách, làm việc hoặc tâm sự nhẹ nhàng."
+      },
+      {
+        "slug": "cafe-1",
+        "name": "Cà phê sân vườn",
+        "indoor": false,
+        "description": "Ngồi giữa cây xanh thoáng mát, nhâm nhi cà phê và trò chuyện cùng nhau."
+      },
+      {
+        "slug": "cafe-3",
+        "name": "Cà phê view sông & rooftop",
+        "indoor": false,
+        "description": "Ngắm hoàng hôn bên sông Sài Gòn hoặc thư giãn trên tầng cao thoáng gió."
+      }
+    ]
+  },
+  {
+    "slug": "ca-phe-tra-sua",
+    "name": "Cà phê & Trà sữa",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "ca-phe-tra-sua-cafe-24-7",
+        "name": "Cafe 24/7",
+        "indoor": true,
+        "description": "Gợi ý cafe 24/7 cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-acoustic",
+        "name": "Cafe acoustic",
+        "indoor": true,
+        "description": "Gợi ý cafe acoustic cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-check-in",
+        "name": "Cafe check-in",
+        "indoor": true,
+        "description": "Gợi ý cafe check-in cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-chill",
+        "name": "Cafe chill",
+        "indoor": true,
+        "description": "Gợi ý cafe chill cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-concept",
+        "name": "Cafe concept",
+        "indoor": true,
+        "description": "Gợi ý cafe concept cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-rooftop",
+        "name": "Cafe rooftop",
+        "indoor": true,
+        "description": "Gợi ý cafe rooftop cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-sach",
+        "name": "Cafe sách",
+        "indoor": true,
+        "description": "Gợi ý cafe sách cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-san-vuon",
+        "name": "Cafe sân vườn",
+        "indoor": true,
+        "description": "Gợi ý cafe sân vườn cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-cafe-thu-cung",
+        "name": "Cafe thú cưng",
+        "indoor": true,
+        "description": "Gợi ý cafe thú cưng cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-matcha",
+        "name": "Matcha",
+        "indoor": true,
+        "description": "Gợi ý matcha cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-tra-chieu",
+        "name": "Trà chiều",
+        "indoor": true,
+        "description": "Gợi ý trà chiều cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ca-phe-tra-sua-tra-sua",
+        "name": "Trà sữa",
+        "indoor": true,
+        "description": "Gợi ý trà sữa cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "chill-ve-dem",
+    "name": "Chill về đêm",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "chill-ve-dem-acoustic",
+        "name": "Acoustic",
+        "indoor": true,
+        "description": "Gợi ý acoustic cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-an-dem",
+        "name": "Ăn đêm",
+        "indoor": true,
+        "description": "Gợi ý ăn đêm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-cho-dem",
+        "name": "Chợ đêm",
+        "indoor": true,
+        "description": "Gợi ý chợ đêm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-cocktail-bar",
+        "name": "Cocktail Bar",
+        "indoor": true,
+        "description": "Gợi ý cocktail bar cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-concert",
+        "name": "Concert",
+        "indoor": true,
+        "description": "Gợi ý concert cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-dao-pho-dem",
+        "name": "Dạo phố đêm",
+        "indoor": true,
+        "description": "Gợi ý dạo phố đêm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-jazz-bar",
+        "name": "Jazz Bar",
+        "indoor": true,
+        "description": "Gợi ý jazz bar cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-live-music",
+        "name": "Live Music",
+        "indoor": true,
+        "description": "Gợi ý live music cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-pub",
+        "name": "Pub",
+        "indoor": true,
+        "description": "Gợi ý pub cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-rooftop-bar",
+        "name": "Rooftop Bar",
+        "indoor": true,
+        "description": "Gợi ý rooftop bar cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chill-ve-dem-speakeasy",
+        "name": "Speakeasy",
+        "indoor": true,
+        "description": "Gợi ý speakeasy cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "chup-anh",
+    "name": "Chụp ảnh",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "chup-anh-chup-anh-concept",
+        "name": "Chụp ảnh concept",
+        "indoor": true,
+        "description": "Gợi ý chụp ảnh concept cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-chup-anh-couple",
+        "name": "Chụp ảnh couple",
+        "indoor": true,
+        "description": "Gợi ý chụp ảnh couple cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-chup-anh-film",
+        "name": "Chụp ảnh film",
+        "indoor": true,
+        "description": "Gợi ý chụp ảnh film cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-chup-anh-ngoai-canh",
+        "name": "Chụp ảnh ngoại cảnh",
+        "indoor": true,
+        "description": "Gợi ý chụp ảnh ngoại cảnh cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-chup-anh-studio",
+        "name": "Chụp ảnh studio",
+        "indoor": true,
+        "description": "Gợi ý chụp ảnh studio cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-photo-walk",
+        "name": "Photo Walk",
+        "indoor": true,
+        "description": "Gợi ý photo walk cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-photobooth",
+        "name": "Photobooth",
+        "indoor": true,
+        "description": "Gợi ý photobooth cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "chup-anh-self-photo",
+        "name": "Self-photo",
+        "indoor": true,
+        "description": "Gợi ý self-photo cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "giai-tri",
+    "name": "Giải trí",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "giai-tri-arcade",
+        "name": "Arcade",
+        "indoor": true,
+        "description": "Gợi ý arcade cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-board-game",
+        "name": "Board game",
+        "indoor": true,
+        "description": "Gợi ý board game cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-bowling",
+        "name": "Bowling",
+        "indoor": true,
+        "description": "Gợi ý bowling cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-choi-vr",
+        "name": "Chơi VR",
+        "indoor": true,
+        "description": "Gợi ý chơi vr cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-cong-vien-giai-tri",
+        "name": "Công viên giải trí",
+        "indoor": true,
+        "description": "Gợi ý công viên giải trí cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-escape-room",
+        "name": "Escape Room",
+        "indoor": true,
+        "description": "Gợi ý escape room cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-gap-gau-bong",
+        "name": "Gắp gấu bông",
+        "indoor": true,
+        "description": "Gợi ý gắp gấu bông cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-go-kart",
+        "name": "Go Kart",
+        "indoor": true,
+        "description": "Gợi ý go kart cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-karaoke",
+        "name": "Karaoke",
+        "indoor": true,
+        "description": "Gợi ý karaoke cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-nha-ma",
+        "name": "Nhà ma",
+        "indoor": true,
+        "description": "Gợi ý nhà ma cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-thuy-cung",
+        "name": "Thủy cung",
+        "indoor": true,
+        "description": "Gợi ý thủy cung cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "giai-tri-xem-phim",
+        "name": "Xem phim",
+        "indoor": true,
+        "description": "Gợi ý xem phim cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "mua-sam",
+    "name": "Mua sắm",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "mua-sam-blind-box",
+        "name": "Blind Box",
+        "indoor": true,
+        "description": "Gợi ý blind box cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-i-mall",
+        "name": "Đi mall",
+        "indoor": true,
+        "description": "Gợi ý đi mall cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-flea-market",
+        "name": "Flea Market",
+        "indoor": true,
+        "description": "Gợi ý flea market cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-hoi-cho",
+        "name": "Hội chợ",
+        "indoor": true,
+        "description": "Gợi ý hội chợ cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-local-brand",
+        "name": "Local Brand",
+        "indoor": true,
+        "description": "Gợi ý local brand cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-mua-do-couple",
+        "name": "Mua đồ couple",
+        "indoor": true,
+        "description": "Gợi ý mua đồ couple cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-mua-phu-kien",
+        "name": "Mua phụ kiện",
+        "indoor": true,
+        "description": "Gợi ý mua phụ kiện cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-shopping",
+        "name": "Shopping",
+        "indoor": true,
+        "description": "Gợi ý shopping cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-thrift-shop",
+        "name": "Thrift Shop",
+        "indoor": true,
+        "description": "Gợi ý thrift shop cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "mua-sam-window-shopping",
+        "name": "Window Shopping",
+        "indoor": true,
+        "description": "Gợi ý window shopping cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "ngoai-troi",
+    "name": "Ngoài trời",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "ngoai-troi-camping",
+        "name": "Camping",
+        "indoor": false,
+        "description": "Gợi ý camping cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-cheo-sup",
+        "name": "Chèo SUP",
+        "indoor": false,
+        "description": "Gợi ý chèo sup cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-dao-pho",
+        "name": "Dạo phố",
+        "indoor": false,
+        "description": "Gợi ý dạo phố cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-ap-xe",
+        "name": "Đạp xe",
+        "indoor": false,
+        "description": "Gợi ý đạp xe cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-i-metro",
+        "name": "Đi metro",
+        "indoor": false,
+        "description": "Gợi ý đi metro cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-i-nong-trai",
+        "name": "Đi nông trại",
+        "indoor": false,
+        "description": "Gợi ý đi nông trại cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-i-waterbus",
+        "name": "Đi Waterbus",
+        "indoor": false,
+        "description": "Gợi ý đi waterbus cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-ngam-hoang-hon",
+        "name": "Ngắm hoàng hôn",
+        "indoor": false,
+        "description": "Gợi ý ngắm hoàng hôn cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-picnic",
+        "name": "Picnic",
+        "indoor": false,
+        "description": "Gợi ý picnic cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-so-thu",
+        "name": "Sở thú",
+        "indoor": false,
+        "description": "Gợi ý sở thú cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-tha-dieu",
+        "name": "Thả diều",
+        "indoor": false,
+        "description": "Gợi ý thả diều cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "ngoai-troi-trekking",
+        "name": "Trekking",
+        "indoor": false,
+        "description": "Gợi ý trekking cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "staycation",
+    "name": "Staycation & Nghỉ dưỡng",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "staycation-airbnb",
+        "name": "Airbnb",
+        "indoor": true,
+        "description": "Gợi ý airbnb cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-can-ho-view-dep",
+        "name": "Căn hộ view đẹp",
+        "indoor": true,
+        "description": "Gợi ý căn hộ view đẹp cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-glamping",
+        "name": "Glamping",
+        "indoor": true,
+        "description": "Gợi ý glamping cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-homestay",
+        "name": "Homestay",
+        "indoor": true,
+        "description": "Gợi ý homestay cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-hotel-date",
+        "name": "Hotel Date",
+        "indoor": true,
+        "description": "Gợi ý hotel date cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-nghi-duong-cuoi-tuan",
+        "name": "Nghỉ dưỡng cuối tuần",
+        "indoor": true,
+        "description": "Gợi ý nghỉ dưỡng cuối tuần cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-resort",
+        "name": "Resort",
+        "indoor": true,
+        "description": "Gợi ý resort cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "staycation-villa",
+        "name": "Villa",
+        "indoor": true,
+        "description": "Gợi ý villa cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "the-thao",
+    "name": "Thể thao",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "the-thao-ban-cung",
+        "name": "Bắn cung",
+        "indoor": true,
+        "description": "Gợi ý bắn cung cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-bida",
+        "name": "Bida",
+        "indoor": true,
+        "description": "Gợi ý bida cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-boi-loi",
+        "name": "Bơi lội",
+        "indoor": true,
+        "description": "Gợi ý bơi lội cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-bong-ban",
+        "name": "Bóng bàn",
+        "indoor": true,
+        "description": "Gợi ý bóng bàn cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-cau-long",
+        "name": "Cầu lông",
+        "indoor": true,
+        "description": "Gợi ý cầu lông cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-hoc-nhay",
+        "name": "Học nhảy",
+        "indoor": true,
+        "description": "Gợi ý học nhảy cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-leo-nui-trong-nha",
+        "name": "Leo núi trong nhà",
+        "indoor": true,
+        "description": "Gợi ý leo núi trong nhà cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-pickleball",
+        "name": "Pickleball",
+        "indoor": true,
+        "description": "Gợi ý pickleball cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-tap-gym",
+        "name": "Tập gym",
+        "indoor": true,
+        "description": "Gợi ý tập gym cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-tennis",
+        "name": "Tennis",
+        "indoor": true,
+        "description": "Gợi ý tennis cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-truot-bang",
+        "name": "Trượt băng",
+        "indoor": true,
+        "description": "Gợi ý trượt băng cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-truot-patin",
+        "name": "Trượt patin",
+        "indoor": true,
+        "description": "Gợi ý trượt patin cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "thu-gian-lam-dep",
+    "name": "Thư giãn & Làm đẹp",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "thu-gian-lam-dep-goi-dau-duong-sinh",
+        "name": "Gội đầu dưỡng sinh",
+        "indoor": true,
+        "description": "Gợi ý gội đầu dưỡng sinh cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-jjimjilbang",
+        "name": "Jjimjilbang",
+        "indoor": true,
+        "description": "Gợi ý jjimjilbang cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-lam-nail",
+        "name": "Làm nail",
+        "indoor": true,
+        "description": "Gợi ý làm nail cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-massage",
+        "name": "Massage",
+        "indoor": true,
+        "description": "Gợi ý massage cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-onsen",
+        "name": "Onsen",
+        "indoor": true,
+        "description": "Gợi ý onsen cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-pilates",
+        "name": "Pilates",
+        "indoor": true,
+        "description": "Gợi ý pilates cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-skincare",
+        "name": "Skincare",
+        "indoor": true,
+        "description": "Gợi ý skincare cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-spa-couple",
+        "name": "Spa couple",
+        "indoor": true,
+        "description": "Gợi ý spa couple cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-xong-hoi",
+        "name": "Xông hơi",
+        "indoor": true,
+        "description": "Gợi ý xông hơi cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "thu-gian-lam-dep-yoga",
+        "name": "Yoga",
+        "indoor": true,
+        "description": "Gợi ý yoga cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "van-hoa",
+    "name": "Văn hóa",
+    "color": "cream",
+    "activities": [
+      {
+        "slug": "tham-quan-di-san",
+        "name": "Tham quan di sản",
+        "indoor": true,
+        "description": "Dành một buổi để cùng khám phá bảo tàng và di tích lịch sử."
+      }
+    ]
+  },
+  {
+    "slug": "van-hoa-nghe-thuat",
+    "name": "Văn hóa & Nghệ thuật",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "van-hoa-nghe-thuat-art-date",
+        "name": "Art Date",
+        "indoor": true,
+        "description": "Gợi ý art date cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-bao-tang",
+        "name": "Bảo tàng",
+        "indoor": true,
+        "description": "Gợi ý bảo tàng cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-gallery",
+        "name": "Gallery",
+        "indoor": true,
+        "description": "Gợi ý gallery cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-nha-sach",
+        "name": "Nhà sách",
+        "indoor": true,
+        "description": "Gợi ý nhà sách cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-nhac-kich",
+        "name": "Nhạc kịch",
+        "indoor": true,
+        "description": "Gợi ý nhạc kịch cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-pho-sach",
+        "name": "Phố sách",
+        "indoor": true,
+        "description": "Gợi ý phố sách cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-tham-quan-di-tich",
+        "name": "Tham quan di tích",
+        "indoor": true,
+        "description": "Gợi ý tham quan di tích cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-tham-quan-kien-truc",
+        "name": "Tham quan kiến trúc",
+        "indoor": true,
+        "description": "Gợi ý tham quan kiến trúc cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-trien-lam",
+        "name": "Triển lãm",
+        "indoor": true,
+        "description": "Gợi ý triển lãm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "van-hoa-nghe-thuat-xem-kich",
+        "name": "Xem kịch",
+        "indoor": true,
+        "description": "Gợi ý xem kịch cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  },
+  {
+    "slug": "workshop-diy",
+    "name": "Workshop & DIY",
+    "color": "pink",
+    "activities": [
+      {
+        "slug": "workshop-diy-cam-hoa",
+        "name": "Cắm hoa",
+        "indoor": true,
+        "description": "Gợi ý cắm hoa cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-banh",
+        "name": "Làm bánh",
+        "indoor": true,
+        "description": "Gợi ý làm bánh cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-charm",
+        "name": "Làm charm",
+        "indoor": true,
+        "description": "Gợi ý làm charm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-do-handmade",
+        "name": "Làm đồ handmade",
+        "indoor": true,
+        "description": "Gợi ý làm đồ handmade cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-gom",
+        "name": "Làm gốm",
+        "indoor": true,
+        "description": "Gợi ý làm gốm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-nen-thom",
+        "name": "Làm nến thơm",
+        "indoor": true,
+        "description": "Gợi ý làm nến thơm cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-nhan-doi",
+        "name": "Làm nhẫn đôi",
+        "indoor": true,
+        "description": "Gợi ý làm nhẫn đôi cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-lam-nuoc-hoa",
+        "name": "Làm nước hoa",
+        "indoor": true,
+        "description": "Gợi ý làm nước hoa cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-moc-len",
+        "name": "Móc len",
+        "indoor": true,
+        "description": "Gợi ý móc len cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-to-tuong",
+        "name": "Tô tượng",
+        "indoor": true,
+        "description": "Gợi ý tô tượng cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-tufting",
+        "name": "Tufting",
+        "indoor": true,
+        "description": "Gợi ý tufting cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "workshop-diy-ve-tranh",
+        "name": "Vẽ tranh",
+        "indoor": true,
+        "description": "Gợi ý vẽ tranh cho một buổi hẹn đáng nhớ."
+      }
+    ]
+  }
+]

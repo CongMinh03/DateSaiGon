@@ -17,6 +17,9 @@ export function PlaceSearchInput({
   const [value, setValue] = useState(defaultValue);
   const [isPending, startTransition] = useTransition();
   const firstRender = useRef(true);
+  useEffect(() => {
+    setValue(defaultValue);
+  }, [defaultValue]);
 
   useEffect(() => {
     if (firstRender.current) {

@@ -1,32 +1,24 @@
-import { redirect } from 'next/navigation';
-import { currentUser } from '@/lib/auth';
-import { db } from '@/lib/prisma';
-import { publicPlace, placeInclude } from '@/server/catalog';
+'use client';
+import { useAppSession } from '@/components/session-context';
+import { usePlaces } from '@/components/use-places';
 import { PlaceCard } from '@/components/place-card';
-export const dynamic = 'force-dynamic';
-export const metadata = {
-  title: 'Địa điểm yêu thích',
-  robots: { index: false, follow: false },
-};
-export default async function Page() {
-  const user = await currentUser();
-  if (!user) redirect('/login');
-  const favorites = await db.favorite.findMany({
-    where: { userId: user.id, place: publicPlace() },
-    include: { place: { include: placeInclude } },
-    take: 100,
-    orderBy: { createdAt: 'desc' },
-  });
+export default function Page() {
+  const { favoriteIds, loaded } = useAppSession();
+  const { places, error } = usePlaces();
+  if (error)
+    return <p role="alert">Chưa tải được danh sách. Hãy tải lại trang.</p>;
+  if (!loaded || !places) return <p>Đang tải…</p>;
+  const favorites = places.filter((p) => favoriteIds.has(p.id));
   return (
     <div className="page-shell content-page">
       <div className="page-title">
         <span className="pill">Danh sách mình cùng đi ♡</span>
         <h1>Những góc hẹn đã lưu</h1>
-        <p>Dành một chỗ cho những cuộc hẹn sắp tới.</p>
+        <p>Danh sách này được lưu riêng trên trình duyệt của bạn.</p>
       </div>
       <div className="place-grid">
         {favorites.map((f) => (
-          <PlaceCard key={f.placeId} place={f.place} saved />
+          <PlaceCard key={f.id} place={f} saved />
         ))}
         {!favorites.length && (
           <div className="empty">

@@ -12,20 +12,46 @@ import {
   MapPin,
   Check,
   ArrowUpRight,
+  Moon,
+  ShoppingBag,
+  BedDouble,
+  Dumbbell,
+  Flower2,
+  Landmark,
 } from 'lucide-react';
 import { Mascot } from '@/components/mascot';
 import { QuickFilter } from '@/components/quick-filter';
 import { PlaceCard } from '@/components/place-card';
-import { homeData } from '@/server/catalog';
-export const revalidate = 60;
+import { homeData } from '@/lib/static-data';
+
 const icons: Record<string, typeof Coffee> = {
   cafe: Coffee,
+  'ca-phe-tra-sua': Coffee,
   workshop: Palette,
+  'workshop-diy': Palette,
   'chup-anh': Camera,
   'ngoai-troi': Trees,
   'an-uong': Utensils,
   'giai-tri': Ticket,
+  'chill-ve-dem': Moon,
+  'mua-sam': ShoppingBag,
+  staycation: BedDouble,
+  'the-thao': Dumbbell,
+  'thu-gian-lam-dep': Flower2,
+  'van-hoa-nghe-thuat': Landmark,
 };
+const QUICK_DISTRICTS = [
+  'Quận 1',
+  'Quận 3',
+  'Quận 5',
+  'Quận 7',
+  'Quận 10',
+  'Quận Bình Thạnh',
+  'Quận Phú Nhuận',
+  'Quận Gò Vấp',
+  'Quận Tân Bình',
+  'Thành phố Thủ Đức',
+];
 export default async function Home() {
   const data = await homeData();
   return (
@@ -139,7 +165,7 @@ export default async function Home() {
               <p>
                 {data.demo
                   ? 'Khám phá cách các thẻ địa điểm hoạt động với dữ liệu minh họa.'
-                  : 'Địa điểm đã xác minh, sẵn sàng cho một cuộc hẹn mới.'}
+                  : 'Từ một góc cà phê đến chuyến dạo sông Sài Gòn.'}
               </p>
             </div>
             <Link href="/explore" className="text-link">
@@ -147,7 +173,7 @@ export default async function Home() {
             </Link>
           </div>
           <div className="place-grid">
-            {data.places.slice(0, 3).map((p) => (
+            {data.places.slice(0, 6).map((p) => (
               <PlaceCard key={p.id} place={p} />
             ))}
           </div>
@@ -175,24 +201,27 @@ export default async function Home() {
             </Link>
           </div>
           <div className="category-grid">
-            {data.categories.slice(0, 6).map((c) => {
-              const Icon = icons[c.slug] || Heart;
-              return (
-                <Link
-                  key={c.id}
-                  className={
-                    'category-card art-' + c.color + ' category-' + c.slug
-                  }
-                  href={'/explore?category=' + c.slug}
-                >
-                  <span className="category-icon">
-                    <Icon size={33} strokeWidth={1.6} />
-                  </span>
-                  <h3>{c.name}</h3>
-                  <span>{c._count.activities} ý tưởng hẹn hò</span>
-                </Link>
-              );
-            })}
+            {data.categories
+              .filter((c) => c.slug !== 'cafe' && c.slug !== 'van-hoa')
+              .slice(0, 12)
+              .map((c) => {
+                const Icon = icons[c.slug] || Heart;
+                return (
+                  <Link
+                    key={c.id}
+                    className={
+                      'category-card art-' + c.color + ' category-' + c.slug
+                    }
+                    href={'/explore?category=' + c.slug}
+                  >
+                    <span className="category-icon">
+                      <Icon size={30} strokeWidth={1.7} />
+                    </span>
+                    <h3>{c.name}</h3>
+                    <span>{c._count.activities} ý tưởng đi chơi</span>
+                  </Link>
+                );
+              })}
           </div>
         </section>
         <section className="outing-board" aria-labelledby="outing-board-title">

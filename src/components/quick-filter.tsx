@@ -1,4 +1,5 @@
 'use client';
+import { filterPlaces, loadPlaces } from '@/lib/static-catalog';
 import { useRouter } from 'next/navigation';
 import { MapPin, Wallet, Sparkles, Search } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -19,15 +20,8 @@ export function QuickFilter({ areas }: { areas: string[] }) {
     const timer = window.setTimeout(async () => {
       setLoadingSuggestions(true);
       try {
-        const response = await fetch(
-          '/api/places?q=' + encodeURIComponent(value) + '&suggest=1',
-          { signal: controller.signal, cache: 'no-store' },
-        );
-        const json = await response.json();
-        if (!response.ok) throw new Error(json.error);
-        const resultItems = Array.isArray(json.data)
-          ? json.data
-          : json.data.items || [];
+        const resultItems = filterPlaces(await loadPlaces(), { q: value });
+        if (controller.signal.aborted) return;
         setSuggestions(
           resultItems.slice(0, 5).map((place: PlaceSuggestion) => ({
             id: place.id,

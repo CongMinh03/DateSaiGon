@@ -9,81 +9,53 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-
-export type SessionUser = {
-  name: string | null;
-  username: string | null;
-  role: string;
-} | null;
-
-type SessionState = {
-  user: SessionUser;
-  favoriteIds: Set<string>;
-  loaded: boolean;
-  setFavoriteLocal: (placeId: string, saved: boolean) => void;
-};
-
-const SessionContext = createContext<SessionState>({
-  user: null,
-  favoriteIds: new Set(),
+const SessionContext = createContext({
+  favoriteIds: new Set<string>(),
   loaded: false,
-  setFavoriteLocal: () => {},
+  setFavoriteLocal: (_id: string, _saved: boolean) => {},
 });
-
 export function SessionProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<SessionUser>(null);
   const [favArray, setFavArray] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
-
   useEffect(() => {
-    let active = true;
-
-    const load = () => {
-      fetch('/api/auth/me', { cache: 'no-store' })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((json) => {
-          if (!active) return;
-          if (json?.data) {
-            setUser(json.data.user ?? null);
-            setFavArray(
-              Array.isArray(json.data.favoriteIds) ? json.data.favoriteIds : [],
-            );
-          }
-          setLoaded(true);
-        })
-        .catch(() => {
-          if (active) setLoaded(true);
-        });
-    };
-
+    function load() {
+      try {
+        const ids = JSON.parse(localStorage.getItem('hen:favorites') || '[]');
+        setFavArray(
+          Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : [],
+        );
+      } catch {
+        setFavArray([]);
+      }
+      setLoaded(true);
+    }
     load();
-    window.addEventListener('auth-changed', load);
-    return () => {
-      active = false;
-      window.removeEventListener('auth-changed', load);
-    };
+    window.addEventListener('storage', load);
+    return () => window.removeEventListener('storage', load);
   }, []);
-
-  const setFavoriteLocal = useCallback((placeId: string, saved: boolean) => {
-    setFavArray((prev) =>
-      saved
-        ? prev.includes(placeId)
-          ? prev
-          : [...prev, placeId]
-        : prev.filter((id) => id !== placeId),
-    );
-  }, []);
-
+  const setFavoriteLocal = useCallback(
+    (id: string, saved: boolean) => {
+      const next = saved
+        ? [...new Set([...favArray, id])]
+        : favArray.filter((x) => x !== id);
+      try {
+        localStorage.setItem('hen:favorites', JSON.stringify(next));
+      } catch {
+        throw Error('Trình duyệt đang chặn lưu dữ liệu.');
+      }
+      setFavArray(next);
+    },
+    [favArray],
+  );
   const favoriteIds = useMemo(() => new Set(favArray), [favArray]);
 
   const value = useMemo(
     () => ({
-      user,
       favoriteIds,
       loaded,
       setFavoriteLocal,
     }),
-    [user, favoriteIds, loaded, setFavoriteLocal],
+    [favoriteIds, loaded, setFavoriteLocal],
   );
 
   return (

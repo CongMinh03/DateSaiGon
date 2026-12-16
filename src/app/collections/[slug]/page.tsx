@@ -1,27 +1,17 @@
-import { db } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
-import { publicPlace, placeInclude, userFavoriteIds } from '@/server/catalog';
+
 import { PlaceCard } from '@/components/place-card';
-export const dynamic = 'force-dynamic';
+import { collections, bySlug } from '@/lib/static-data';
+export function generateStaticParams() {
+  return collections.map(({ slug }) => ({ slug }));
+}
 export default async function Page({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [c, favIds] = await Promise.all([
-    db.collection.findUnique({
-      where: { slug },
-      include: {
-        places: {
-          where: { place: publicPlace() },
-          include: { place: { include: placeInclude } },
-          take: 12,
-        },
-      },
-    }),
-    userFavoriteIds(),
-  ]);
+  const c = collections.find((x) => x.slug === slug);
   if (!c) notFound();
   return (
     <div className="page-shell content-page">
@@ -30,9 +20,10 @@ export default async function Page({
         <p>{c.description}</p>
       </div>
       <div className="place-grid">
-        {c.places.map((p) => (
-          <PlaceCard key={p.placeId} place={p.place} saved={favIds.has(p.placeId)} />
-        ))}
+        {c.placeSlugs.map((id) => {
+          const p = bySlug.get(id);
+          return p ? <PlaceCard key={id} place={p} /> : null;
+        })}
       </div>
     </div>
   );

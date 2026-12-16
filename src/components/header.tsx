@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Heart, MapPin, Sparkles, House, User } from 'lucide-react';
+import { Heart, MapPin, Sparkles, House } from 'lucide-react';
 import { useAppSession } from './session-context';
 
 const links = [
@@ -13,10 +13,10 @@ const links = [
 
 export function Header() {
   const path = usePathname();
-  const { user, loaded } = useAppSession();
+  const { loaded, favoriteIds } = useAppSession();
   if (path.startsWith('/admin')) return null;
 
-  const displayName = user?.name || user?.username;
+  const favCount = loaded ? favoriteIds.size : 0;
 
   return (
     <>
@@ -43,42 +43,36 @@ export function Header() {
             </span>
           </Link>
           <nav className="desktop-nav" aria-label="Điều hướng chính">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={path === l.href ? 'active' : ''}
-              >
-                {l.name}
-              </Link>
-            ))}
+            {links.map((l) => {
+              const Icon = l.icon;
+              const isActive =
+                l.href === '/'
+                  ? path === '/'
+                  : path === l.href || path.startsWith(l.href + '/');
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={isActive ? 'active' : ''}
+                >
+                  <Icon size={15} />
+                  <span>{l.name}</span>
+                </Link>
+              );
+            })}
           </nav>
           <div className="header-actions">
             <Link
               href="/favorites"
-              className="icon-button"
-              aria-label="Địa điểm yêu thích"
+              className={`icon-button header-fav-btn${path === '/favorites' ? ' is-active' : ''}`}
+              aria-label={`Địa điểm yêu thích (${favCount})`}
+              title="Địa điểm đã lưu"
             >
-              <Heart size={20} />
+              <Heart size={19} fill={favCount > 0 ? 'currentColor' : 'none'} />
+              {favCount > 0 && (
+                <span className="header-fav-count">{favCount}</span>
+              )}
             </Link>
-            {!loaded ? (
-              <span className="auth-pill-placeholder" aria-hidden="true" />
-            ) : user ? (
-              <>
-                <Link
-                  href="/profile"
-                  className="user-pill"
-                  aria-label={'Hồ sơ ' + displayName}
-                >
-                  <User size={16} />
-                  <span>{displayName}</span>
-                </Link>
-              </>
-            ) : (
-              <Link href="/login" className="button button-outline login-link">
-                Đăng nhập
-              </Link>
-            )}
           </div>
         </div>
       </header>
@@ -93,6 +87,13 @@ export function Header() {
             {l.name}
           </Link>
         ))}
+        <Link
+          href="/favorites"
+          className={path === '/favorites' ? 'active' : ''}
+        >
+          <Heart size={20} />
+          Đã lưu{favCount > 0 ? ` (${favCount})` : ''}
+        </Link>
       </nav>
     </>
   );

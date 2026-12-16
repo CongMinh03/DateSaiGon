@@ -1,5 +1,4 @@
 'use client';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -11,14 +10,14 @@ import {
   Trees,
   Utensils,
   Ticket,
-  Star,
   Clock,
 } from 'lucide-react';
-import { useState } from 'react';
-import type { PlaceView } from '@/server/catalog';
+import { useState, useEffect } from 'react';
+import type { PlaceView } from '@/lib/static-catalog';
 import { money } from '@/lib/utils';
 import { personCost } from '@/features/engine';
 import { useAppSession } from './session-context';
+import { ActivityIllustration } from './activity-illustration';
 export const artIcons = {
   cafe: Coffee,
   workshop: Palette,
@@ -54,48 +53,25 @@ export function PlaceCard({
   onRemoved?: () => void;
   accentClass?: string;
 }) {
-  const router = useRouter();
   const { favoriteIds, loaded, setFavoriteLocal } = useAppSession();
-  const [override, setOverride] = useState<{
-    base: boolean;
-    value: boolean;
-  } | null>(null);
-  const resolvedSaved = loaded ? favoriteIds.has(place.id) : saved;
-  const favorite =
-    override && override.base === resolvedSaved
-      ? override.value
-      : resolvedSaved;
+  const favorite = loaded ? favoriteIds.has(place.id) : saved;
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [imageVisible, setImageVisible] = useState(Boolean(place.imageUrl));
-  const category = place.activities[0]?.activity.category;
-  const Icon = artIcons[category?.slug as keyof typeof artIcons] || Coffee;
+  const firstActivity = place.activities[0]?.activity;
+  const category = firstActivity?.category;
   const cost = personCost(
     place.priceMax,
     place.priceUnit,
     place.durationMinutes,
   );
-  const ratingCount = place.ratingSummary?.count || 0;
-  const averageRating = place.ratingSummary?.average ?? null;
-  const hours = formatTodayHours(place.openingHours);
+  const [hours, setHours] = useState<string | null>(null);
+  useEffect(() => {
+    setHours(formatTodayHours(place.openingHours));
+  }, [place.openingHours]);
   async function toggle() {
     setBusy(true);
     try {
-      const res = await fetch(
-        favorite ? '/api/favorites/' + place.id : '/api/favorites',
-        {
-          method: favorite ? 'DELETE' : 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          ...(favorite ? {} : { body: JSON.stringify({ placeId: place.id }) }),
-        },
-      );
-      if (res.status === 401) {
-        router.push('/login');
-        return;
-      }
-      const result = await res.json();
-      if (!res.ok) throw new Error(result.error);
-      setOverride({ base: resolvedSaved, value: !favorite });
       setFavoriteLocal(place.id, !favorite);
       if (favorite) onRemoved?.();
       setMessage(favorite ? 'Đã bỏ lưu' : 'Đã lưu cho buổi hẹn sau ♡');
@@ -116,7 +92,7 @@ export function PlaceCard({
           <Image
             fill
             sizes="(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 380px"
-            unoptimized={!place.imageUrl.startsWith('/')}
+            unoptimized
             className="place-photo"
             src={place.imageUrl}
             alt={`Ảnh ${place.name}`}
@@ -130,18 +106,18 @@ export function PlaceCard({
           className="art-link"
           aria-label={'Xem ' + place.name}
         >
-            <div className={'art-window' + (imageVisible ? ' has-photo' : '')}>
-            <Icon size={62} strokeWidth={1.3} />
-            <span>{category?.name || 'Một cuộc hẹn mới'}</span>
-          </div>
-          <span className="art-spark s1">✦</span>
-          <span className="art-spark s2">✧</span>
-          <span className="art-caption">MINH HỌA HOẠT ĐỘNG</span>
+          {!imageVisible && (
+            <ActivityIllustration
+              categorySlug={category?.slug}
+              activitySlug={firstActivity?.slug}
+              label={firstActivity?.name || category?.name || 'Địa điểm'}
+            />
+          )}
         </Link>
         <button
           className={'favorite ' + (favorite ? 'selected' : '')}
           onClick={toggle}
-          disabled={busy}
+          disabled={busy || !loaded}
           aria-label={(favorite ? 'Bỏ lưu ' : 'Lưu ') + place.name}
           aria-pressed={favorite}
         >
@@ -163,11 +139,6 @@ export function PlaceCard({
           {place.area}
         </p>
         <div className="place-facts">
-          {averageRating !== null && (
-            <span title={`${averageRating.toFixed(1)}/5 từ ${ratingCount} đánh giá`}>
-              <Star size={14} fill="currentColor" /> {averageRating.toFixed(1)}
-            </span>
-          )}
           {hours && (
             <span title="Khung giờ hôm nay">
               <Clock size={14} /> {hours}

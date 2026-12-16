@@ -16,6 +16,7 @@ export const filtersSchema = z.object({
   q: z.string().trim().max(100).transform(v => v.replace(/\s+/g, ' ')).default(''),
   area: z.string().max(100).default(''),
   category: z.string().max(100).default(''),
+  activity: z.string().max(100).optional(),
   activityId: z.string().max(100).optional(),
   budget: z.preprocess(
     value => typeof value === 'string' && value.trim() === '' ? undefined : value,
@@ -36,6 +37,8 @@ export const placeInput = z
     description: z.string().min(10).max(5000),
     address: z.string().min(5).max(250),
     area: z.string().min(2).max(100),
+    latitude: z.number().min(-90).max(90).nullable().optional(),
+    longitude: z.number().min(-180).max(180).nullable().optional(),
     priceMin: z.number().int().min(0).max(100000000).nullable(),
     priceMax: z.number().int().min(0).max(100000000).nullable(),
     priceUnit: z.enum(['PERSON', 'COUPLE', 'VISIT', 'HOUR', 'NIGHT']),

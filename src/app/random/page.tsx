@@ -1,11 +1,19 @@
-import { homeData } from '@/server/catalog';
+'use client';
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { home as data } from '@/lib/static-catalog';
 import { RandomExperience } from '@/components/random-experience';
-export const revalidate = 60;
-export const metadata = { title: 'Bốc đại một chỗ' };
-export default async function Page({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
-  const { mode } = await searchParams;
+export default function Page() {
+  return (
+    <Suspense>
+      <Game />
+    </Suspense>
+  );
+}
+function Game() {
+  const mode = useSearchParams().get('mode');
   const initialMode = mode === 'trio' || mode === 'match' ? mode : 'box';
-  const data = await homeData();
+
   return (
     <div className="page-shell content-page">
       <div className="page-title">
@@ -18,7 +26,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
           Đang thử với dữ liệu minh họa. Các gợi ý chưa phải địa điểm thực tế.
         </p>
       )}
-      <RandomExperience key={initialMode} initialMode={initialMode} areas={data.areas} categories={data.categories} />
+      <RandomExperience
+        key={initialMode}
+        initialMode={initialMode}
+        areas={data.areas}
+        categories={data.categories}
+      />
     </div>
   );
 }
