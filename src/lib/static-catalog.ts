@@ -30,6 +30,9 @@ export const home = {
   available: true,
 };
 export type CardData = {
+  description: string;
+  city: string;
+  links: {url: string; isOfficial: boolean}[];
   slug: string;
   name: string;
   area: string;

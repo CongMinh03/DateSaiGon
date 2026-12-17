@@ -14,7 +14,8 @@ function getOpeningInfo(raw: unknown) {
   const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
   const day = String(vnNow.getUTCDay());
   const slot = record[day] || record['0'];
-  const previous = record[String((vnNow.getUTCDay() + 6) % 7)];
+  const previous = record[String((vnNow.getUTCDay() + 6) % 7)] ??
+    (Object.keys(record).length === 1 ? record['0'] : undefined);
   if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
     return null;
   const nowMin = vnNow.getUTCHours() * 60 + vnNow.getUTCMinutes();

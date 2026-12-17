@@ -1,6 +1,16 @@
 import catalog from '../../prisma/data/hcm-places.json';
-import { hydratePlace, home } from './static-catalog';
-export const places = catalog.places
+import { hydratePlace, home, type CardData } from './static-catalog';
+
+type CatalogPlace = CardData & {
+  sources: {
+    sourceType: string;
+    sourceUrl: string | null;
+    licenseInformation: string;
+  }[];
+};
+
+const rows: CatalogPlace[] = catalog.places;
+export const places = rows
   .map(hydratePlace)
   .sort((a, b) => Number(!!b.imageUrl) - Number(!!a.imageUrl));
 export const bySlug = new Map(places.map((p) => [p.slug, p]));

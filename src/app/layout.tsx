@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
-import { MusicPlayer } from '@/components/music-player';
 
 import { SessionProvider } from '@/components/session-context';
 import '@fontsource/nunito/latin-800.css';
@@ -34,7 +33,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const musicSrc = 'https://www.youtube.com/watch?v=x2NzoLMWAwQ';
   return (
     <html lang="vi">
       <body>
@@ -45,7 +43,6 @@ export default function RootLayout({
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <MusicPlayer src={musicSrc} />
         </SessionProvider>
       </body>
     </html>

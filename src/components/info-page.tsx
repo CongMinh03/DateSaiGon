@@ -31,8 +31,8 @@ export const infoPages: Record<
         text: 'Bạn chọn khu vực thủ công. Ứng dụng không yêu cầu truy cập GPS.',
       },
       {
-        heading: 'Nhạc và liên kết ngoài',
-        text: 'Trình phát nhạc YouTube và các trang liên kết ngoài có chính sách bảo mật riêng.',
+        heading: 'Liên kết ngoài',
+        text: 'Khi bạn mở liên kết ngoài, chính sách quyền riêng tư của trang đích sẽ áp dụng.',
       },
     ],
   },
@@ -58,6 +58,42 @@ export function InfoPage({ info }: { info: 'about' | 'privacy' | 'terms' }) {
             <p>{s.text}</p>
           </section>
         ))}
+        {info !== 'privacy' && (
+          <>
+            <section id="photo-credits">
+              <h2>Ghi công hình ảnh</h2>
+              <p>
+                Ảnh{' '}
+                <a href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_Saigon_Centre,_2020-01_CN-01.jpg">
+                  Saigon Centre
+                </a>{' '}
+                © Steffen Schmitz (Carschten) / Wikimedia Commons /{' '}
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+                  CC BY-SA 4.0
+                </a>. Ảnh đã được thu nhỏ và có thể được cắt theo khung hiển thị.
+              </p>
+              <p>
+                Ảnh có nhãn “Minh họa” mô tả loại hoạt động. Không dùng những
+                ảnh này để nhận diện cơ sở.
+              </p>
+            </section>
+            <section id="takedown">
+              <h2>Yêu cầu chỉnh sửa hoặc gỡ bỏ</h2>
+              <p>
+                <a href="https://github.com/CongMinh03/DateSaiGon/issues/new">
+                  Gửi yêu cầu trên GitHub
+                </a>{' '}
+                kèm đường dẫn địa điểm, nội dung cần sửa hoặc gỡ và lý do.
+                Nếu liên quan đến bản quyền, hãy kèm đường dẫn tác phẩm gốc
+                và cho biết bạn là tác giả hay người đại diện.
+              </p>
+              <p>
+                Yêu cầu được đăng công khai. Đừng đưa số điện thoại, giấy tờ
+                tùy thân hoặc tài liệu riêng tư vào bài viết.
+              </p>
+            </section>
+          </>
+        )}
       </article>
     </div>
   );

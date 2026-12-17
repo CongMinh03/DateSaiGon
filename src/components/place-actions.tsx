@@ -1,7 +1,19 @@
 'use client';
 import { Share2 } from 'lucide-react';
 import { useState } from 'react';
-export function PlaceActions({ name }: { name: string }) {
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+
+export function ExploreBack({ children }: { children: React.ReactNode }) {
+  const from = useSearchParams().get('from');
+  const query = new URLSearchParams(from ?? '').toString();
+  return (
+    <Link className="breadcrumb-back" href={query ? '/explore?' + query : '/explore'} replace>
+      {children}
+    </Link>
+  );
+}
+export function PlaceActions({ name, slug }: { name: string; slug: string }) {
   const [message, setMessage] = useState('');
   return (
     <>
@@ -10,13 +22,14 @@ export function PlaceActions({ name }: { name: string }) {
           className="button button-outline"
           onClick={async () => {
             try {
+              const url = window.location.origin + '/places/' + encodeURIComponent(slug);
               if (navigator.share)
                 await navigator.share({
                   title: name,
-                  url: window.location.href,
+                  url,
                 });
               else {
-                await navigator.clipboard.writeText(window.location.href);
+                await navigator.clipboard.writeText(url);
                 setMessage('Đã sao chép liên kết');
               }
             } catch {

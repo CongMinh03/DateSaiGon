@@ -1,19 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-  MapPin,
-  Clock,
-  Wallet,
-  ExternalLink,
   ArrowLeft,
   ChevronRight,
 } from 'lucide-react';
 import { places, bySlug } from '@/lib/static-data';
-import { personCost } from '@/features/engine';
-import { OpeningInfo } from '@/components/opening-info';
-import { money } from '@/lib/utils';
-import { ActivityIllustration } from '@/components/activity-illustration';
-import { PlaceActions } from '@/components/place-actions';
+import { PlaceDetails } from '@/components/place-details';
+import { Suspense } from 'react';
+import { ExploreBack } from '@/components/place-actions';
 import { PlaceCard } from '@/components/place-card';
 export function generateStaticParams() {
   return places.map(({ slug }) => ({ slug }));
@@ -33,7 +27,6 @@ export default async function Page({
   const { slug } = await params;
   const p = bySlug.get(slug);
   if (!p) notFound();
-  const cost = personCost(p.priceMax, p.priceUnit, p.durationMinutes);
   const primaryCat = p.activities[0]?.activity.category;
   const relatedPlaces = places
     .filter(
@@ -46,10 +39,9 @@ export default async function Page({
   return (
     <div className="page-shell content-page" style={{ paddingTop: 28 }}>
       <nav className="detail-breadcrumb" aria-label="Điều hướng">
-        <Link href="/explore" className="breadcrumb-back">
-          <ArrowLeft size={15} />
-          Khám phá
-        </Link>
+        <Suspense fallback={<Link href="/explore" className="breadcrumb-back">Khám phá</Link>}>
+          <ExploreBack><ArrowLeft size={15} /> Khám phá</ExploreBack>
+        </Suspense>
         <ChevronRight size={14} className="breadcrumb-sep" />
         <Link href={'/explore?area=' + encodeURIComponent(p.area)}>
           {p.area}
@@ -69,87 +61,7 @@ export default async function Page({
           thử. Không dùng để tìm đường hoặc đặt lịch.
         </p>
       )}
-      <div className="detail-grid">
-        <div className="detail-art">
-          {p.imageUrl ? (
-            <img
-              className="detail-photo"
-              src={p.imageUrl}
-              alt={`Ảnh ${p.name}`}
-            />
-          ) : (
-            <ActivityIllustration
-              categorySlug={p.activities[0]?.activity.category.slug}
-              activitySlug={p.activities[0]?.activity.slug}
-              label={
-                p.activities[0]?.activity.name ||
-                p.activities[0]?.activity.category.name ||
-                'Địa điểm'
-              }
-              large
-            />
-          )}
-        </div>
-        <div className="detail-copy">
-          <span className="pill">
-            {p.activities.map((a) => a.activity.name).join(' · ')}
-          </span>
-          <h1>{p.name}</h1>
-          <p>{p.description}</p>
-          <div className="detail-meta">
-            <p>
-              <MapPin size={20} />
-              <span>
-                {p.address.includes(p.area)
-                  ? p.address
-                  : p.address + ', ' + p.area}
-              </span>
-            </p>
-            <p>
-              <Wallet size={20} />
-              {cost === null
-                ? 'Chi phí chưa cập nhật'
-                : `${money(cost)} / 1 người (ước tính)`}
-            </p>
-            <p>
-              <Clock size={20} />
-              <OpeningInfo raw={p.openingHours} />
-            </p>
-          </div>
-          <div className="button-row" style={{ justifyContent: 'flex-start' }}>
-            {!p.isIllustrative && (
-              <a
-                className="button button-outline"
-                href={
-                  'https://www.google.com/maps/search/?api=1&query=' +
-                  encodeURIComponent(p.name + ' ' + p.address + ' ' + p.city)
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MapPin size={17} />
-                Google Maps
-              </a>
-            )}
-            {p.links
-              .filter((l) => l.isOfficial && l.url.startsWith('https://'))
-              .slice(0, 1)
-              .map((l) => (
-                <a
-                  key={l.url}
-                  className="button button-outline"
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ExternalLink size={15} />
-                  Website
-                </a>
-              ))}
-          </div>
-          <PlaceActions name={p.name} />
-        </div>
-      </div>
+      <PlaceDetails place={p} />
       {relatedPlaces.length > 0 && (
         <section className="section" style={{ marginTop: 42 }}>
           <div className="section-heading">
@@ -176,18 +88,18 @@ export default async function Page({
           Thông tin & nguồn dữ liệu
         </h2>
         <p>
-          Giá chỉ mang tính tham khảo; hãy xác nhận với địa điểm trước khi đi.
+          Giá chỉ mang tính tham khảo. Hãy xác nhận với địa điểm trước khi đi.
         </p>
-        {p.sources.map((s) => (
-          <p key={s.sourceUrl}>
-            {s.sourceType === 'ILLUSTRATIVE' ? (
+        {p.sources.map((s, index) => (
+          <p key={index}>
+            {s.sourceType === 'ILLUSTRATIVE' || !s.sourceUrl?.startsWith('https://') ? (
               s.licenseInformation
             ) : (
               <>
                 <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">
                   Nguồn thông tin địa điểm
-                </a>{' '}
-                · {s.licenseInformation}
+                </a>
+                {s.licenseInformation && ' · ' + s.licenseInformation}
               </>
             )}
           </p>

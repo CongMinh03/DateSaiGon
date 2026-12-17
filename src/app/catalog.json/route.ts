@@ -5,6 +5,9 @@ export function GET() {
     places.map(
       ({
         slug,
+        description,
+        city,
+        links,
         name,
         area,
         address,
@@ -16,6 +19,11 @@ export function GET() {
         activitySlugs,
       }) => ({
         slug,
+        description,
+        city,
+        links: links
+          .filter((link) => link.isOfficial && link.url.startsWith('https://'))
+          .slice(0, 1),
         name,
         area,
         address,

@@ -12,7 +12,7 @@ import {
 const SessionContext = createContext({
   favoriteIds: new Set<string>(),
   loaded: false,
-  setFavoriteLocal: (_id: string, _saved: boolean) => {},
+  setFavoriteLocal: (() => {}) as (id: string, saved: boolean) => void,
 });
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [favArray, setFavArray] = useState<string[]>([]);

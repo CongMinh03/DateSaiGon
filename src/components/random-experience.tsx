@@ -1,9 +1,13 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { PlaceDetails } from './place-details';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   Gift,
   Heart,
+  SlidersHorizontal,
+  ChevronDown,
   RefreshCw,
   RotateCcw,
   Sparkles,
@@ -12,12 +16,9 @@ import {
 } from 'lucide-react';
 import { Mascot } from './mascot';
 import { PlaceCard, artIcons } from './place-card';
-import {
-  activities,
-  loadPlaces,
-  filterPlaces,
-  type PlaceView,
-} from '@/lib/static-catalog';
+import { loadPlaces, filterPlaces, type PlaceView } from '@/lib/static-catalog';
+import { gameOptions, venueKey, type ActivityChoice } from '@/lib/game-options';
+
 function shuffle<T>(items: T[]) {
   for (let i = items.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -26,15 +27,13 @@ function shuffle<T>(items: T[]) {
   return items;
 }
 
-type ActivityChoice = {
-  id: string;
-  name: string;
-  description: string;
-  category?: { name: string; color: string; slug: string };
-};
+const PAGE_SIZE = 12;
 
 type Result = {
-  activity: { id: string; name: string; description: string } | null;
+  activity: ActivityChoice;
+  challenge: string;
+  start: number;
+  end: number;
   places: PlaceView[];
 };
 
@@ -66,15 +65,224 @@ export function RandomExperience({
   areas: string[];
   categories: { slug: string; name: string }[];
 }) {
-  const [mode, setMode] = useState<'box' | 'trio' | 'match'>(initialMode);
-  const [result, setResult] = useState<Result | null>(null);
-  const [challenge, setChallenge] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
   const [area, setArea] = useState('');
   const [budget, setBudget] = useState('');
   const [category, setCategory] = useState('');
+  const [preferMore, setPreferMore] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const summary = [
+    area,
+    budget && '≤ ' + Number(budget) / 1000 + 'k/người',
+    categories.find((c) => c.slug === category)?.name,
+    !preferMore && 'Mọi kèo',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const mode = initialMode;
+  function switchMode(next: typeof mode) {
+    if (next === mode) return;
+    setFiltersOpen(false);
+    const url = new URL(window.location.href);
+    url.searchParams.set('mode', next);
+    window.history.replaceState(null, '', url);
+  }
+  return (
+    <GameRound
+      key={JSON.stringify([mode, area, budget, category, preferMore])}
+      preferMore={preferMore}
+      mode={mode}
+      area={area}
+      budget={budget}
+      category={category}
+    >
+      <div
+        className="mode-switch"
+        role="tablist"
+        aria-label="Chế độ Bồ ơi, đi đâu?"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'box'}
+          className={'mode-tab ' + (mode === 'box' ? 'active' : '')}
+          onClick={() => switchMode('box')}
+        >
+          <Gift size={16} />
+          Bốc đại
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'trio'}
+          className={'mode-tab ' + (mode === 'trio' ? 'active' : '')}
+          onClick={() => switchMode('trio')}
+        >
+          <Swords size={16} />
+          Bốc 3 chọn 1
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'match'}
+          className={'mode-tab ' + (mode === 'match' ? 'active' : '')}
+          onClick={() => switchMode('match')}
+        >
+          <Heart size={16} fill={mode === 'match' ? 'currentColor' : 'none'} />
+          Vuốt để chốt
+        </button>
+      </div>
+
+      <div className="game-filters">
+        <button
+          className="game-filter-toggle"
+          type="button"
+          aria-expanded={filtersOpen}
+          aria-controls="game-options"
+          onClick={() => setFiltersOpen(!filtersOpen)}
+        >
+          <SlidersHorizontal size={16} />
+          <span>Bộ lọc{summary ? ' · ' + summary : ''}</span>
+          <ChevronDown size={16} />
+        </button>
+        <div id="game-options" hidden={!filtersOpen}>
+          <div className="filter-form">
+            <label className="field">
+              Khu vực
+              <select value={area} onChange={(e) => setArea(e.target.value)}>
+                <option value="">Khắp Sài Gòn</option>
+                {areas.map((a) => (
+                  <option key={a}>{a}</option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              Ngân sách / 1 người
+              <select
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+              >
+                <option value="">Chưa giới hạn</option>
+                <option value="200000">Đến 200.000đ</option>
+                <option value="500000">Đến 500.000đ</option>
+                <option value="1000000">Đến 1.000.000đ</option>
+              </select>
+            </label>
+            <label className="field">
+              Nhóm hoạt động
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">Bất ngờ cho mình</option>
+                {categories.map((c) => (
+                  <option value={c.slug} key={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <label className="game-preference">
+            <input
+              type="checkbox"
+              checked={preferMore}
+              onChange={(event) => setPreferMore(event.target.checked)}
+            />
+            Ưu tiên kèo có nhiều địa điểm
+          </label>
+          <div className="game-filter-actions">
+            {summary && (
+              <button
+                type="button"
+                className="game-text-action"
+                onClick={() => {
+                  setArea('');
+                  setBudget('');
+                  setCategory('');
+                  setPreferMore(true);
+                }}
+              >
+                Đặt lại
+              </button>
+            )}
+            <button
+              type="button"
+              className="game-text-action"
+              onClick={() => setFiltersOpen(false)}
+            >
+              Xong
+            </button>
+          </div>
+        </div>
+      </div>
+    </GameRound>
+  );
+}
+
+// Each set of filters owns its deck, votes and outstanding catalog requests.
+function GameRound({
+  preferMore,
+  mode,
+  area,
+  budget,
+  category,
+  children,
+}: {
+  mode: 'box' | 'trio' | 'match';
+  preferMore: boolean;
+  area: string;
+  budget: string;
+  category: string;
+  children: React.ReactNode;
+}) {
+  const [result, setResult] = useState<Result | null>(null);
+  const [preview, setPreview] = useState<PlaceView | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  function openPreview(place: PlaceView) {
+    window.history.pushState(
+      { gamePlace: place.slug },
+      '',
+      window.location.href,
+    );
+    setPreview(place);
+  }
+
+  useEffect(() => {
+    function restore(event: PopStateEvent) {
+      setPreview(
+        result?.places.find((p) => p.slug === event.state?.gamePlace) ?? null,
+      );
+    }
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [result]);
+
+  useEffect(() => {
+    const modal = dialog.current;
+    if (!modal || !preview) return;
+    modal.showModal();
+    modal.scrollTop = 0;
+    return () => modal.close();
+  }, [preview]);
+  const savedMatches = useRef(new Map<string, Result>());
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const [recent, setRecent] = useState<string[]>([]);
+
+  function showMore(append: boolean) {
+    if (!result) return;
+    if (result.end === result.places.length) {
+      return;
+    }
+    setError('');
+    setResult({
+      ...result,
+      start: append ? result.start : result.end,
+      end: Math.min(result.places.length, result.end + PAGE_SIZE),
+    });
+  }
+  const [transitioning, setTransitioning] = useState(false);
 
   const [trio, setTrio] = useState<ActivityChoice[]>([]);
   const [vetoed, setVetoed] = useState<string[]>([]);
@@ -94,44 +302,73 @@ export function RandomExperience({
       category,
       budget: budget ? Number(budget) : undefined,
     });
-    const ids = new Set(places.flatMap((p) => p.activitySlugs));
-    const choices = shuffle(
-      activities.filter(
-        (a) => ids.has(a.id) && (!category || category === a.category.slug),
-      ),
-    ).sort(
-      (a, b) => Number(recent.includes(a.id)) - Number(recent.includes(b.id)),
+    const previous = mode === 'trio' ? trio : deck;
+    const priority = (id: string) => {
+      if (mode !== 'box') return Number(previous.some((a) => a.id === id));
+      if (id === result?.activity?.id) return 2;
+      return Number(recent.includes(id));
+    };
+    // Break ties randomly, including all activities with a full first page.
+    // New activities still take precedence when replaying with narrow filters.
+    const size = (a: ActivityChoice) =>
+      preferMore ? Math.min(a.placeCount, PAGE_SIZE) : 0;
+    return shuffle(gameOptions(places, category)).sort(
+      (a, b) => priority(a.id) - priority(b.id) || size(b) - size(a),
     );
-    return { places, choices };
   }
-  async function draw(keep = false, forcedActivityId?: string) {
+
+  function selectActivity(activity: ActivityChoice) {
+    setError('');
+    if (mode === 'match') {
+      if (result) savedMatches.current.set(result.activity.id, result);
+      const saved = savedMatches.current.get(activity.id);
+      if (saved) {
+        setResult(saved);
+        return;
+      }
+    }
+    const displayed = new Set(
+      result?.places.slice(result.start, result.end).map(venueKey),
+    );
+    const selected = shuffle([...activity.venues])
+      .sort(
+        (a, b) =>
+          Number(displayed.has(venueKey(a))) -
+          Number(displayed.has(venueKey(b))),
+      )
+      .map((p) => ({
+        ...p,
+        activities: [...p.activities].sort(
+          (a, b) =>
+            Number(b.activity.id === activity.id) -
+            Number(a.activity.id === activity.id),
+        ),
+      }));
+    setResult({
+      activity,
+      challenge: shuffle([...CHALLENGES])[0],
+      places: selected,
+      start: 0,
+      end: Math.min(PAGE_SIZE, selected.length),
+    });
+  }
+
+  async function draw() {
     setBusy(true);
     setError('');
     try {
-      const targetId =
-        forcedActivityId || (keep ? result?.activity?.id : undefined);
-      const { places, choices } = await pool();
-      const activity = targetId
-        ? choices.find((a) => a.id === targetId)
-        : choices[0];
+      const choices = await pool();
+      const activity = choices[0];
       if (!activity)
         throw Error('Chưa có hoạt động phù hợp. Thử mở rộng bộ lọc nhé!');
-      const selected = shuffle(
-        places.filter(
-          (p) =>
-            p.activitySlugs.includes(activity.id) &&
-            (!keep || !result?.places.some((old) => old.id === p.id)),
-        ),
-      ).slice(0, 3);
-      if (!selected.length) {
-        setError(
-          'Bạn đã xem hết địa điểm phù hợp của hoạt động này. Thử đổi hoạt động hoặc mở rộng bộ lọc nhé.',
-        );
+      if (result && choices.length === 1) {
+        setError('Chỉ có một hoạt động phù hợp. Thử mở rộng bộ lọc nhé!');
         return;
       }
-      setResult({ activity, places: selected });
-      if (!keep) setChallenge(CHALLENGES[recent.length % CHALLENGES.length]);
-      setRecent((r) => [...r.slice(-9), activity.id]);
+      selectActivity(activity);
+      setRecent((r) =>
+        r.length >= choices.length ? [activity.id] : [...r, activity.id],
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Chưa mở được hộp quà');
     } finally {
@@ -145,7 +382,7 @@ export function RandomExperience({
     setResult(null);
     setVetoed([]);
     try {
-      const list = (await pool()).choices.slice(0, 3);
+      const list = shuffle((await pool()).slice(0, 3));
       if (!list.length) {
         setTrio([]);
         setError(
@@ -155,22 +392,23 @@ export function RandomExperience({
       }
       setTrio(list);
       if (list.length === 1) {
-        await draw(false, list[0].id);
+        selectActivity(list[0]);
       }
     } catch (e) {
+      setTrio([]);
       setError(e instanceof Error ? e.message : 'Chưa bốc được thẻ hẹn');
     } finally {
       setBusy(false);
     }
   }
 
-  async function vetoCard(id: string) {
+  function vetoCard(id: string) {
     if (busy || vetoed.includes(id)) return;
     const nextVetoed = [...vetoed, id];
     setVetoed(nextVetoed);
     const remaining = trio.filter((a) => !nextVetoed.includes(a.id));
     if (remaining.length === 1) {
-      await draw(false, remaining[0].id);
+      selectActivity(remaining[0]);
     }
   }
 
@@ -178,11 +416,13 @@ export function RandomExperience({
     setBusy(true);
     setError('');
     setResult(null);
+    savedMatches.current.clear();
+    setTransitioning(false);
     setP1Likes([]);
     setP2Likes([]);
     setCardIndex(0);
     try {
-      const list = (await pool()).choices.slice(0, 10);
+      const list = shuffle((await pool()).slice(0, 10));
       if (!list.length) {
         setDeck([]);
         setMatchPhase('idle');
@@ -194,6 +434,8 @@ export function RandomExperience({
       setDeck(list);
       setMatchPhase('p1');
     } catch (e) {
+      setMatchPhase('idle');
+      setDeck([]);
       setError(e instanceof Error ? e.message : 'Chưa tải được bộ thẻ hẹn hò');
     } finally {
       setBusy(false);
@@ -201,17 +443,17 @@ export function RandomExperience({
   }
 
   useEffect(() => {
-    if (initialMode === 'trio') void Promise.resolve().then(() => drawTrio());
-    if (initialMode === 'match')
-      void Promise.resolve().then(() => startMatchDeck());
-    // The page key remounts this component when a mode link is opened.
+    if (mode === 'trio') void Promise.resolve().then(() => drawTrio());
+    if (mode === 'match') void Promise.resolve().then(() => startMatchDeck());
+    // The round remounts whenever the mode or filters change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialMode]);
+  }, [mode]);
 
-  async function swipeCard(liked: boolean) {
-    if (busy) return;
+  function swipeCard(liked: boolean) {
+    if (busy || transitioning) return;
     const current = deck[cardIndex];
     if (!current) return;
+    if (!reduced && cardIndex + 1 < deck.length) setTransitioning(true);
     setSwipeDir(liked ? 'right' : 'left');
 
     if (matchPhase === 'p1') {
@@ -232,44 +474,34 @@ export function RandomExperience({
         setCardIndex(cardIndex + 1);
       } else {
         setMatchPhase('done');
-        const matchedList = deck.filter(
-          (a) => p1Likes.includes(a.id) && nextP2Likes.includes(a.id),
-        );
+        const matchedList = matches(nextP2Likes);
         if (matchedList.length > 0) {
-          await draw(false, matchedList[0].id);
+          selectActivity(matchedList[0]);
         }
       }
     }
   }
 
-  function switchMode(next: 'box' | 'trio' | 'match') {
-    if (next === mode) return;
-    setMode(next);
-    setError('');
-    setResult(null);
-    setTrio([]);
-    setVetoed([]);
-    setMatchPhase('idle');
-    setDeck([]);
-    setCardIndex(0);
-    setP1Likes([]);
-    setP2Likes([]);
-  }
-
   const remainingTrio = trio.filter((a) => !vetoed.includes(a.id));
   const turnLabel =
-    trio.length === 3 && remainingTrio.length === 3
-      ? 'Lượt Người 1 💖 — Chọn 1 kèo muốn gạch bỏ'
-      : remainingTrio.length === 2
-        ? 'Lượt Người 2 🎀 — Gạch thêm 1 kèo để chốt!'
-        : remainingTrio.length === 1
-          ? 'Chốt kèo hôm nay rồi! 🎉'
-          : '';
-
-  const matchedActivities = deck.filter(
-    (a) => p1Likes.includes(a.id) && p2Likes.includes(a.id),
-  );
+    trio.length === 2
+      ? 'Cùng bỏ một kèo'
+      : vetoed.length
+        ? 'Người 2 bỏ một kèo'
+        : 'Người 1 bỏ một kèo';
+  function matches(second: string[]) {
+    const mutual = deck.filter(
+      (a) => p1Likes.includes(a.id) && second.includes(a.id),
+    );
+    return preferMore
+      ? mutual.sort((a, b) => b.placeCount - a.placeCount)
+      : mutual;
+  }
+  const matchedActivities = matches(p2Likes);
   const anyLikedIds = Array.from(new Set([...p1Likes, ...p2Likes]));
+  const otherLikes = deck.filter(
+    (a) => anyLikedIds.includes(a.id) && a.id !== result?.activity.id,
+  );
   const currentCard = deck[cardIndex];
   const CurrentCardIcon =
     artIcons[currentCard?.category?.slug as keyof typeof artIcons] || Heart;
@@ -277,116 +509,18 @@ export function RandomExperience({
   return (
     <>
       <div className="panel random-stage">
-        <div
-          className="mode-switch"
-          role="tablist"
-          aria-label="Chế độ Bồ ơi, đi đâu?"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'box'}
-            className={'mode-tab ' + (mode === 'box' ? 'active' : '')}
-            onClick={() => switchMode('box')}
-          >
-            <Gift size={16} />
-            Bốc đại một chỗ
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'trio'}
-            className={'mode-tab ' + (mode === 'trio' ? 'active' : '')}
-            onClick={() => switchMode('trio')}
-          >
-            <Swords size={16} />
-            Bốc 3 chọn 1
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === 'match'}
-            className={'mode-tab ' + (mode === 'match' ? 'active' : '')}
-            onClick={() => switchMode('match')}
-          >
-            <Heart
-              size={16}
-              fill={mode === 'match' ? 'currentColor' : 'none'}
-            />
-            Vuốt để chốt
-          </button>
-        </div>
-
-        <div className="filter-form">
-          <label className="field">
-            Khu vực
-            <select value={area} onChange={(e) => setArea(e.target.value)}>
-              <option value="">Khắp Sài Gòn</option>
-              {areas.map((a) => (
-                <option key={a}>{a}</option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            Ngân sách / 1 người
-            <select value={budget} onChange={(e) => setBudget(e.target.value)}>
-              <option value="">Chưa giới hạn</option>
-              <option value="200000">Đến 200.000đ</option>
-              <option value="500000">Đến 500.000đ</option>
-              <option value="1000000">Đến 1.000.000đ</option>
-            </select>
-          </label>
-          <label className="field">
-            Nhóm hoạt động
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="">Bất ngờ cho mình</option>
-              {categories.map((c) => (
-                <option value={c.slug} key={c.slug}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
+        {children}
         {mode === 'box' && (
           <>
-            <motion.div
-              className="gift-box-stage"
-              animate={
-                busy && !reduced
-                  ? { rotate: [0, -4, 4, -4, 0], scale: [1, 1.03, 1] }
-                  : { rotate: 0, scale: 1 }
-              }
-              transition={{ repeat: busy ? Infinity : 0, duration: 0.45 }}
-            >
-              <Mascot small />
-              <div
-                className={
-                  'gift-lid-badge ' + (result?.activity ? 'is-open' : '')
-                }
-              >
-                <Gift size={18} />
-                {busy
-                  ? 'Đang lắc hộp quà…'
-                  : result?.activity
-                    ? 'Hộp quà đã mở!'
-                    : 'Sẵn sàng mở hộp'}
-              </div>
-            </motion.div>
-            <h2>
-              {busy
-                ? 'Tụi mình đang chọn một điều thật hay…'
-                : 'Một chiếc hộp, vô vàn cuộc hẹn.'}
-            </h2>
-            <p>
-              Chọn hoạt động trước, tìm địa điểm sau.
-              <br />
-              Mỗi trải nghiệm đều có cơ hội được chọn.
-            </p>
+            {!result && (
+              <>
+                <div className="gift-box-stage">
+                  <Mascot small />
+                </div>
+                <h2>Để tụi mình chọn giùm!</h2>
+                <p>Bốc một chỗ, xem thêm các quán cùng hoạt động.</p>
+              </>
+            )}
             <div className="button-row">
               <button
                 className="button button-primary"
@@ -394,17 +528,13 @@ export function RandomExperience({
                 onClick={() => draw()}
               >
                 <Gift size={20} />
-                {busy
-                  ? 'Đang mở hộp…'
-                  : result
-                    ? 'Đổi hoạt động'
-                    : 'Bồ ơi, đi đâu?'}
+                {busy ? 'Đang mở hộp…' : result ? 'Đổi hoạt động' : 'Bốc ngay'}
               </button>
-              {result?.activity && (
+              {result && result.end < result.places.length && (
                 <button
                   className="button button-outline"
                   disabled={busy}
-                  onClick={() => draw(true)}
+                  onClick={() => showMore(false)}
                 >
                   <RefreshCw size={17} />
                   Đổi địa điểm
@@ -416,87 +546,91 @@ export function RandomExperience({
 
         {mode === 'trio' && (
           <div className="trio-stage">
-            <h2>
-              {trio.length ? turnLabel : 'Bốc 3 kèo, mỗi đứa gạch 1 cho lẹ!'}
-            </h2>
-            <p>
-              {trio.length
-                ? 'Thảo luận nhẹ rồi bấm gạch bỏ kèo không ưng, thẻ cuối cùng là kèo chốt.'
-                : 'Hết cảnh "đi đâu cũng được" — bốc 3 hoạt động phù hợp để cùng nhau loại trừ.'}
-            </p>
-
             {trio.length > 0 && (
-              <div className="trio-grid">
-                {trio.map((item, idx) => {
-                  const isVetoed = vetoed.includes(item.id);
-                  const isWinner = !isVetoed && remainingTrio.length === 1;
-                  const pastel = GAME_PASTELS[idx % GAME_PASTELS.length];
-                  return (
-                    <div
-                      key={item.id}
-                      className={
-                        'trio-card ' +
-                        pastel +
-                        (isVetoed ? ' is-vetoed' : '') +
-                        (isWinner ? ' is-winner' : '')
-                      }
-                    >
-                      <span className="eyebrow">
-                        {item.category?.name || 'Hoạt động'}
-                      </span>
-                      <h3>{item.name}</h3>
-                      <p>{item.description}</p>
-                      {!isVetoed && remainingTrio.length > 1 && (
+              <>
+                <h2 aria-live="polite">
+                  {result
+                    ? trio.length === 1
+                      ? 'Chỉ có một kèo phù hợp'
+                      : 'Chốt kèo rồi! 💕'
+                    : turnLabel}
+                </h2>
+                {!result && (
+                  <p>Chạm vào thẻ muốn gạch bỏ. Kèo cuối cùng sẽ thắng.</p>
+                )}
+                <div className="trio-grid">
+                  {trio.map((item, index) => {
+                    const removed = vetoed.includes(item.id);
+                    const winner = result?.activity.id === item.id;
+                    return (
+                      <div
+                        className={
+                          'trio-card' +
+                          (removed ? ' is-vetoed' : winner ? ' is-winner' : '')
+                        }
+                        key={item.id}
+                      >
                         <button
                           type="button"
-                          className="button button-outline trio-veto-btn"
-                          disabled={busy}
+                          className={
+                            'trio-face ' +
+                            GAME_PASTELS[index] +
+                            (removed || winner ? '' : ' trio-veto-btn')
+                          }
+                          disabled={busy || removed || winner}
+                          aria-label={
+                            (removed ? 'Đã bỏ ' : winner ? 'Đã chốt ' : 'Bỏ ') +
+                            item.name
+                          }
                           onClick={() => vetoCard(item.id)}
                         >
-                          <X size={15} />
-                          Gạch bỏ
+                          <Image
+                            className="trio-art"
+                            src={'/illustrations/dates/' + item.id + '.svg'}
+                            width={200}
+                            height={112}
+                            unoptimized
+                            alt=""
+                          />
+                          <span className="trio-info">
+                            <span className="eyebrow">
+                              {item.category.name}
+                            </span>
+                            <strong>{item.name}</strong>
+                            <small>{item.placeCount} địa điểm</small>
+                          </span>
+                          <span className="trio-stamp">
+                            {winner ? (
+                              <Heart size={15} fill="currentColor" />
+                            ) : (
+                              <X size={15} />
+                            )}
+                            {removed ? 'Đã bỏ' : winner ? 'Đã chốt' : 'Gạch bỏ'}
+                          </span>
                         </button>
-                      )}
-                      {isVetoed && (
-                        <span className="trio-stamp">Đã gạch bỏ</span>
-                      )}
-                      {isWinner && (
-                        <span className="trio-stamp winner">
-                          <Heart size={13} fill="currentColor" /> Chốt kèo này!
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
             )}
-
-            <div className="button-row">
-              <button
-                type="button"
-                className="button button-primary"
-                disabled={busy}
-                onClick={drawTrio}
-              >
-                {trio.length ? <RotateCcw size={18} /> : <Swords size={18} />}
-                {busy
-                  ? 'Đang bốc kèo…'
-                  : trio.length
-                    ? 'Bốc 3 kèo mới'
-                    : 'Bốc 3 kèo bí mật'}
-              </button>
-              {result?.activity && (
-                <button
-                  type="button"
-                  className="button button-outline"
-                  disabled={busy}
-                  onClick={() => draw(true)}
-                >
-                  <RefreshCw size={17} />
-                  Đổi địa điểm
-                </button>
-              )}
-            </div>
+            <button
+              type="button"
+              className="game-text-action"
+              disabled={busy}
+              onClick={
+                !result && vetoed.length ? () => setVetoed([]) : drawTrio
+              }
+            >
+              <RotateCcw size={16} />
+              {busy
+                ? 'Đang chia thẻ…'
+                : result
+                  ? 'Chơi lại'
+                  : vetoed.length
+                    ? 'Hoàn tác'
+                    : 'Bốc lại'}
+            </button>
           </div>
         )}
 
@@ -507,7 +641,7 @@ export function RandomExperience({
                 <Mascot small />
                 <h2>Tâm đầu ý hợp — Quẹt ❤️ hoặc ✖️</h2>
                 <p>
-                  Lần lượt từng người lướt qua {5} thẻ hoạt động bí mật.
+                  Mỗi người lần lượt xem cùng một bộ tối đa 10 thẻ.
                   <br />
                   Những kèo cả hai cùng thả tim sẽ ghép đôi thành buổi hẹn hôm
                   nay!
@@ -530,9 +664,7 @@ export function RandomExperience({
               <div className="swipe-arena">
                 <div className="swipe-header">
                   <span className="pill">
-                    {matchPhase === 'p1'
-                      ? 'Lượt Người 1 💖 (Giữ bí mật nhé!)'
-                      : 'Lượt Người 2 🎀 (Đừng hỏi Người 1 nha!)'}
+                    {matchPhase === 'p1' ? 'Lượt người 1' : 'Lượt người 2'}
                   </span>
                   <span className="swipe-counter">
                     Thẻ {cardIndex + 1} / {deck.length}
@@ -557,7 +689,11 @@ export function RandomExperience({
                       aria-hidden="true"
                     />
                   )}
-                  <AnimatePresence mode="wait" custom={swipeDir}>
+                  <AnimatePresence
+                    mode="wait"
+                    custom={swipeDir}
+                    onExitComplete={() => setTransitioning(false)}
+                  >
                     <motion.div
                       key={`${matchPhase}-${currentCard.id}`}
                       custom={swipeDir}
@@ -565,7 +701,7 @@ export function RandomExperience({
                         'swipe-card ' +
                         GAME_PASTELS[cardIndex % GAME_PASTELS.length]
                       }
-                      drag={reduced ? false : 'x'}
+                      drag="x"
                       dragConstraints={{ left: 0, right: 0 }}
                       dragElastic={0.45}
                       onDragEnd={(_, info) => {
@@ -597,12 +733,13 @@ export function RandomExperience({
                         <CurrentCardIcon size={40} strokeWidth={1.8} />
                       </div>
                       <span className="eyebrow">
-                        {currentCard.category?.name || 'Hoạt động'}
+                        {currentCard.category?.name || 'Hoạt động'} ·{' '}
+                        {currentCard.placeCount} địa điểm
                       </span>
                       <h3>{currentCard.name}</h3>
-                      <p>{currentCard.description}</p>
+
                       <small className="swipe-hint">
-                        Kéo thẻ sang trái/phải hoặc bấm nút bên dưới
+                        Vuốt trái để bỏ qua, vuốt phải để thích
                       </small>
                     </motion.div>
                   </AnimatePresence>
@@ -613,19 +750,19 @@ export function RandomExperience({
                     type="button"
                     className="swipe-btn swipe-nope"
                     aria-label="Bỏ qua hoạt động này"
-                    disabled={busy}
+                    disabled={busy || transitioning}
                     onClick={() => void swipeCard(false)}
                   >
-                    <X size={28} strokeWidth={2.8} />
+                    <X size={19} strokeWidth={2.8} /> Bỏ qua
                   </button>
                   <button
                     type="button"
                     className="swipe-btn swipe-like"
                     aria-label="Thả tim hoạt động này"
-                    disabled={busy}
+                    disabled={busy || transitioning}
                     onClick={() => void swipeCard(true)}
                   >
-                    <Heart size={28} fill="currentColor" />
+                    <Heart size={18} fill="currentColor" /> Thích
                   </button>
                 </div>
               </div>
@@ -634,11 +771,8 @@ export function RandomExperience({
             {matchPhase === 'handoff' && (
               <div className="handoff-box">
                 <Mascot small />
-                <h2>Người 1 đã chọn xong rồi! 🤫</h2>
-                <p>
-                  Đưa điện thoại cho <strong>Người 2</strong> nhé — tụi mình đã
-                  giấu kín lựa chọn của Người 1 rồi!
-                </p>
+                <h2>Đến lượt người 2</h2>
+                <p>Chuyền điện thoại nhé. Lựa chọn của người 1 đã được ẩn.</p>
                 <div className="button-row">
                   <button
                     type="button"
@@ -649,7 +783,7 @@ export function RandomExperience({
                     }}
                   >
                     <Heart size={18} fill="currentColor" />
-                    Người 2 sẵn sàng thả tim!
+                    Bắt đầu lượt 2
                   </button>
                 </div>
               </div>
@@ -662,55 +796,34 @@ export function RandomExperience({
                     <h2>
                       Tâm đầu ý hợp! Trùng {matchedActivities.length} kèo 💖
                     </h2>
-                    <p>
-                      Cả hai bên đều thả tim cho{' '}
-                      {matchedActivities.length > 1
-                        ? 'những hoạt động bên dưới — bấm vào một kèo để xem địa điểm gợi ý:'
-                        : 'hoạt động bên dưới! Địa điểm gợi ý đã sẵn sàng ở phía dưới.'}
-                    </p>
-                    <div className="match-list">
-                      {matchedActivities.map((m) => {
-                        const selected = result?.activity?.id === m.id;
-                        const deckIdx = deck.findIndex((d) => d.id === m.id);
-                        const pastel =
-                          GAME_PASTELS[
-                            (deckIdx >= 0 ? deckIdx : 0) % GAME_PASTELS.length
-                          ];
-                        return (
-                          <button
-                            key={m.id}
-                            type="button"
-                            className={
-                              'match-item ' +
-                              pastel +
-                              (selected ? ' active' : '')
-                            }
-                            disabled={busy}
-                            onClick={() => void draw(false, m.id)}
-                          >
-                            <div className="match-item-head">
-                              <span className="eyebrow">
-                                {m.category?.name || 'Hoạt động'}
-                              </span>
-                              <span className="match-badge">
-                                <Heart size={12} fill="currentColor" />
-                                {selected
-                                  ? 'Đang xem địa điểm'
-                                  : 'Xem địa điểm'}
-                              </span>
-                            </div>
-                            <h3>{m.name}</h3>
-                            <p>{m.description}</p>
-                          </button>
-                        );
-                      })}
-                    </div>
+                    {matchedActivities.length > 1 && (
+                      <label className="field game-match-picker">
+                        Xem địa điểm theo kèo
+                        <select
+                          value={result?.activity.id}
+                          onChange={(e) => {
+                            const choice = matchedActivities.find(
+                              (a) => a.id === e.target.value,
+                            );
+                            if (choice) selectActivity(choice);
+                          }}
+                        >
+                          {matchedActivities.map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.name} · {m.placeCount} địa điểm
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
                   </>
                 ) : (
                   <>
                     <h2>Ôi chưa trùng kèo nào rồi 😅</h2>
                     <p>
-                      Cả hai có gu hơi khác nhau một xíu ở lượt thẻ vừa rồi.
+                      {anyLikedIds.length
+                        ? 'Có thể bốc ngẫu nhiên một kèo ít nhất một người thích.'
+                        : 'Cả hai đã bỏ qua tất cả thẻ. Thử chơi lại nhé!'}
                     </p>
                   </>
                 )}
@@ -718,38 +831,24 @@ export function RandomExperience({
                 <div className="button-row">
                   <button
                     type="button"
-                    className="button button-primary"
+                    className="game-text-action"
                     disabled={busy}
                     onClick={startMatchDeck}
                   >
                     <RotateCcw size={18} />
-                    Chơi lại bộ thẻ mới
+                    Chơi lại
                   </button>
-                  {matchedActivities.length === 0 && anyLikedIds.length > 0 && (
+                  {matchedActivities.length === 0 && otherLikes.length > 0 && (
                     <button
                       type="button"
                       className="button button-outline"
                       disabled={busy}
                       onClick={() =>
-                        void draw(
-                          false,
-                          anyLikedIds[Math.floor(anyLikedIds.length / 2)],
-                        )
+                        selectActivity(shuffle([...otherLikes])[0])
                       }
                     >
                       <Sparkles size={17} />
                       Chọn đại 1 kèo đã thả tim
-                    </button>
-                  )}
-                  {result?.activity && (
-                    <button
-                      type="button"
-                      className="button button-outline"
-                      disabled={busy}
-                      onClick={() => draw(true)}
-                    >
-                      <RefreshCw size={17} />
-                      Đổi địa điểm
                     </button>
                   )}
                 </div>
@@ -781,25 +880,73 @@ export function RandomExperience({
               />
               {result.activity?.name || 'Chiếc hộp chưa có lựa chọn phù hợp'}
             </h2>
+            {result.challenge && (
+              <div className="challenge-pill">{result.challenge}</div>
+            )}
             <p>
-              {result.activity?.description ||
-                'Thử đổi bộ lọc để tụi mình tìm thêm nhé.'}
+              {result.start === 0
+                ? `Đang hiện ${result.end}`
+                : `Địa điểm ${result.start + 1}–${result.end}`}{' '}
+              / {result.places.length} địa điểm phù hợp
             </p>
-            {result.activity && challenge && (
-              <div className="challenge-pill">{challenge}</div>
+            {mode === 'box' && (
+              <p className="game-pick">
+                🎁 Tụi mình chọn{' '}
+                <strong>{result.places[result.start].name}</strong>
+              </p>
             )}
             <div className="place-grid">
-              {result.places.map((p, idx) => (
+              {result.places.slice(result.start, result.end).map((p, idx) => (
                 <PlaceCard
                   place={p}
+                  onPreview={openPreview}
                   key={p.id}
                   accentClass={GAME_PASTELS[idx % GAME_PASTELS.length]}
                 />
               ))}
             </div>
+            {result.end < result.places.length && (
+              <div className="button-row">
+                <button
+                  type="button"
+                  className="button button-outline"
+                  disabled={busy}
+                  onClick={() => showMore(true)}
+                >
+                  Xem thêm{' '}
+                  {Math.min(PAGE_SIZE, result.places.length - result.end)} địa
+                  điểm
+                </button>
+              </div>
+            )}
           </motion.section>
         )}
       </AnimatePresence>
+      <dialog
+        ref={dialog}
+        className="game-place-preview"
+        aria-label={preview?.name}
+        onCancel={(event) => {
+          event.preventDefault();
+          window.history.back();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) window.history.back();
+        }}
+      >
+        {preview && (
+          <div>
+            <button
+              type="button"
+              className="button button-outline"
+              onClick={() => window.history.back()}
+            >
+              <X size={17} /> Quay lại gợi ý
+            </button>
+            <PlaceDetails place={preview} />
+          </div>
+        )}
+      </dialog>
     </>
   );
 }

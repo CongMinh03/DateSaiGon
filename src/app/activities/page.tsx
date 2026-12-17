@@ -1,7 +1,7 @@
 import { categories } from '@/lib/static-catalog';
 import Link from 'next/link';
 
-import { ActivityIcon } from '@/components/activity-icon';
+import Image from 'next/image';
 
 export const metadata = { title: 'Ý tưởng hẹn hò' };
 export default async function Page() {
@@ -18,7 +18,13 @@ export default async function Page() {
             <h2>{c.name}</h2>
             {c.activities.map((a) => (
               <Link key={a.id} href={'/explore?activity=' + a.slug}>
-                <ActivityIcon name={a.name} categorySlug={c.slug} />
+                <Image
+                  src={`/illustrations/dates/${a.slug}.svg`}
+                  unoptimized
+                  alt=""
+                  width={64}
+                  height={40}
+                />
                 {a.name}
               </Link>
             ))}

@@ -15,11 +15,9 @@ function Game() {
   const initialMode = mode === 'trio' || mode === 'match' ? mode : 'box';
 
   return (
-    <div className="page-shell content-page">
+    <div className="page-shell content-page game-page">
       <div className="page-title">
-        <span className="pill">Để bất ngờ dẫn lối</span>
-        <h1>Không biết đi đâu?</h1>
-        <p>Không cần biết mình muốn gì. Chỉ cần sẵn sàng cho một điều mới.</p>
+        <h1>Chơi để chốt kèo</h1>
       </div>
       {data.demo && (
         <p className="notice">
@@ -27,7 +25,6 @@ function Game() {
         </p>
       )}
       <RandomExperience
-        key={initialMode}
         initialMode={initialMode}
         areas={data.areas}
         categories={data.categories}

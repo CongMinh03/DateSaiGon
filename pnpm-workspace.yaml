@@ -3,3 +3,6 @@ onlyBuiltDependencies:
   - '@prisma/engines'
   - prisma
   - esbuild
+overrides:
+  '@prisma/config>deepmerge-ts': 8.0.2
+  '@prisma/config>effect': 3.22.1

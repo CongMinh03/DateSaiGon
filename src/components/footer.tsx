@@ -19,6 +19,7 @@ export function Footer() {
         <Link href="/privacy">Quyền riêng tư</Link>
         <Link href="/terms">Điều khoản</Link>
         <Link href="/about#data">Nguồn dữ liệu</Link>
+        <Link href="/terms#takedown">Yêu cầu sửa hoặc gỡ</Link>
       </div>
       <span className="footer-note">
         <a href="https://www.openstreetmap.org/copyright">

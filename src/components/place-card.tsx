@@ -12,7 +12,7 @@ import {
   Ticket,
   Clock,
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { PlaceView } from '@/lib/static-catalog';
 import { money } from '@/lib/utils';
 import { personCost } from '@/features/engine';
@@ -44,16 +44,26 @@ function formatTodayHours(raw: unknown) {
 }
 export function PlaceCard({
   place,
+  exploreQuery,
+  onPreview,
   saved = false,
   onRemoved,
   accentClass,
 }: {
   place: PlaceView;
+  exploreQuery?: string;
+  onPreview?: (place: PlaceView) => void;
   saved?: boolean;
   onRemoved?: () => void;
   accentClass?: string;
 }) {
+  const href = '/places/' + place.slug +
+    (exploreQuery ? '?from=' + encodeURIComponent(exploreQuery) : '');
   const { favoriteIds, loaded, setFavoriteLocal } = useAppSession();
+  const preview = onPreview ? (event: { preventDefault(): void }) => {
+    event.preventDefault();
+    onPreview(place);
+  } : undefined;
   const favorite = loaded ? favoriteIds.has(place.id) : saved;
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -65,10 +75,7 @@ export function PlaceCard({
     place.priceUnit,
     place.durationMinutes,
   );
-  const [hours, setHours] = useState<string | null>(null);
-  useEffect(() => {
-    setHours(formatTodayHours(place.openingHours));
-  }, [place.openingHours]);
+  const hours = loaded ? formatTodayHours(place.openingHours) : null;
   async function toggle() {
     setBusy(true);
     try {
@@ -102,14 +109,16 @@ export function PlaceCard({
           />
         )}
         <Link
-          href={'/places/' + place.slug}
+          href={href}
+          onNavigate={preview}
+          aria-haspopup={onPreview ? 'dialog' : undefined}
           className="art-link"
           aria-label={'Xem ' + place.name}
         >
           {!imageVisible && (
             <ActivityIllustration
-              categorySlug={category?.slug}
               activitySlug={firstActivity?.slug}
+              placeName={place.name}
               label={firstActivity?.name || category?.name || 'Địa điểm'}
             />
           )}
@@ -131,7 +140,7 @@ export function PlaceCard({
         <div className="eyebrow">
           {place.activities[0]?.activity.name || 'Khám phá'}
         </div>
-        <Link href={'/places/' + place.slug}>
+        <Link href={href} onNavigate={preview} aria-haspopup={onPreview ? 'dialog' : undefined}>
           <h3>{place.name}</h3>
         </Link>
         <p className="place-address">

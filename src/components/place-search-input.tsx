@@ -14,21 +14,26 @@ export function PlaceSearchInput({
   placeholder?: string;
 }) {
   const router = useRouter();
-  const [value, setValue] = useState(defaultValue);
+  const [draft, setDraft] = useState({ query: defaultValue, value: defaultValue });
+  if (draft.query !== defaultValue) {
+    setDraft({ query: defaultValue, value: defaultValue });
+  }
+  const value = draft.value;
   const [isPending, startTransition] = useTransition();
-  const firstRender = useRef(true);
+  const timer = useRef<number | undefined>(undefined);
   useEffect(() => {
-    setValue(defaultValue);
+    return () => window.clearTimeout(timer.current);
   }, [defaultValue]);
 
-  useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
-    const timer = window.setTimeout(() => {
+  function changeSearch(next: string) {
+    setDraft({ query: defaultValue, value: next });
+    window.clearTimeout(timer.current);
+    const previous = window.location.href;
+    timer.current = window.setTimeout(() => {
+      if (window.location.href !== previous) return;
       const params = new URLSearchParams(window.location.search);
-      const query = value.trim();
+      const query = next.trim();
+      if (query === (params.get(name) ?? '')) return;
       if (query) params.set(name, query);
       else params.delete(name);
       params.delete('page');
@@ -36,8 +41,7 @@ export function PlaceSearchInput({
         router.replace('/explore?' + params.toString(), { scroll: false });
       });
     }, 350);
-    return () => window.clearTimeout(timer);
-  }, [name, router, value]);
+  }
 
   return (
     <div
@@ -71,7 +75,7 @@ export function PlaceSearchInput({
           id="explore-search-input"
           name={name}
           value={value}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => changeSearch(event.target.value)}
           placeholder={placeholder}
           maxLength={100}
           autoComplete="off"
@@ -82,7 +86,7 @@ export function PlaceSearchInput({
             type="button"
             className="search-clear-btn"
             aria-label="Xóa từ khóa tìm kiếm"
-            onClick={() => setValue('')}
+            onClick={() => changeSearch('')}
           >
             <X size={14} strokeWidth={2.6} />
           </button>

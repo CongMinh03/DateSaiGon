@@ -18,11 +18,17 @@ export default function Page() {
   );
 }
 function Explore() {
-  const query = Object.fromEntries(useSearchParams().entries());
+  const params = useSearchParams();
+  const query = Object.fromEntries(params.entries());
   const { places, error } = usePlaces();
   if (error)
     return <p role="alert">Chưa tải được địa điểm. Hãy tải lại trang.</p>;
   if (!places) return <p>Đang tải địa điểm…</p>;
+  const milestone = Math.floor(places.length / 1000) * 1000;
+  const placeCount =
+    milestone > 0 && places.length > milestone
+      ? `Hơn ${milestone.toLocaleString('vi-VN')}`
+      : places.length.toLocaleString('vi-VN');
   const parsed = filtersSchema.safeParse(query);
   const filters = parsed.success ? parsed.data : filtersSchema.parse({});
   const results = filterPlaces(places, {
@@ -102,7 +108,7 @@ function Explore() {
   return (
     <div className="page-shell content-page">
       <div className="page-title">
-        <span className="pill">Hơn 2.800 địa điểm thật tại TP.HCM</span>
+        <span className="pill">{placeCount} địa điểm thật tại TP.HCM</span>
         <h1>Hẹn nhau ở một góc thật xinh.</h1>
         <p>Chọn nhanh chủ đề, lọc theo quận hoặc ngân sách chỉ với 1 chạm.</p>
       </div>
@@ -118,9 +124,6 @@ function Explore() {
       >
         {filters.category && (
           <input type="hidden" name="category" value={filters.category} />
-        )}
-        {query.activity && (
-          <input type="hidden" name="activity" value={query.activity} />
         )}
         {query.activity && (
           <input type="hidden" name="activity" value={query.activity} />
@@ -225,7 +228,7 @@ function Explore() {
         className="place-grid place-grid-live"
       >
         {data.items.map((p) => (
-          <PlaceCard key={p.id} place={p} />
+          <PlaceCard key={p.id} place={p} exploreQuery={params.toString()} />
         ))}
         {!data.items.length && (
           <div className="empty">
