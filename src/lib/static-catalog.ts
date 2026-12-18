@@ -32,11 +32,13 @@ export const home = {
 export type CardData = {
   description: string;
   city: string;
-  links: {url: string; isOfficial: boolean}[];
+  links: { url: string; isOfficial: boolean }[];
   slug: string;
   name: string;
   area: string;
   address: string;
+  referencePrice?: { min: number; max: number; suggested?: boolean };
+  priceMin?: number | null;
   priceMax: number | null;
   priceUnit: string;
   durationMinutes: number;

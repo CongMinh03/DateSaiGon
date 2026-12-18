@@ -63,18 +63,7 @@ export function InfoPage({ info }: { info: 'about' | 'privacy' | 'terms' }) {
             <section id="photo-credits">
               <h2>Ghi công hình ảnh</h2>
               <p>
-                Ảnh{' '}
-                <a href="https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City,_Saigon_Centre,_2020-01_CN-01.jpg">
-                  Saigon Centre
-                </a>{' '}
-                © Steffen Schmitz (Carschten) / Wikimedia Commons /{' '}
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-                  CC BY-SA 4.0
-                </a>. Ảnh đã được thu nhỏ và có thể được cắt theo khung hiển thị.
-              </p>
-              <p>
-                Ảnh có nhãn “Minh họa” mô tả loại hoạt động. Không dùng những
-                ảnh này để nhận diện cơ sở.
+                Các hình cartoon có nhãn “Minh họa” mô tả hoạt động. Hãy dùng tên và địa chỉ trên Google Maps để tìm đúng cơ sở.
               </p>
             </section>
             <section id="takedown">

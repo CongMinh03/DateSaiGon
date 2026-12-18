@@ -1,10 +1,10 @@
 'use client';
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { activities, home, filterPlaces } from '@/lib/static-catalog';
 import { usePlaces } from '@/components/use-places';
 import Link from 'next/link';
-import { Search, X, RotateCcw } from 'lucide-react';
+import { Search, X, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { filtersSchema } from '@/lib/validation';
 import { PlaceCard } from '@/components/place-card';
 import { Pagination } from '@/components/pagination';
@@ -18,6 +18,7 @@ export default function Page() {
   );
 }
 function Explore() {
+  const [expanded, setExpanded] = useState(false);
   const params = useSearchParams();
   const query = Object.fromEntries(params.entries());
   const { places, error } = usePlaces();
@@ -54,7 +55,7 @@ function Explore() {
     if (filters.area) p.set('area', filters.area);
     if (filters.category) p.set('category', filters.category);
     if (filters.indoor) p.set('indoor', filters.indoor);
-    if (filters.budget) p.set('budget', String(filters.budget));
+    if (filters.budget !== undefined) p.set('budget', String(filters.budget));
     if (query.activity) p.set('activity', query.activity);
     for (const [k, v] of Object.entries(overrides)) {
       if (v === null || v === '') p.delete(k);
@@ -99,16 +100,19 @@ function Explore() {
       label: filters.indoor === 'true' ? 'Trong nhà' : 'Ngoài trời',
       removeHref: buildUrl({ indoor: null }),
     });
-  if (filters.budget)
+  if (filters.budget !== undefined)
     activeChips.push({
-      label: `Đến ${(filters.budget / 1000).toLocaleString('vi-VN')}k / người`,
+      label:
+        filters.budget === 0
+          ? 'Miễn phí'
+          : `Đến ${(filters.budget / 1000).toLocaleString('vi-VN')}k / người`,
       removeHref: buildUrl({ budget: null }),
     });
 
   return (
-    <div className="page-shell content-page">
+    <div className="page-shell content-page explore-page">
       <div className="page-title">
-        <span className="pill">{placeCount} địa điểm thật tại TP.HCM</span>
+        <span className="pill">{placeCount} địa điểm tại TP.HCM</span>
         <h1>Hẹn nhau ở một góc thật xinh.</h1>
         <p>Chọn nhanh chủ đề, lọc theo quận hoặc ngân sách chỉ với 1 chạm.</p>
       </div>
@@ -129,33 +133,54 @@ function Explore() {
           <input type="hidden" name="activity" value={query.activity} />
         )}
         <PlaceSearchInput defaultValue={filters.q} />
-        <label className="field">
-          Khu vực
-          <select name="area" defaultValue={filters.area}>
-            <option value="">Tất cả khu vực</option>
-            {home.areas.map((a) => (
-              <option key={a}>{a}</option>
-            ))}
-          </select>
-        </label>
-        <label className="field">
-          Không gian
-          <select name="indoor" defaultValue={filters.indoor || ''}>
-            <option value="">Tất cả</option>
-            <option value="true">Trong nhà</option>
-            <option value="false">Ngoài trời</option>
-          </select>
-        </label>
-        <label className="field">
-          Ngân sách / 1 người
-          <select name="budget" defaultValue={filters.budget?.toString() || ''}>
-            <option value="">Chưa giới hạn</option>
-            <option value="200000">Đến 200.000đ</option>
-            <option value="500000">Đến 500.000đ</option>
-            <option value="1000000">Đến 1.000.000đ</option>
-          </select>
-        </label>
-        <button className="button button-primary">
+        <button
+          type="button"
+          className="explore-options-toggle"
+          aria-expanded={expanded}
+          aria-controls="explore-options"
+          onClick={() => setExpanded(!expanded)}
+        >
+          <SlidersHorizontal size={16} />
+          {expanded ? 'Thu gọn' : 'Bộ lọc'}
+        </button>
+        <div id="explore-options" className={expanded ? 'expanded' : ''}>
+          <label className="field">
+            Khu vực
+            <select key={filters.area} name="area" defaultValue={filters.area}>
+              <option value="">Tất cả khu vực</option>
+              {home.areas.map((a) => (
+                <option key={a}>{a}</option>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            Không gian
+            <select
+              key={filters.indoor}
+              name="indoor"
+              defaultValue={filters.indoor || ''}
+            >
+              <option value="">Tất cả</option>
+              <option value="true">Trong nhà</option>
+              <option value="false">Ngoài trời</option>
+            </select>
+          </label>
+          <label className="field">
+            Ngân sách / 1 người
+            <select
+              key={filters.budget}
+              name="budget"
+              defaultValue={filters.budget?.toString() || ''}
+            >
+              <option value="">Chưa giới hạn</option>
+              <option value="0">Miễn phí</option>
+              <option value="200000">Đến 200.000đ</option>
+              <option value="500000">Đến 500.000đ</option>
+              <option value="1000000">Đến 1.000.000đ</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" className="button button-primary">
           <Search size={17} />
           Tìm kiếm
         </button>
@@ -188,6 +213,12 @@ function Explore() {
         ))}
       </div>
 
+      {filters.budget !== undefined && (
+        <p className="budget-note">
+          Lọc theo mức giá cao nhất ước tính cho mỗi người. Các nơi chưa rõ giá
+          được ẩn.
+        </p>
+      )}
       <div className="explore-meta-row">
         <p className="count-line" style={{ margin: 0 }}>
           <strong>{data.total.toLocaleString('vi-VN')}</strong> địa điểm phù hợp

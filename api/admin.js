@@ -108,6 +108,8 @@ export default async function handler(req, res) {
   if (!/^[a-f0-9]{64}$/.test(key)) return reply(404, 'Not found');
   const client = githubClient() || (local && req.localGithub);
   function failure(error) {
+    if (error instanceof SyntaxError)
+      return reply(400, 'Dữ liệu JSON không hợp lệ.');
     if (error instanceof PublishError)
       return reply(error.status, error.message);
     return reply(
@@ -146,6 +148,8 @@ export default async function handler(req, res) {
       'application/x-www-form-urlencoded'
     )
       return reply(415, 'Sai định dạng');
+    if (Number(req.headers['content-length']) > 512)
+      return reply(413, 'Dữ liệu quá dài');
     let input = '';
     if (req.body && typeof req.body === 'object') input = req.body.key;
     else {
@@ -155,9 +159,10 @@ export default async function handler(req, res) {
           raw += chunk;
           if (raw.length > 512) return reply(413, 'Dữ liệu quá dài');
         }
+      if (Buffer.byteLength(raw) > 512) return reply(413, 'Dữ liệu quá dài');
       input = new URLSearchParams(raw).get('key');
     }
-    if (typeof input !== 'string' || !equal(input, key))
+    if (typeof input !== 'string' || input.length !== 64 || !equal(input, key))
       return reply(401, 'Mã quản trị không đúng. Quay lại để thử lại.');
     const expiry = Math.floor(Date.now() / 1000) + lifetime;
     return redirect(

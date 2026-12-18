@@ -1,4 +1,4 @@
-import { categories } from '@/lib/static-catalog';
+import { availableCategories as categories } from '@/lib/static-data';
 import Link from 'next/link';
 
 import Image from 'next/image';

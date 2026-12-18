@@ -9,18 +9,24 @@ type PlaceSuggestion = { id: string; name: string; slug: string; area: string };
 export function QuickFilter({ areas }: { areas: string[] }) {
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const [filters, setFilters] = useState({ area: '', budget: '', indoor: '' });
+  const [failed, setFailed] = useState(false);
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
 
   useEffect(() => {
     const value = query.trim();
-    if (value.length < 2) return;
+    if (!suggestionsOpen || value.length < 2) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
-      setLoadingSuggestions(true);
+      setFailed(false);
       try {
-        const resultItems = filterPlaces(await loadPlaces(), { q: value });
+        const resultItems = filterPlaces(await loadPlaces(), {
+          q: value,
+          ...filters,
+          budget: filters.budget ? Number(filters.budget) : undefined,
+        });
         if (controller.signal.aborted) return;
         setSuggestions(
           resultItems.slice(0, 5).map((place: PlaceSuggestion) => ({
@@ -30,9 +36,11 @@ export function QuickFilter({ areas }: { areas: string[] }) {
             area: place.area,
           })),
         );
-        setSuggestionsOpen(true);
       } catch {
-        if (!controller.signal.aborted) setSuggestions([]);
+        if (!controller.signal.aborted) {
+          setFailed(true);
+          setSuggestions([]);
+        }
       } finally {
         if (!controller.signal.aborted) setLoadingSuggestions(false);
       }
@@ -41,11 +49,37 @@ export function QuickFilter({ areas }: { areas: string[] }) {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [query]);
+  }, [query, filters, suggestionsOpen]);
 
   return (
     <form
       className="quick-filter"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          if (suggestionsOpen) e.currentTarget.querySelector('input')?.focus();
+          setSuggestionsOpen(false);
+        }
+        if (suggestionsOpen && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
+          const choices = Array.from(
+            e.currentTarget.querySelectorAll<HTMLButtonElement>(
+              '.quick-filter-suggestion',
+            ),
+          );
+          if (!choices.length) return;
+          e.preventDefault();
+          const index = choices.findIndex((choice) => choice === e.target);
+          const next = e.key === 'ArrowDown' ? index + 1 : index - 1;
+          choices[
+            (index === -1 && next < 0
+              ? choices.length - 1
+              : next + choices.length) % choices.length
+          ].focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget))
+          setSuggestionsOpen(false);
+      }}
       action={(form) => {
         const q = new URLSearchParams();
         for (const [key, value] of form.entries())
@@ -62,12 +96,20 @@ export function QuickFilter({ areas }: { areas: string[] }) {
             value={query}
             onChange={(event) => {
               setQuery(event.target.value);
+              setLoadingSuggestions(true);
               if (event.target.value.trim().length < 2) {
                 setSuggestions([]);
                 setSuggestionsOpen(false);
               } else setSuggestionsOpen(true);
             }}
-            onFocus={() => query.trim().length >= 2 && setSuggestionsOpen(true)}
+            onFocus={() => {
+              if (query.trim().length >= 2 && !suggestionsOpen) {
+                setLoadingSuggestions(true);
+                setSuggestionsOpen(true);
+              }
+            }}
+            role="combobox"
+            aria-expanded={suggestionsOpen}
             placeholder="Tìm quán, cafe, photobooth…"
             maxLength={100}
             autoComplete="off"
@@ -102,7 +144,9 @@ export function QuickFilter({ areas }: { areas: string[] }) {
             ))
           ) : (
             <span className="quick-filter-suggestion-status">
-              Chưa thấy địa điểm phù hợp
+              {failed
+                ? 'Chưa tải được gợi ý. Thử lại nhé.'
+                : 'Chưa thấy địa điểm phù hợp'}
             </span>
           )}
         </div>
@@ -111,7 +155,12 @@ export function QuickFilter({ areas }: { areas: string[] }) {
         <MapPin size={20} />
         <span>
           Khu vực
-          <select name="area">
+          <select
+            name="area"
+            value={filters.area}
+            onFocus={() => setSuggestionsOpen(false)}
+            onChange={(e) => setFilters({ ...filters, area: e.target.value })}
+          >
             <option value="">Khắp Sài Gòn</option>
             {areas.map((a) => (
               <option key={a}>{a}</option>
@@ -123,11 +172,17 @@ export function QuickFilter({ areas }: { areas: string[] }) {
         <Wallet size={20} />
         <span>
           Ngân sách / 1 người
-          <select name="budget">
+          <select
+            name="budget"
+            value={filters.budget}
+            onFocus={() => setSuggestionsOpen(false)}
+            onChange={(e) => setFilters({ ...filters, budget: e.target.value })}
+          >
             <option value="">Tất cả mức giá</option>
-            <option value="200000">Dưới 200.000đ</option>
-            <option value="500000">Dưới 500.000đ</option>
-            <option value="1000000">Dưới 1.000.000đ</option>
+            <option value="0">Miễn phí</option>
+            <option value="200000">Đến 200.000đ</option>
+            <option value="500000">Đến 500.000đ</option>
+            <option value="1000000">Đến 1.000.000đ</option>
           </select>
         </span>
       </label>
@@ -135,7 +190,12 @@ export function QuickFilter({ areas }: { areas: string[] }) {
         <Sparkles size={20} />
         <span>
           Không gian
-          <select name="indoor">
+          <select
+            name="indoor"
+            value={filters.indoor}
+            onFocus={() => setSuggestionsOpen(false)}
+            onChange={(e) => setFilters({ ...filters, indoor: e.target.value })}
+          >
             <option value="">Mọi không gian</option>
             <option value="true">Trong nhà</option>
             <option value="false">Ngoài trời</option>

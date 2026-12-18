@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T12:08:59.485Z",
+  "generatedAt": "2026-12-18T03:16:41.091Z",
   "city": "TP. Hồ Chí Minh",
   "totalPlaces": 3328,
   "places": [
@@ -1709,8 +1709,8 @@
     {
       "slug": "banh-mi-huynh-hoa-quan-1",
       "name": "Bánh Mì Huynh Hoa",
-      "description": "Quán ăn địa phương tại 26 Đường Lê Thị Riêng, Phường Bến Thành, Quận 1. Giờ mở cửa tham khảo: Mo-Su 11:00-21:00.",
-      "address": "26 Đường Lê Thị Riêng, Phường Bến Thành, Quận 1",
+      "description": "Ghé mua bánh mì trên đường Lê Thị Riêng rồi cùng nhau dạo trung tâm Quận 1.",
+      "address": "26–30–32 Lê Thị Riêng, Phường Bến Thành, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.771469,
@@ -1721,32 +1721,8 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 660,
-          "close": 1260
-        },
-        "1": {
-          "open": 660,
-          "close": 1260
-        },
-        "2": {
-          "open": 660,
-          "close": 1260
-        },
-        "3": {
-          "open": 660,
-          "close": 1260
-        },
-        "4": {
-          "open": 660,
-          "close": 1260
-        },
-        "5": {
-          "open": 660,
-          "close": 1260
-        },
-        "6": {
-          "open": 660,
-          "close": 1260
+          "open": 360,
+          "close": 1320
         }
       },
       "imageUrl": null,
@@ -1756,7 +1732,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://banhmihuynhhoa.vn/",
+          "url": "https://banhmihuynhhoa.vn/lien-he/",
           "isOfficial": true
         }
       ],
@@ -1765,6 +1741,11 @@
           "sourceType": "OPENSTREETMAP",
           "sourceUrl": "https://www.openstreetmap.org/",
           "licenseInformation": "© OpenStreetMap contributors (ODbL). Địa chỉ và tọa độ trích xuất từ dữ liệu bản đồ mở TP.HCM."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://banhmihuynhhoa.vn/lien-he/",
+          "licenseInformation": "Trang chính thức của địa điểm. Thông tin có thể thay đổi."
         }
       ]
     },
@@ -7082,7 +7063,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.everyhalf.vn",
+          "url": "https://www.everyhalf.vn/location",
           "isOfficial": true
         }
       ],
@@ -7091,6 +7072,11 @@
           "sourceType": "OPENSTREETMAP",
           "sourceUrl": "https://www.openstreetmap.org/",
           "licenseInformation": "© OpenStreetMap contributors (ODbL). Địa chỉ và tọa độ trích xuất từ dữ liệu bản đồ mở TP.HCM."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.everyhalf.vn/location",
+          "licenseInformation": "Danh sách cửa hàng Every Half."
         }
       ]
     },
@@ -16406,44 +16392,20 @@
     {
       "slug": "note-the-scent-lab-q1",
       "name": "NOTE – The Scent Lab (42 Nguyễn Huệ)",
-      "description": "Workshop tự pha chế nước hoa cá nhân hóa từ các tầng hương tinh dầu trong không gian ấm cúng. Mở cửa 09:30–21:00.",
+      "description": "Cùng pha nước hoa tại chung cư 42 Nguyễn Huệ. Khung giờ bên dưới là giờ cửa hàng. Workshop kéo dài khoảng 2 giờ, nhận lịch đến 18 giờ và cần đặt trước.",
       "address": "Tầng 2, Chung cư 42 Nguyễn Huệ, Phường Bến Nghé, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.775659,
       "longitude": 106.700424,
-      "priceMin": 500000,
-      "priceMax": 800000,
+      "priceMin": null,
+      "priceMax": null,
       "priceUnit": "PERSON",
-      "durationMinutes": 90,
+      "durationMinutes": 120,
       "openingHours": {
         "0": {
-          "open": 570,
-          "close": 1260
-        },
-        "1": {
-          "open": 570,
-          "close": 1260
-        },
-        "2": {
-          "open": 570,
-          "close": 1260
-        },
-        "3": {
-          "open": 570,
-          "close": 1260
-        },
-        "4": {
-          "open": 570,
-          "close": 1260
-        },
-        "5": {
-          "open": 570,
-          "close": 1260
-        },
-        "6": {
-          "open": 570,
-          "close": 1260
+          "open": 540,
+          "close": 1320
         }
       },
       "imageUrl": null,
@@ -16453,7 +16415,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://thescentnote.com/",
+          "url": "https://workshop.thescentnote.com/location/note-the-scent-lab-nguyen-hue-walking-street-store/",
           "isOfficial": true
         }
       ],
@@ -16462,6 +16424,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://thescentnote.com/",
           "licenseInformation": "Tổng hợp dữ kiện địa chỉ, giá tham khảo và giờ mở cửa từ nguồn công khai; mô tả ngắn do dự án biên soạn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://workshop.thescentnote.com/location/note-the-scent-lab-nguyen-hue-walking-street-store/",
+          "licenseInformation": "Trang chính thức của địa điểm. Thông tin có thể thay đổi."
         }
       ]
     },
@@ -20150,7 +20117,7 @@
     {
       "slug": "saigon-waterbus-ben-bach-dang-q1",
       "name": "Saigon Waterbus – Bến Bạch Đằng",
-      "description": "Trải nghiệm đi buýt đường sông ngắm hoàng hôn và đường chân trời Landmark 81 từ sông Sài Gòn với vé chỉ 15.000đ/lượt.",
+      "description": "Đi buýt đường sông ngắm thành phố từ bến Bạch Đằng. Vé thường 15.000đ mỗi lượt, khứ hồi hai lượt 30.000đ. Kiểm tra lịch chuyến về trước khi đi.",
       "address": "10B Tôn Đức Thắng, Phường Bến Nghé, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
@@ -20160,40 +20127,11 @@
       "priceMax": 30000,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
-      "openingHours": {
-        "0": {
-          "open": 420,
-          "close": 1260
-        },
-        "1": {
-          "open": 420,
-          "close": 1260
-        },
-        "2": {
-          "open": 420,
-          "close": 1260
-        },
-        "3": {
-          "open": 420,
-          "close": 1260
-        },
-        "4": {
-          "open": 420,
-          "close": 1260
-        },
-        "5": {
-          "open": 420,
-          "close": 1260
-        },
-        "6": {
-          "open": 420,
-          "close": 1260
-        }
-      },
+      "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "ngoai-troi-ngam-hoang-hon",
-        "ngoai-troi-i-waterbus"
+        "ngoai-troi-i-waterbus",
+        "ngoai-troi-ngam-hoang-hon"
       ],
       "links": [
         {
@@ -21342,57 +21280,44 @@
     {
       "slug": "thao-cam-vien-sai-gon-q1",
       "name": "Thảo Cầm Viên Sài Gòn",
-      "description": "Khu vườn bách thảo và vườn thú lâu đời rợp bóng cây xanh giữa trung tâm Sài Gòn, thích hợp dạo mát, chụp ảnh và picnic cuối tuần. Mở cửa 07:00–18:30.",
+      "description": "Cùng dạo dưới tán cây, tham quan vườn thú và nghỉ chân giữa Quận 1. Giá hiển thị là vé người lớn. Quầy vé đóng lúc 17:30.",
       "address": "2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.788501,
       "longitude": 106.706731,
-      "priceMin": 30000,
-      "priceMax": 50000,
+      "priceMin": 60000,
+      "priceMax": 60000,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
       "openingHours": {
         "0": {
           "open": 420,
           "close": 1110
-        },
-        "1": {
-          "open": 420,
-          "close": 1110
-        },
-        "2": {
-          "open": 420,
-          "close": 1110
-        },
-        "3": {
-          "open": 420,
-          "close": 1110
-        },
-        "4": {
-          "open": 420,
-          "close": 1110
-        },
-        "5": {
-          "open": 420,
-          "close": 1110
-        },
-        "6": {
-          "open": 420,
-          "close": 1110
         }
       },
       "imageUrl": null,
       "activitySlugs": [
-        "ngoai-troi-picnic",
-        "ngoai-troi-so-thu"
+        "ngoai-troi-so-thu",
+        "ngoai-troi-picnic"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://saigonzoo.vn/ve-tham-quan",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
+          "sourceUrl": "https://saigonzoo.vn/ve-tham-quan",
           "sourceType": "OFFICIAL_WEBSITE",
-          "sourceUrl": "https://saigonzoo.net/",
-          "licenseInformation": "Tổng hợp dữ kiện địa chỉ, giá tham khảo và giờ mở cửa từ nguồn công khai; mô tả ngắn do dự án biên soạn."
+          "licenseInformation": "Giá vé tham quan"
+        },
+        {
+          "sourceUrl": "https://www.saigonzoo.vn/en/p/thoi-gian-mo-cua-hp14.html",
+          "sourceType": "OFFICIAL_WEBSITE",
+          "licenseInformation": "Giờ tham quan và bán vé"
         }
       ]
     },
@@ -29922,8 +29847,8 @@
     {
       "slug": "bakes-saigon-tran-cao-van-q3",
       "name": "Bakes Saigon Trần Cao Vân",
-      "description": "Tiệm bánh ngọt phong cách Pháp sáng tạo tại Quận 3, không gian hiện đại phù hợp thưởng thức trà chiều và các buổi trải nghiệm bánh ngọt.",
-      "address": "47 Trần Cao Vân, Phường Võ Thị Sáu, Quận 3",
+      "description": "Ghé Bakes Hồ Con Rùa ăn bánh ngọt, uống trà rồi tản bộ quanh hồ.",
+      "address": "47B Trần Cao Vân, Phường Xuân Hòa, Quận 3",
       "area": "Quận 3",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.78437,
@@ -29932,11 +29857,15 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 480,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
-        "ca-phe-tra-sua-tra-chieu",
-        "workshop-diy-lam-banh"
+        "ca-phe-tra-sua-tra-chieu"
       ],
       "links": [
         {

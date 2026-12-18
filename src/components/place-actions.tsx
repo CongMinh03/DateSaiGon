@@ -8,7 +8,11 @@ export function ExploreBack({ children }: { children: React.ReactNode }) {
   const from = useSearchParams().get('from');
   const query = new URLSearchParams(from ?? '').toString();
   return (
-    <Link className="breadcrumb-back" href={query ? '/explore?' + query : '/explore'} replace>
+    <Link
+      className="breadcrumb-back"
+      href={query ? '/explore?' + query : '/explore'}
+      replace
+    >
       {children}
     </Link>
   );
@@ -22,7 +26,8 @@ export function PlaceActions({ name, slug }: { name: string; slug: string }) {
           className="button button-outline"
           onClick={async () => {
             try {
-              const url = window.location.origin + '/places/' + encodeURIComponent(slug);
+              const url =
+                window.location.origin + '/places/' + encodeURIComponent(slug);
               if (navigator.share)
                 await navigator.share({
                   title: name,
@@ -32,7 +37,9 @@ export function PlaceActions({ name, slug }: { name: string; slug: string }) {
                 await navigator.clipboard.writeText(url);
                 setMessage('Đã sao chép liên kết');
               }
-            } catch {
+            } catch (error) {
+              if (error instanceof DOMException && error.name === 'AbortError')
+                return;
               setMessage('Chưa chia sẻ được liên kết.');
             }
           }}

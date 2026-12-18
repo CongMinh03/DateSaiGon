@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { PlaceDetails } from './place-details';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -17,7 +17,14 @@ import {
 import { Mascot } from './mascot';
 import { PlaceCard, artIcons } from './place-card';
 import { loadPlaces, filterPlaces, type PlaceView } from '@/lib/static-catalog';
-import { gameOptions, venueKey, type ActivityChoice } from '@/lib/game-options';
+import {
+  gameOptions,
+  venueKey,
+  gamePriceCeiling,
+  drawActivities,
+  GAME_PAGE_SIZE as PAGE_SIZE,
+  type ActivityChoice,
+} from '@/lib/game-options';
 
 function shuffle<T>(items: T[]) {
   for (let i = items.length - 1; i > 0; i--) {
@@ -26,8 +33,6 @@ function shuffle<T>(items: T[]) {
   }
   return items;
 }
-
-const PAGE_SIZE = 12;
 
 type Result = {
   activity: ActivityChoice;
@@ -65,16 +70,17 @@ export function RandomExperience({
   areas: string[];
   categories: { slug: string; name: string }[];
 }) {
+  const recentVenuesRef = useRef<string[]>([]);
   const [area, setArea] = useState('');
   const [budget, setBudget] = useState('');
   const [category, setCategory] = useState('');
-  const [preferMore, setPreferMore] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const summary = [
     area,
-    budget && '≤ ' + Number(budget) / 1000 + 'k/người',
+    budget === '0'
+      ? 'Miễn phí'
+      : budget && '≤ ' + Number(budget) / 1000 + 'k/người',
     categories.find((c) => c.slug === category)?.name,
-    !preferMore && 'Mọi kèo',
   ]
     .filter(Boolean)
     .join(' · ');
@@ -88,8 +94,8 @@ export function RandomExperience({
   }
   return (
     <GameRound
-      key={JSON.stringify([mode, area, budget, category, preferMore])}
-      preferMore={preferMore}
+      key={JSON.stringify([mode, area, budget, category])}
+      recentVenuesRef={recentVenuesRef}
       mode={mode}
       area={area}
       budget={budget}
@@ -138,10 +144,12 @@ export function RandomExperience({
           type="button"
           aria-expanded={filtersOpen}
           aria-controls="game-options"
-          onClick={() => setFiltersOpen(!filtersOpen)}
+          onClick={() => {
+            setFiltersOpen(!filtersOpen);
+          }}
         >
           <SlidersHorizontal size={16} />
-          <span>Bộ lọc{summary ? ' · ' + summary : ''}</span>
+          <span>Bộ lọc{!filtersOpen && summary ? ' · ' + summary : ''}</span>
           <ChevronDown size={16} />
         </button>
         <div id="game-options" hidden={!filtersOpen}>
@@ -156,12 +164,13 @@ export function RandomExperience({
               </select>
             </label>
             <label className="field">
-              Ngân sách / 1 người
+              Ngân sách mỗi người
               <select
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
               >
                 <option value="">Chưa giới hạn</option>
+                <option value="0">Miễn phí</option>
                 <option value="200000">Đến 200.000đ</option>
                 <option value="500000">Đến 500.000đ</option>
                 <option value="1000000">Đến 1.000.000đ</option>
@@ -182,37 +191,19 @@ export function RandomExperience({
               </select>
             </label>
           </div>
-          <label className="game-preference">
-            <input
-              type="checkbox"
-              checked={preferMore}
-              onChange={(event) => setPreferMore(event.target.checked)}
-            />
-            Ưu tiên kèo có nhiều địa điểm
-          </label>
-          <div className="game-filter-actions">
-            {summary && (
-              <button
-                type="button"
-                className="game-text-action"
-                onClick={() => {
-                  setArea('');
-                  setBudget('');
-                  setCategory('');
-                  setPreferMore(true);
-                }}
-              >
-                Đặt lại
-              </button>
-            )}
+          {summary && (
             <button
               type="button"
               className="game-text-action"
-              onClick={() => setFiltersOpen(false)}
+              onClick={() => {
+                setArea('');
+                setBudget('');
+                setCategory('');
+              }}
             >
-              Xong
+              Đặt lại
             </button>
-          </div>
+          )}
         </div>
       </div>
     </GameRound>
@@ -221,15 +212,15 @@ export function RandomExperience({
 
 // Each set of filters owns its deck, votes and outstanding catalog requests.
 function GameRound({
-  preferMore,
+  recentVenuesRef,
   mode,
   area,
   budget,
   category,
   children,
 }: {
+  recentVenuesRef: React.RefObject<string[]>;
   mode: 'box' | 'trio' | 'match';
-  preferMore: boolean;
   area: string;
   budget: string;
   category: string;
@@ -270,6 +261,17 @@ function GameRound({
   const [error, setError] = useState('');
   const [recent, setRecent] = useState<string[]>([]);
 
+  const [singleActivity, setSingleActivity] = useState(false);
+  const pick = result?.places[result.start];
+  useEffect(() => {
+    if (!pick) return;
+    const key = venueKey(pick);
+    recentVenuesRef.current = [
+      ...recentVenuesRef.current.filter((k) => k !== key),
+      key,
+    ].slice(-10);
+  }, [pick, recentVenuesRef]);
+
   function showMore(append: boolean) {
     if (!result) return;
     if (result.end === result.places.length) {
@@ -288,6 +290,12 @@ function GameRound({
   const [vetoed, setVetoed] = useState<string[]>([]);
 
   const [matchPhase, setMatchPhase] = useState<MatchPhase>('idle');
+  const matchSummary = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (matchPhase === 'done') {
+      matchSummary.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [matchPhase]);
   const [deck, setDeck] = useState<ActivityChoice[]>([]);
   const [cardIndex, setCardIndex] = useState(0);
   const [swipeDir, setSwipeDir] = useState<'left' | 'right'>('right');
@@ -295,26 +303,35 @@ function GameRound({
   const [p2Likes, setP2Likes] = useState<string[]>([]);
 
   const reduced = useReducedMotion();
+  const knownCount = result
+    ? result.activity.placeCount - result.activity.uncertain
+    : 0;
+  function countLabel(a: ActivityChoice) {
+    return (
+      a.placeCount +
+      ' địa điểm' +
+      (a.uncertain ? ' · ' + a.uncertain + ' chưa rõ giá' : '')
+    );
+  }
 
   async function pool() {
     const places = filterPlaces(await loadPlaces(), {
       area,
       category,
-      budget: budget ? Number(budget) : undefined,
     });
-    const previous = mode === 'trio' ? trio : deck;
-    const priority = (id: string) => {
-      if (mode !== 'box') return Number(previous.some((a) => a.id === id));
-      if (id === result?.activity?.id) return 2;
-      return Number(recent.includes(id));
-    };
-    // Break ties randomly, including all activities with a full first page.
-    // New activities still take precedence when replaying with narrow filters.
-    const size = (a: ActivityChoice) =>
-      preferMore ? Math.min(a.placeCount, PAGE_SIZE) : 0;
-    return shuffle(gameOptions(places, category)).sort(
-      (a, b) => priority(a.id) - priority(b.id) || size(b) - size(a),
+    const options = gameOptions(
+      places,
+      category,
+      budget ? Number(budget) : undefined,
     );
+    const previous = mode === 'trio' ? trio : deck;
+    const seen =
+      mode === 'box'
+        ? recent.slice(-Math.max(1, options.length - 1))
+        : previous.map((a) => a.id);
+    const count = mode === 'box' ? 1 : mode === 'trio' ? 3 : 10;
+    if (mode === 'box') setSingleActivity(options.length === 1);
+    return drawActivities(options, count, seen, recentVenuesRef.current);
   }
 
   function selectActivity(activity: ActivityChoice) {
@@ -333,8 +350,14 @@ function GameRound({
     const selected = shuffle([...activity.venues])
       .sort(
         (a, b) =>
+          (Number(budget) > 0
+            ? Number(gamePriceCeiling(a) === null) -
+              Number(gamePriceCeiling(b) === null)
+            : 0) ||
+          recentVenuesRef.current.indexOf(venueKey(a)) -
+            recentVenuesRef.current.indexOf(venueKey(b)) ||
           Number(displayed.has(venueKey(a))) -
-          Number(displayed.has(venueKey(b))),
+            Number(displayed.has(venueKey(b))),
       )
       .map((p) => ({
         ...p,
@@ -361,13 +384,9 @@ function GameRound({
       const activity = choices[0];
       if (!activity)
         throw Error('Chưa có hoạt động phù hợp. Thử mở rộng bộ lọc nhé!');
-      if (result && choices.length === 1) {
-        setError('Chỉ có một hoạt động phù hợp. Thử mở rộng bộ lọc nhé!');
-        return;
-      }
       selectActivity(activity);
       setRecent((r) =>
-        r.length >= choices.length ? [activity.id] : [...r, activity.id],
+        [...r.filter((id) => id !== activity.id), activity.id].slice(-10),
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Chưa mở được hộp quà');
@@ -382,7 +401,7 @@ function GameRound({
     setResult(null);
     setVetoed([]);
     try {
-      const list = shuffle((await pool()).slice(0, 3));
+      const list = shuffle(await pool());
       if (!list.length) {
         setTrio([]);
         setError(
@@ -422,7 +441,7 @@ function GameRound({
     setP2Likes([]);
     setCardIndex(0);
     try {
-      const list = shuffle((await pool()).slice(0, 10));
+      const list = shuffle(await pool());
       if (!list.length) {
         setDeck([]);
         setMatchPhase('idle');
@@ -482,7 +501,6 @@ function GameRound({
     }
   }
 
-  const remainingTrio = trio.filter((a) => !vetoed.includes(a.id));
   const turnLabel =
     trio.length === 2
       ? 'Cùng bỏ một kèo'
@@ -493,9 +511,11 @@ function GameRound({
     const mutual = deck.filter(
       (a) => p1Likes.includes(a.id) && second.includes(a.id),
     );
-    return preferMore
-      ? mutual.sort((a, b) => b.placeCount - a.placeCount)
-      : mutual;
+    return mutual.sort(
+      (a, b) =>
+        Number(a.uncertain === a.placeCount) -
+          Number(b.uncertain === b.placeCount) || b.placeCount - a.placeCount,
+    );
   }
   const matchedActivities = matches(p2Likes);
   const anyLikedIds = Array.from(new Set([...p1Likes, ...p2Likes]));
@@ -524,22 +544,38 @@ function GameRound({
             <div className="button-row">
               <button
                 className="button button-primary"
-                disabled={busy}
-                onClick={() => draw()}
+                disabled={
+                  busy || (singleActivity && result?.places.length === 1)
+                }
+                onClick={() =>
+                  singleActivity && result && result.end < result.places.length
+                    ? showMore(false)
+                    : draw()
+                }
               >
                 <Gift size={20} />
-                {busy ? 'Đang mở hộp…' : result ? 'Đổi hoạt động' : 'Bốc ngay'}
+                {busy
+                  ? 'Đang mở hộp…'
+                  : result
+                    ? singleActivity
+                      ? result.places.length === 1
+                        ? 'Chỉ có một địa điểm phù hợp'
+                        : 'Bốc lại địa điểm'
+                      : 'Đổi hoạt động'
+                    : 'Bốc ngay'}
               </button>
-              {result && result.end < result.places.length && (
-                <button
-                  className="button button-outline"
-                  disabled={busy}
-                  onClick={() => showMore(false)}
-                >
-                  <RefreshCw size={17} />
-                  Đổi địa điểm
-                </button>
-              )}
+              {result &&
+                !singleActivity &&
+                result.end < result.places.length && (
+                  <button
+                    className="button button-outline"
+                    disabled={busy}
+                    onClick={() => showMore(false)}
+                  >
+                    <RefreshCw size={17} />
+                    Đổi địa điểm
+                  </button>
+                )}
             </div>
           </>
         )}
@@ -597,7 +633,7 @@ function GameRound({
                               {item.category.name}
                             </span>
                             <strong>{item.name}</strong>
-                            <small>{item.placeCount} địa điểm</small>
+                            <small>{countLabel(item)}</small>
                           </span>
                           <span className="trio-stamp">
                             {winner ? (
@@ -734,7 +770,7 @@ function GameRound({
                       </div>
                       <span className="eyebrow">
                         {currentCard.category?.name || 'Hoạt động'} ·{' '}
-                        {currentCard.placeCount} địa điểm
+                        {countLabel(currentCard)}
                       </span>
                       <h3>{currentCard.name}</h3>
 
@@ -790,32 +826,57 @@ function GameRound({
             )}
 
             {matchPhase === 'done' && (
-              <div className="match-done">
+              <div className="match-done" ref={matchSummary}>
                 {matchedActivities.length > 0 ? (
                   <>
                     <h2>
                       Tâm đầu ý hợp! Trùng {matchedActivities.length} kèo 💖
                     </h2>
-                    {matchedActivities.length > 1 && (
-                      <label className="field game-match-picker">
-                        Xem địa điểm theo kèo
-                        <select
-                          value={result?.activity.id}
-                          onChange={(e) => {
-                            const choice = matchedActivities.find(
-                              (a) => a.id === e.target.value,
-                            );
-                            if (choice) selectActivity(choice);
-                          }}
-                        >
-                          {matchedActivities.map((m) => (
-                            <option key={m.id} value={m.id}>
-                              {m.name} · {m.placeCount} địa điểm
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    )}
+                    <div
+                      className="match-choices"
+                      role="group"
+                      aria-label="Kèo cả hai cùng thích"
+                    >
+                      {matchedActivities.map((activity, index) => {
+                        const selected = result?.activity.id === activity.id;
+                        return (
+                          <button
+                            key={activity.id}
+                            type="button"
+                            className={
+                              'match-choice ' +
+                              GAME_PASTELS[index % GAME_PASTELS.length]
+                            }
+                            aria-pressed={selected}
+                            disabled={busy}
+                            onClick={() => {
+                              if (!selected) selectActivity(activity);
+                            }}
+                          >
+                            <Image
+                              src={
+                                '/illustrations/dates/' + activity.id + '.svg'
+                              }
+                              width={96}
+                              height={72}
+                              unoptimized
+                              alt=""
+                            />
+                            <span>
+                              <strong>{activity.name}</strong>
+                              <small>{countLabel(activity)}</small>
+                            </span>
+                            {selected && (
+                              <Heart
+                                size={18}
+                                fill="currentColor"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </>
                 ) : (
                   <>
@@ -887,22 +948,39 @@ function GameRound({
               {result.start === 0
                 ? `Đang hiện ${result.end}`
                 : `Địa điểm ${result.start + 1}–${result.end}`}{' '}
-              / {result.places.length} địa điểm phù hợp
+              / {result.places.length} địa điểm
             </p>
+            {result.activity.uncertain > 0 && (
+              <p className="budget-note">
+                {knownCount > 0 ? knownCount + ' chỗ trong ngân sách · ' : ''}
+                {result.activity.uncertain} chỗ chưa rõ giá. Hỏi quán trước khi
+                đi nhé.
+              </p>
+            )}
             {mode === 'box' && (
               <p className="game-pick">
-                🎁 Tụi mình chọn{' '}
+                {result.start >= knownCount
+                  ? 'Cần hỏi giá ở '
+                  : '🎁 Tụi mình chọn '}
                 <strong>{result.places[result.start].name}</strong>
               </p>
             )}
             <div className="place-grid">
               {result.places.slice(result.start, result.end).map((p, idx) => (
-                <PlaceCard
-                  place={p}
-                  onPreview={openPreview}
-                  key={p.id}
-                  accentClass={GAME_PASTELS[idx % GAME_PASTELS.length]}
-                />
+                <Fragment key={p.id}>
+                  {result.activity.uncertain > 0 &&
+                    idx + result.start ===
+                      Math.max(result.start, knownCount) && (
+                      <p className="game-price-divider">
+                        Gợi ý thêm · Chưa xác nhận giá
+                      </p>
+                    )}
+                  <PlaceCard
+                    place={p}
+                    onPreview={openPreview}
+                    accentClass={GAME_PASTELS[idx % GAME_PASTELS.length]}
+                  />
+                </Fragment>
               ))}
             </div>
             {result.end < result.places.length && (
@@ -913,9 +991,7 @@ function GameRound({
                   disabled={busy}
                   onClick={() => showMore(true)}
                 >
-                  Xem thêm{' '}
-                  {Math.min(PAGE_SIZE, result.places.length - result.end)} địa
-                  điểm
+                  Xem thêm
                 </button>
               </div>
             )}

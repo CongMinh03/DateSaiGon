@@ -13,6 +13,7 @@ const url = z
   .max(2048)
   .refine(
     (value) =>
+      URL.canParse(value) &&
       value.startsWith('https://') &&
       !new URL(value).username &&
       !new URL(value).password,
@@ -29,7 +30,17 @@ const fields = z
     activitySlugs: z.array(slug).min(1).max(100),
     imageUrl: z
       .union([
-        url,
+        url.refine((value) => {
+          if (!URL.canParse(value)) return false;
+          const host = new URL(value).hostname;
+          return (
+            [
+              'lh3.googleusercontent.com',
+              'commons.wikimedia.org',
+              'upload.wikimedia.org',
+            ].includes(host) || host.endsWith('.fbcdn.net')
+          );
+        }),
         z
           .string()
           .regex(
@@ -139,6 +150,7 @@ export async function publish(client, input, taxonomy) {
     }
     const { website, price, ...values } = f;
     if (
+      new Set(f.activitySlugs).size !== f.activitySlugs.length ||
       !areas.has(f.area) ||
       !f.activitySlugs.every((id) => activities.has(id))
     )

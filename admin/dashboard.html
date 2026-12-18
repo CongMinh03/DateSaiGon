@@ -180,7 +180,7 @@
       <label
         >Hoạt động<select name="activities" multiple required size="5"></select
       ></label>
-      <label>Ảnh (đường dẫn /uploads/ hoặc HTTPS)<input name="image" /></label>
+      <label>Ảnh (để trống để dùng hình cartoon, hoặc dùng /uploads/, Wikimedia, Google Photos, Facebook CDN)<input name="image" /></label>
       <label
         >Website hoặc Instagram<input
           name="website"
@@ -340,6 +340,12 @@
       const img = d.get('image').trim();
       if (img && !/^(https:\/\/[^\s]+|\/uploads\/[\w./-]+)$/.test(img))
         return alert('Đường dẫn ảnh không hợp lệ');
+      if(img.startsWith('https://')){
+        try {
+          const {hostname,username,password}=new URL(img);
+          if(username||password||(!['lh3.googleusercontent.com','commons.wikimedia.org','upload.wikimedia.org'].includes(hostname)&&!hostname.endsWith('.fbcdn.net')))return alert('Nguồn ảnh chưa được hỗ trợ. Để trống để dùng hình minh họa.');
+        } catch {return alert('Link ảnh không hợp lệ');}
+      }
       const p = current || {
         slug,
         city: catalog.city,

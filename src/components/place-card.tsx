@@ -14,8 +14,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import type { PlaceView } from '@/lib/static-catalog';
-import { money } from '@/lib/utils';
-import { personCost } from '@/features/engine';
+import { priceLabel, todayHours, venueSchedule } from '@/lib/venue-display';
 import { useAppSession } from './session-context';
 import { ActivityIllustration } from './activity-illustration';
 export const artIcons = {
@@ -26,22 +25,6 @@ export const artIcons = {
   'an-uong': Utensils,
   'giai-tri': Ticket,
 };
-function formatTodayHours(raw: unknown) {
-  if (!raw || typeof raw !== 'object') return null;
-  const record = raw as Record<string, { open?: number; close?: number }>;
-  // Use a fixed Vietnam timezone calculation so server and browser render the
-  // same day around midnight, avoiding hydration mismatches.
-  const vnNow = new Date(Date.now() + 7 * 3600 * 1000);
-  const slot = record[String(vnNow.getUTCDay())] || record['0'];
-  if (!slot || typeof slot.open !== 'number' || typeof slot.close !== 'number')
-    return null;
-  if (slot.open === 0 && slot.close === 1440) return 'Mở cửa 24 giờ';
-  const fmt = (value: number) => {
-    const normalized = value % 1440;
-    return `${String(Math.floor(normalized / 60)).padStart(2, '0')}:${String(normalized % 60).padStart(2, '0')}`;
-  };
-  return `${fmt(slot.open)} – ${fmt(slot.close)}`;
-}
 export function PlaceCard({
   place,
   exploreQuery,
@@ -57,25 +40,31 @@ export function PlaceCard({
   onRemoved?: () => void;
   accentClass?: string;
 }) {
-  const href = '/places/' + place.slug +
+  const href =
+    '/places/' +
+    place.slug +
     (exploreQuery ? '?from=' + encodeURIComponent(exploreQuery) : '');
   const { favoriteIds, loaded, setFavoriteLocal } = useAppSession();
-  const preview = onPreview ? (event: { preventDefault(): void }) => {
-    event.preventDefault();
-    onPreview(place);
-  } : undefined;
+  const preview = onPreview
+    ? (event: { preventDefault(): void }) => {
+        event.preventDefault();
+        onPreview(place);
+      }
+    : undefined;
   const favorite = loaded ? favoriteIds.has(place.id) : saved;
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [imageVisible, setImageVisible] = useState(Boolean(place.imageUrl));
   const firstActivity = place.activities[0]?.activity;
   const category = firstActivity?.category;
-  const cost = personCost(
-    place.priceMax,
-    place.priceUnit,
-    place.durationMinutes,
-  );
-  const hours = loaded ? formatTodayHours(place.openingHours) : null;
+  const schedule = venueSchedule(place.description).schedule;
+  const hours = loaded
+    ? schedule
+      ? /^(Hằng ngày )?\d{1,2}:\d\d-\d{1,2}:\d\d$|^24\/7$/.test(schedule)
+        ? schedule.replace('Hằng ngày ', '')
+        : null
+      : todayHours(place.openingHours)
+    : null;
   async function toggle() {
     setBusy(true);
     try {
@@ -104,6 +93,7 @@ export function PlaceCard({
             src={place.imageUrl}
             alt={`Ảnh ${place.name}`}
             loading="lazy"
+            referrerPolicy="no-referrer"
             decoding="async"
             onError={() => setImageVisible(false)}
           />
@@ -140,7 +130,11 @@ export function PlaceCard({
         <div className="eyebrow">
           {place.activities[0]?.activity.name || 'Khám phá'}
         </div>
-        <Link href={href} onNavigate={preview} aria-haspopup={onPreview ? 'dialog' : undefined}>
+        <Link
+          href={href}
+          onNavigate={preview}
+          aria-haspopup={onPreview ? 'dialog' : undefined}
+        >
           <h3>{place.name}</h3>
         </Link>
         <p className="place-address">
@@ -155,10 +149,7 @@ export function PlaceCard({
           )}
         </div>
         <div className="place-bottom">
-          <span>
-            {cost === null ? 'Giá chưa cập nhật' : money(cost)}
-            <small> / 1 người</small>
-          </span>
+          <span>{priceLabel(place)}</span>
         </div>
         {message && (
           <p className="feedback" role="status">

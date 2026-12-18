@@ -1,3 +1,4 @@
+import { personCost, weightedPick } from '@/features/engine';
 import { activities, type PlaceView } from './static-catalog';
 
 // Same venues imported under different slugs. Group only inside each activity,
@@ -23,7 +24,19 @@ function supportsActivity(place: PlaceView, id: string) {
   return !/yoga/i.test(place.name) || /gym|fitness/i.test(place.name);
 }
 
-export function gameOptions(places: PlaceView[], category: string) {
+// Keep estimates separate from the catalog's venue-supplied prices.
+export function gamePriceCeiling(p: PlaceView) {
+  return (
+    p.priceMax ?? (p.priceMin == null ? (p.referencePrice?.max ?? null) : null)
+  );
+}
+
+export function gameOptions(
+  places: PlaceView[],
+  category: string,
+  budget?: number,
+  includeUnknown = true,
+) {
   const groups = new Map<string, Map<string, PlaceView>>();
   for (const place of places) {
     for (const id of place.activitySlugs) {
@@ -43,10 +56,69 @@ export function gameOptions(places: PlaceView[], category: string) {
   return activities.flatMap((activity) => {
     const group = groups.get(activity.id);
     if (!group || (category && category !== activity.category.slug)) return [];
-    return [
-      { ...activity, placeCount: group.size, venues: [...group.values()] },
-    ];
+    // Apply the budget after grouping so a duplicate without a price cannot
+    // bring a known over-budget venue back into the suggestions.
+    const venues = [...group.values()].filter((place) => {
+      if (budget === undefined) return true;
+      if (budget === 0) return place.priceMax === 0;
+      const cost = personCost(
+        gamePriceCeiling(place),
+        place.priceUnit,
+        place.durationMinutes,
+      );
+      if (cost !== null) return cost <= budget;
+      const minimum = personCost(
+        place.priceMin ?? null,
+        place.priceUnit,
+        place.durationMinutes,
+      );
+      return (
+        budget > 0 && includeUnknown && (minimum === null || minimum <= budget)
+      );
+    });
+    if (!venues.length) return [];
+    const uncertain =
+      budget === undefined
+        ? 0
+        : venues.filter((p) => gamePriceCeiling(p) === null).length;
+    return [{ ...activity, placeCount: venues.length, uncertain, venues }];
   });
 }
 
 export type ActivityChoice = ReturnType<typeof gameOptions>[number];
+
+export const GAME_PAGE_SIZE = 18;
+
+// Sample without replacement. A full page gets more weight, but a small
+// activity can still win. Reuse previous activities only once fresh ones run out.
+export function drawActivities(
+  options: ActivityChoice[],
+  count: number,
+  recent: string[],
+  recentVenues: string[],
+  rng = Math.random,
+) {
+  const entries = options.map((value) => ({
+    value,
+    weight:
+      Math.min(value.placeCount, GAME_PAGE_SIZE) *
+      (value.venues.every((p) => recentVenues.includes(venueKey(p)))
+        ? 0.1
+        : 1) *
+      (value.uncertain === value.placeCount ? 0.25 : 1),
+  }));
+  const picked: ActivityChoice[] = [];
+  for (const seen of [false, true]) {
+    const pool = entries.filter((e) => recent.includes(e.value.id) === seen);
+    while (pool.length && picked.length < count) {
+      const choice = weightedPick(pool, rng)!;
+      picked.push(choice);
+      pool.splice(
+        pool.findIndex((e) => e.value === choice),
+        1,
+      );
+    }
+    if (picked.length === count) break;
+  }
+  return picked;
+}
