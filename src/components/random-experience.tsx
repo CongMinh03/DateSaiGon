@@ -1,6 +1,7 @@
 'use client';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { priceCeiling } from '@/lib/place-budget';
 import { PlaceDetails } from './place-details';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -20,7 +21,6 @@ import { loadPlaces, filterPlaces, type PlaceView } from '@/lib/static-catalog';
 import {
   gameOptions,
   venueKey,
-  gamePriceCeiling,
   drawActivities,
   GAME_PAGE_SIZE as PAGE_SIZE,
   type ActivityChoice,
@@ -351,8 +351,8 @@ function GameRound({
       .sort(
         (a, b) =>
           (Number(budget) > 0
-            ? Number(gamePriceCeiling(a) === null) -
-              Number(gamePriceCeiling(b) === null)
+            ? Number(priceCeiling(a) === null) -
+              Number(priceCeiling(b) === null)
             : 0) ||
           recentVenuesRef.current.indexOf(venueKey(a)) -
             recentVenuesRef.current.indexOf(venueKey(b)) ||

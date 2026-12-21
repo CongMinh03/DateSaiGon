@@ -1,6 +1,8 @@
+import { unpackCard } from './catalog-wire';
 import taxonomy from '../../prisma/data/activities.json';
 import { legacyDistricts } from './areas';
-import { personCost, type PriceUnit } from '@/features/engine';
+import { fitsBudget } from './place-budget';
+import type { PriceUnit } from '@/features/engine';
 export const categories = taxonomy
   .filter((c) => !['cafe', 'van-hoa'].includes(c.slug))
   .map(({ activities, ...c }) => ({
@@ -70,6 +72,7 @@ function norm(s: string) {
     .trim()
     .replace(/\bca phe\b/g, 'cafe');
 }
+const searchWords = new WeakMap<PlaceView, string[]>();
 export function filterPlaces(
   places: PlaceView[],
   f: {
@@ -85,12 +88,7 @@ export function filterPlaces(
   const tokens = q.split(' ').filter(Boolean);
   const matches = places.filter((p) => {
     if (f.area && f.area !== p.area) return false;
-    if (
-      f.budget !== undefined &&
-      (personCost(p.priceMax, p.priceUnit, p.durationMinutes) ?? Infinity) >
-        f.budget
-    )
-      return false;
+    if (!fitsBudget(p, f.budget)) return false;
     if (
       !p.activities.some(
         ({ activity: a }) =>
@@ -101,18 +99,23 @@ export function filterPlaces(
     )
       return false;
     if (!q) return true;
-    const words = norm(
-      [
-        p.name,
-        p.address,
-        p.area,
-        ...p.activities.map(
-          ({ activity: a }) => a.name + ' ' + a.category.name,
-        ),
-      ].join(' '),
-    ).split(' ');
+    let words = searchWords.get(p);
+    if (!words) {
+      words = norm(
+        [
+          p.name,
+          p.address,
+          p.area,
+          ...p.activities.map(
+            ({ activity: a }) => a.name + ' ' + a.category.name,
+          ),
+        ].join(' '),
+      ).split(' ');
+      searchWords.set(p, words);
+    }
+    const indexed = words;
     return tokens.every((t) =>
-      words.some((w) => w === t || (t.length >= 3 && w.startsWith(t))),
+      indexed.some((w) => w === t || (t.length >= 3 && w.startsWith(t))),
     );
   });
   const rank = (p: PlaceView) =>
@@ -121,10 +124,11 @@ export function filterPlaces(
 }
 let pending: Promise<PlaceView[]> | undefined;
 export function loadPlaces() {
-  return (pending ??= fetch('/catalog.json')
+  return (pending ??= fetch('/catalog-lite.json')
     .then(async (r) => {
       if (!r.ok) throw Error('Chưa tải được địa điểm');
-      return ((await r.json()) as CardData[]).map(hydratePlace);
+      const rows: Parameters<typeof unpackCard>[0][] = await r.json();
+      return rows.map((row) => hydratePlace(unpackCard(row)));
     })
     .catch((e) => {
       pending = undefined;

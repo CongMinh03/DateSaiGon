@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#51243e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<title>Khu thể thao</title>
+<rect width="800" height="500" fill="#ffe0df" stroke="none"/>
+<circle cx="668" cy="107" r="61" fill="#ffda84" stroke="none"/>
+<path fill="#b4e5cc" stroke="none" d="M0 252Q150 170 400 258T800 220V500H0Z"/>
+<ellipse cx="400" cy="391" rx="280" ry="30" fill="#81c7af" stroke="none"/>
+<path fill="#f9b5c6" d="M115 249Q400 29 685 249L646 359Q400 447 154 359Z"/><ellipse cx="400" cy="248" rx="285" ry="96" fill="#fff2d6"/><ellipse cx="400" cy="266" rx="228" ry="65" fill="#ee8c91"/><ellipse cx="400" cy="277" rx="159" ry="41" fill="#94d9ad"/><path fill="none" stroke="#fff" d="M400 241V314M361 277a39 15 0 1 0 78 0a39 15 0 1 0-78 0"/>
+<path fill="#ff88a9" d="M249 160V60L343 90L249 120M535 160V60L629 90L535 120"/><path fill="#ffe6ba" d="M327 392V339H473V392Z"/><path d="M380 393V362H420V393" fill="#70405a"/>
+<path fill="#fff6bc" stroke-width="5" d="M115 58l9 26 22 8-22 8-9 27-9-27-22-8 22-8ZM709 264l10 27 23 9-23 9-10 27-10-27-23-9 23-9Z"/>
+</svg>

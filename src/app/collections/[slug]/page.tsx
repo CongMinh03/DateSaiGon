@@ -5,6 +5,20 @@ import { collections, bySlug } from '@/lib/static-data';
 export function generateStaticParams() {
   return collections.map(({ slug }) => ({ slug }));
 }
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const c = collections.find((item) => item.slug === slug);
+  if (!c) notFound();
+  return {
+    title: c.name,
+    description: c.description,
+    alternates: { canonical: '/collections/' + slug },
+  };
+}
 export default async function Page({
   params,
 }: {

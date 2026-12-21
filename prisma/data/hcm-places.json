@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T03:16:41.091Z",
+  "generatedAt": "2026-12-21T09:00:58.767Z",
   "city": "TP. Hồ Chí Minh",
   "totalPlaces": 3328,
   "places": [
@@ -892,8 +892,8 @@
     {
       "slug": "anan-saigon-quan-1",
       "name": "Ănăn Saigon",
-      "description": "Quán ăn địa phương tại Tôn Thất Ðạm, Phường Sài Gòn, Quận 1.",
-      "address": "Tôn Thất Ðạm, Phường Sài Gòn, Quận 1",
+      "description": "Nhà hàng ẩm thực Việt hiện đại tại chợ Cũ. Giờ mở cửa tham khảo: Mo off; Tu-Su từ 17:00 đến khuya.",
+      "address": "89 Tôn Thất Đạm, Phường Sài Gòn, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.771803,
@@ -905,7 +905,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "an-uong-an-local"
+        "an-uong-fine-dining"
       ],
       "links": [
         {
@@ -919,6 +919,11 @@
           "sourceType": "OPENSTREETMAP",
           "sourceUrl": "https://www.openstreetmap.org/",
           "licenseInformation": "© OpenStreetMap contributors (ODbL). Địa chỉ và tọa độ trích xuất từ dữ liệu bản đồ mở TP.HCM."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://anansaigon.com/contact/",
+          "licenseInformation": "Địa chỉ và lịch phục vụ theo nhà hàng. Chưa có giờ đóng cửa cụ thể."
         }
       ]
     },
@@ -2031,7 +2036,7 @@
     {
       "slug": "bao-tang-lich-su-tphcm",
       "name": "Bảo tàng Lịch sử Thành phố Hồ Chí Minh",
-      "description": "Một lựa chọn tham quan văn hóa và lịch sử. Website công bố mở cửa thứ Ba đến Chủ nhật, 8:00–11:30 và 13:00–17:00; thứ Hai đóng cửa. Chưa xác minh mức giá hiện hành.",
+      "description": "Tìm hiểu lịch sử và văn hóa tại Bảo tàng Lịch sử TP.HCM. Giờ mở cửa tham khảo: Mo off; Tu-Su 08:00-11:30,13:00-17:00.",
       "address": "2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1 (địa chỉ theo website nguồn)",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
@@ -6147,7 +6152,7 @@
     {
       "slug": "cua-hang-pizza-4p-s-quan-1",
       "name": "Cửa Hàng Pizza 4P's",
-      "description": "Quán đồ ăn nhanh tại 8/15 Lê Thánh Tôn, Phường Sài Gòn, Quận 1.",
+      "description": "Nhà hàng pizza tại 8/15 Lê Thánh Tôn, Phường Sài Gòn, Quận 1.",
       "address": "8/15 Lê Thánh Tôn, Phường Sài Gòn, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
@@ -6157,10 +6162,15 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 660,
+          "close": 1380
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
-        "an-uong-fast-food"
+        "an-uong-o-au"
       ],
       "links": [
         {
@@ -6174,6 +6184,11 @@
           "sourceType": "OPENSTREETMAP",
           "sourceUrl": "https://www.openstreetmap.org/",
           "licenseInformation": "© OpenStreetMap contributors (ODbL). Địa chỉ và tọa độ trích xuất từ dữ liệu bản đồ mở TP.HCM."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/931/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -17333,7 +17348,7 @@
     {
       "slug": "phong-tap-yoga-quan-1",
       "name": "Phòng Tập Yoga",
-      "description": "Trung tâm thể thao & gym tại Nam Kỳ Khởi Nghĩa, Phường Sài Gòn, Quận 1.",
+      "description": "Phòng tập yoga tại Nam Kỳ Khởi Nghĩa, Phường Sài Gòn, Quận 1.",
       "address": "Nam Kỳ Khởi Nghĩa, Phường Sài Gòn, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
@@ -17346,7 +17361,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -17360,7 +17375,7 @@
     {
       "slug": "phong-tap-yoga-living-quan-1",
       "name": "Phòng Tập Yoga Living",
-      "description": "Trung tâm thể thao & gym tại Võ Văn Tần, Phường Bến Thành, Quận 1.",
+      "description": "Phòng tập yoga tại Võ Văn Tần, Phường Bến Thành, Quận 1.",
       "address": "Võ Văn Tần, Phường Bến Thành, Quận 1",
       "area": "Quận 1",
       "city": "TP. Hồ Chí Minh",
@@ -17373,7 +17388,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -17860,31 +17875,31 @@
       "openingHours": {
         "0": {
           "open": 660,
-          "close": 1410
+          "close": 1380
         },
         "1": {
           "open": 660,
-          "close": 1410
+          "close": 1440
         },
         "2": {
           "open": 660,
-          "close": 1410
+          "close": 1440
         },
         "3": {
           "open": 660,
-          "close": 1410
+          "close": 1440
         },
         "4": {
           "open": 660,
-          "close": 1410
+          "close": 1440
         },
         "5": {
           "open": 660,
-          "close": 1410
+          "close": 1440
         },
         "6": {
           "open": 660,
-          "close": 1410
+          "close": 1440
         }
       },
       "imageUrl": null,
@@ -17894,7 +17909,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://pizza4ps.com/",
+          "url": "https://pizza4ps.com/vn/location/933/",
           "isOfficial": true
         }
       ],
@@ -17903,6 +17918,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://pizza4ps.com/",
           "licenseInformation": "Tổng hợp dữ kiện địa chỉ, giá tham khảo và giờ mở cửa từ nguồn công khai; mô tả ngắn do dự án biên soạn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/933/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -26092,7 +26112,7 @@
     {
       "slug": "phong-tap-spirit-yoga-quan-10",
       "name": "Phòng Tập Spirit Yoga",
-      "description": "Trung tâm thể thao & gym tại 179 Đường Ngô Gia Tự, Phường Vườn Lài, Quận 10.",
+      "description": "Phòng tập yoga tại 179 Đường Ngô Gia Tự, Phường Vườn Lài, Quận 10.",
       "address": "179 Đường Ngô Gia Tự, Phường Vườn Lài, Quận 10",
       "area": "Quận 10",
       "city": "TP. Hồ Chí Minh",
@@ -26105,7 +26125,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -36757,7 +36777,7 @@
     {
       "slug": "trung-tam-tdtt-quan-4-quan-4",
       "name": "Trung tâm TDTT Quận 4",
-      "description": "Trung tâm thể thao & gym tại 120-122 Khánh Hội, Phường Khánh Hội, Quận 4.",
+      "description": "Địa điểm thể thao tại 120-122 Khánh Hội, Phường Khánh Hội, Quận 4.",
       "address": "120-122 Khánh Hội, Phường Khánh Hội, Quận 4",
       "area": "Quận 4",
       "city": "TP. Hồ Chí Minh",
@@ -36770,7 +36790,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -43458,7 +43478,7 @@
     {
       "slug": "jhana-yoga-quan-5",
       "name": "Jhana Yoga",
-      "description": "Trung tâm thể thao & gym tại 813 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5.",
+      "description": "Phòng tập yoga tại 813 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5.",
       "address": "813 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5",
       "area": "Quận 5",
       "city": "TP. Hồ Chí Minh",
@@ -43471,7 +43491,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -46441,7 +46461,7 @@
     {
       "slug": "no-1-muay-club-quan-5",
       "name": "No.1 Muay Club",
-      "description": "Trung tâm thể thao & gym tại 274 Đường Trần Hưng Ðạo, Phường Chợ Lớn, Quận 5.",
+      "description": "Địa điểm thể thao tại 274 Đường Trần Hưng Ðạo, Phường Chợ Lớn, Quận 5.",
       "address": "274 Đường Trần Hưng Ðạo, Phường Chợ Lớn, Quận 5",
       "area": "Quận 5",
       "city": "TP. Hồ Chí Minh",
@@ -46454,7 +46474,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -47437,7 +47457,7 @@
     {
       "slug": "pranava-yoga-quan-5",
       "name": "Pranava Yoga",
-      "description": "Trung tâm thể thao & gym tại 980 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5.",
+      "description": "Phòng tập yoga tại 980 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5.",
       "address": "980 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5",
       "area": "Quận 5",
       "city": "TP. Hồ Chí Minh",
@@ -47450,7 +47470,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -50064,7 +50084,7 @@
     {
       "slug": "trung-tam-the-duc-the-thao-quan-5-quan-5",
       "name": "Trung tâm Thể dục Thể thao Quận 5",
-      "description": "Trung tâm thể thao & gym tại 756 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5.",
+      "description": "Địa điểm thể thao tại 756 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5.",
       "address": "756 Đường Nguyễn Trãi, Phường Chợ Lớn, Quận 5",
       "area": "Quận 5",
       "city": "TP. Hồ Chí Minh",
@@ -50077,7 +50097,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -56463,7 +56483,7 @@
     {
       "slug": "nha-thi-dau-da-nang-phuong-tan-thuan-quan-7",
       "name": "Nhà thi đấu đa năng phường Tân Thuận",
-      "description": "Trung tâm thể thao & gym tại 504-506 Đường Huỳnh Tấn Phát, Phường Tân Thuận, Quận 7.",
+      "description": "Địa điểm thể thao tại 504-506 Đường Huỳnh Tấn Phát, Phường Tân Thuận, Quận 7.",
       "address": "504-506 Đường Huỳnh Tấn Phát, Phường Tân Thuận, Quận 7",
       "area": "Quận 7",
       "city": "TP. Hồ Chí Minh",
@@ -56476,7 +56496,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -64691,7 +64711,7 @@
     {
       "slug": "san-bong-da-cau-trang-quan-binh-tan",
       "name": "Sân bóng đá Cầu Trắng",
-      "description": "Trung tâm thể thao & gym tại 21 Kênh Nước Đen, Phường Bình Hưng Hòa, Quận Bình Tân.",
+      "description": "Sân bóng tại 21 Kênh Nước Đen, Phường Bình Hưng Hòa, Quận Bình Tân.",
       "address": "21 Kênh Nước Đen, Phường Bình Hưng Hòa, Quận Bình Tân",
       "area": "Quận Bình Tân",
       "city": "TP. Hồ Chí Minh",
@@ -64704,7 +64724,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -65804,7 +65824,7 @@
     {
       "slug": "yoga-thuy-vinh-quan-binh-tan",
       "name": "Yoga Thúy Vinh",
-      "description": "Trung tâm thể thao & gym tại 134 Đường số 6, Phường An Lạc, Quận Bình Tân.",
+      "description": "Phòng tập yoga tại 134 Đường số 6, Phường An Lạc, Quận Bình Tân.",
       "address": "134 Đường số 6, Phường An Lạc, Quận Bình Tân",
       "area": "Quận Bình Tân",
       "city": "TP. Hồ Chí Minh",
@@ -65817,7 +65837,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -69907,7 +69927,7 @@
     {
       "slug": "san-banh-so-8-quan-binh-thanh",
       "name": "Sân banh số 8",
-      "description": "Trung tâm thể thao & gym tại 29 Đường số 8, Phường Bình Thạnh, Quận Bình Thạnh.",
+      "description": "Sân bóng tại 29 Đường số 8, Phường Bình Thạnh, Quận Bình Thạnh.",
       "address": "29 Đường số 8, Phường Bình Thạnh, Quận Bình Thạnh",
       "area": "Quận Bình Thạnh",
       "city": "TP. Hồ Chí Minh",
@@ -69920,7 +69940,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -69934,7 +69954,7 @@
     {
       "slug": "san-bong-da-hca-quan-binh-thanh",
       "name": "Sân bóng đá HCA",
-      "description": "Trung tâm thể thao & gym tại Chu Văn An, Phường Bình Thạnh, Quận Bình Thạnh.",
+      "description": "Sân bóng tại Chu Văn An, Phường Bình Thạnh, Quận Bình Thạnh.",
       "address": "Chu Văn An, Phường Bình Thạnh, Quận Bình Thạnh",
       "area": "Quận Bình Thạnh",
       "city": "TP. Hồ Chí Minh",
@@ -69947,7 +69967,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -78631,7 +78651,7 @@
     {
       "slug": "nha-thi-dau-quan-khu-7-quan-phu-nhuan",
       "name": "Nhà thi đấu Quân khu 7",
-      "description": "Trung tâm thể thao & gym tại 202 Hoàng Văn Thụ, Phường Đức Nhuận, Quận Phú Nhuận.",
+      "description": "Địa điểm thể thao tại 202 Hoàng Văn Thụ, Phường Đức Nhuận, Quận Phú Nhuận.",
       "address": "202 Hoàng Văn Thụ, Phường Đức Nhuận, Quận Phú Nhuận",
       "area": "Quận Phú Nhuận",
       "city": "TP. Hồ Chí Minh",
@@ -78644,7 +78664,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -80314,9 +80334,9 @@
       },
       "imageUrl": null,
       "activitySlugs": [
+        "the-thao-khu-the-thao",
         "the-thao-cau-long",
-        "the-thao-boi-loi",
-        "the-thao-tap-gym"
+        "the-thao-boi-loi"
       ],
       "links": [],
       "sources": [
@@ -81343,7 +81363,7 @@
     {
       "slug": "cau-lac-bo-the-thao-2-thang-9-quan-tan-binh",
       "name": "Câu lạc bộ thể thao 2 tháng 9",
-      "description": "Trung tâm thể thao & gym tại 9 Phạm Văn Hai, Phường Tân Sơn Hòa, Quận Tân Bình.",
+      "description": "Địa điểm thể thao tại 9 Phạm Văn Hai, Phường Tân Sơn Hòa, Quận Tân Bình.",
       "address": "9 Phạm Văn Hai, Phường Tân Sơn Hòa, Quận Tân Bình",
       "area": "Quận Tân Bình",
       "city": "TP. Hồ Chí Minh",
@@ -81356,7 +81376,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -86721,7 +86741,7 @@
     {
       "slug": "kim-quyen-yoga-quan-tan-phu",
       "name": "Kim Quyên Yoga",
-      "description": "Trung tâm thể thao & gym tại 53A Đường Tô Hiệu, Phường Phú Thạnh, Quận Tân Phú. Giờ mở cửa tham khảo: Mo-Su 05:30-21:00.",
+      "description": "Phòng tập yoga tại 53A Đường Tô Hiệu, Phường Phú Thạnh, Quận Tân Phú. Giờ mở cửa tham khảo: Mo-Su 05:30-21:00.",
       "address": "53A Đường Tô Hiệu, Phường Phú Thạnh, Quận Tân Phú",
       "area": "Quận Tân Phú",
       "city": "TP. Hồ Chí Minh",
@@ -86763,7 +86783,7 @@
       },
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -87729,7 +87749,7 @@
     {
       "slug": "san-bong-da-mini-tan-thoi-hoa-quan-tan-phu",
       "name": "Sân Bóng Đá Mini Tân Thới Hòa",
-      "description": "Trung tâm thể thao & gym tại 17 Hẻm 17 Lương Minh Nguyệt, Phường Phú Thạnh, Quận Tân Phú.",
+      "description": "Sân bóng tại 17 Hẻm 17 Lương Minh Nguyệt, Phường Phú Thạnh, Quận Tân Phú.",
       "address": "17 Hẻm 17 Lương Minh Nguyệt, Phường Phú Thạnh, Quận Tân Phú",
       "area": "Quận Tân Phú",
       "city": "TP. Hồ Chí Minh",
@@ -87742,7 +87762,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -88003,7 +88023,7 @@
     {
       "slug": "trung-tam-van-hoa-tdtt-quan-tan-phu-quan-tan-phu",
       "name": "Trung tâm Văn hóa - TDTT Quận Tân Phú",
-      "description": "Trung tâm thể thao & gym tại 502 Luỹ Bán Bích, Phường Phú Thọ Hòa, Quận Tân Phú. Giờ mở cửa tham khảo: Mo-Sa 07:00-21:00.",
+      "description": "Địa điểm thể thao tại 502 Luỹ Bán Bích, Phường Phú Thọ Hòa, Quận Tân Phú. Giờ mở cửa tham khảo: Mo-Sa 07:00-21:00.",
       "address": "502 Luỹ Bán Bích, Phường Phú Thọ Hòa, Quận Tân Phú",
       "area": "Quận Tân Phú",
       "city": "TP. Hồ Chí Minh",
@@ -88045,7 +88065,7 @@
       },
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -95474,7 +95494,7 @@
     {
       "slug": "nha-van-hoa-lao-dong-thu-duc-thanh-pho-thu-duc",
       "name": "Nhà văn hóa lao động Thủ Đức",
-      "description": "Trung tâm thể thao & gym tại 245 Đường Nguyễn Duy Trinh, Phường Bình Trưng, Thành phố Thủ Đức.",
+      "description": "Địa điểm thể thao tại 245 Đường Nguyễn Duy Trinh, Phường Bình Trưng, Thành phố Thủ Đức.",
       "address": "245 Đường Nguyễn Duy Trinh, Phường Bình Trưng, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
@@ -95487,7 +95507,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -96192,7 +96212,7 @@
     {
       "slug": "phong-tap-jiva-yoga-suzanne-vian-thanh-pho-thu-duc",
       "name": "Phòng Tập Jiva Yoga Suzanne Vian",
-      "description": "Trung tâm thể thao & gym tại 14 Thảo Điền, Phường An Khánh, Thành phố Thủ Đức.",
+      "description": "Phòng tập yoga tại 14 Thảo Điền, Phường An Khánh, Thành phố Thủ Đức.",
       "address": "14 Thảo Điền, Phường An Khánh, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
@@ -96205,7 +96225,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -96592,7 +96612,7 @@
     {
       "slug": "pizza-4p-s-thanh-pho-thu-duc",
       "name": "Pizza 4P's",
-      "description": "Quán đồ ăn nhanh tại 88 Đường Song Hành, Phường Bình Trưng, Thành phố Thủ Đức.",
+      "description": "Nhà hàng pizza tại 88 Đường Song Hành, Phường Bình Trưng, Thành phố Thủ Đức.",
       "address": "88 Đường Song Hành, Phường Bình Trưng, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
@@ -96602,10 +96622,15 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 600,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
-        "an-uong-fast-food"
+        "an-uong-o-au"
       ],
       "links": [],
       "sources": [
@@ -96613,6 +96638,11 @@
           "sourceType": "OPENSTREETMAP",
           "sourceUrl": "https://www.openstreetmap.org/",
           "licenseInformation": "© OpenStreetMap contributors (ODbL). Địa chỉ và tọa độ trích xuất từ dữ liệu bản đồ mở TP.HCM."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/938/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -97662,7 +97692,7 @@
     {
       "slug": "san-bong-da-song-giong-thanh-pho-thu-duc",
       "name": "Sân bóng đá Sông Giồng",
-      "description": "Trung tâm thể thao & gym tại Thân Văn Nhiếp, Phường Bình Trưng, Thành phố Thủ Đức.",
+      "description": "Sân bóng tại Thân Văn Nhiếp, Phường Bình Trưng, Thành phố Thủ Đức.",
       "address": "Thân Văn Nhiếp, Phường Bình Trưng, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
@@ -97675,7 +97705,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -99016,7 +99046,7 @@
     {
       "slug": "trung-tam-the-duc-the-thao-quan-thu-duc-thanh-pho-thu-duc",
       "name": "Trung tâm Thể dục Thể thao Quận Thủ Đức",
-      "description": "Trung tâm thể thao & gym tại 26 Chương Dương, Phường Thủ Đức, Thành phố Thủ Đức.",
+      "description": "Địa điểm thể thao tại 26 Chương Dương, Phường Thủ Đức, Thành phố Thủ Đức.",
       "address": "26 Chương Dương, Phường Thủ Đức, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
@@ -99029,7 +99059,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -99831,7 +99861,7 @@
     {
       "slug": "yoga-journey-wellness-center-thanh-pho-thu-duc",
       "name": "YOGA JOURNEY Wellness Center",
-      "description": "Trung tâm thể thao & gym tại 86 Nguyễn Thanh Sơn, Phường Cát Lái, Thành phố Thủ Đức.",
+      "description": "Phòng tập yoga tại 86 Nguyễn Thanh Sơn, Phường Cát Lái, Thành phố Thủ Đức.",
       "address": "86 Nguyễn Thanh Sơn, Phường Cát Lái, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
@@ -99844,7 +99874,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "thu-gian-lam-dep-yoga"
       ],
       "links": [],
       "sources": [
@@ -106791,7 +106821,7 @@
     {
       "slug": "san-bong-da-mini-binh-tri-quan-binh-tan",
       "name": "Sân Bóng Đá Mini Bình Trị",
-      "description": "Khu thể thao tại Chiến Lược, Phường Bình Trị Đông, Quận Bình Tân.",
+      "description": "Sân bóng tại Chiến Lược, Phường Bình Trị Đông, Quận Bình Tân.",
       "address": "Chiến Lược, Phường Bình Trị Đông, Quận Bình Tân",
       "area": "Quận Bình Tân",
       "city": "TP. Hồ Chí Minh",
@@ -106804,7 +106834,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -111377,7 +111407,7 @@
     {
       "slug": "san-van-dong-dat-duc-quan-go-vap",
       "name": "Sân vận động Đạt Đức",
-      "description": "Khu thể thao tại Nguyễn Văn Lượng, Phường An Hội Đông, Quận Gò Vấp.",
+      "description": "Địa điểm thể thao tại Nguyễn Văn Lượng, Phường An Hội Đông, Quận Gò Vấp.",
       "address": "Nguyễn Văn Lượng, Phường An Hội Đông, Quận Gò Vấp",
       "area": "Quận Gò Vấp",
       "city": "TP. Hồ Chí Minh",
@@ -111390,7 +111420,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -111404,7 +111434,7 @@
     {
       "slug": "nha-thi-dau-lanh-binh-thang-quan-11",
       "name": "Nhà thi đấu Lãnh Binh Thăng",
-      "description": "Khu thể thao tại 283 Đường Lãnh Binh Thăng, Phường Bình Thới, Quận 11.",
+      "description": "Địa điểm thể thao tại 283 Đường Lãnh Binh Thăng, Phường Bình Thới, Quận 11.",
       "address": "283 Đường Lãnh Binh Thăng, Phường Bình Thới, Quận 11",
       "area": "Quận 11",
       "city": "TP. Hồ Chí Minh",
@@ -111417,7 +111447,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -111431,7 +111461,7 @@
     {
       "slug": "san-van-dong-thong-nhat-quan-10",
       "name": "Sân vận động Thống Nhất",
-      "description": "Khu thể thao tại 138 Đào Duy Từ, Phường Diên Hồng, Quận 10.",
+      "description": "Địa điểm thể thao tại 138 Đào Duy Từ, Phường Diên Hồng, Quận 10.",
       "address": "138 Đào Duy Từ, Phường Diên Hồng, Quận 10",
       "area": "Quận 10",
       "city": "TP. Hồ Chí Minh",
@@ -111444,7 +111474,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -111485,7 +111515,7 @@
     {
       "slug": "san-bong-da-mini-thang-long-quan-binh-tan",
       "name": "Sân bóng đá mini Thăng Long",
-      "description": "Khu thể thao tại Đường số 4, Phường An Lạc, Quận Bình Tân.",
+      "description": "Sân bóng tại Đường số 4, Phường An Lạc, Quận Bình Tân.",
       "address": "Đường số 4, Phường An Lạc, Quận Bình Tân",
       "area": "Quận Bình Tân",
       "city": "TP. Hồ Chí Minh",
@@ -111498,7 +111528,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -111512,7 +111542,7 @@
     {
       "slug": "san-bong-duong-so-4-quan-binh-tan",
       "name": "sân bóng đường số 4",
-      "description": "Khu thể thao tại đường số 4, Phường An Lạc, Quận Bình Tân.",
+      "description": "Sân bóng tại đường số 4, Phường An Lạc, Quận Bình Tân.",
       "address": "đường số 4, Phường An Lạc, Quận Bình Tân",
       "area": "Quận Bình Tân",
       "city": "TP. Hồ Chí Minh",
@@ -111525,7 +111555,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-bong-da"
       ],
       "links": [],
       "sources": [
@@ -111539,7 +111569,7 @@
     {
       "slug": "san-van-dong-quan-khu-7-quan-tan-binh",
       "name": "Sân vận động Quân khu 7",
-      "description": "Khu thể thao tại 202 Hoàng Văn Thụ, Phường Tân Sơn Hòa, Quận Tân Bình.",
+      "description": "Địa điểm thể thao tại 202 Hoàng Văn Thụ, Phường Tân Sơn Hòa, Quận Tân Bình.",
       "address": "202 Hoàng Văn Thụ, Phường Tân Sơn Hòa, Quận Tân Bình",
       "area": "Quận Tân Bình",
       "city": "TP. Hồ Chí Minh",
@@ -111552,7 +111582,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -111705,7 +111735,7 @@
     {
       "slug": "nha-thi-dau-tay-thanh-quan-tan-phu-quan-tan-phu",
       "name": "Nhà thi đấu Tây Thạnh - Quận Tân Phú",
-      "description": "Khu thể thao tại 97 Đường Dương Đức Hiền, Phường Tây Thạnh, Quận Tân Phú.",
+      "description": "Địa điểm thể thao tại 97 Đường Dương Đức Hiền, Phường Tây Thạnh, Quận Tân Phú.",
       "address": "97 Đường Dương Đức Hiền, Phường Tây Thạnh, Quận Tân Phú",
       "area": "Quận Tân Phú",
       "city": "TP. Hồ Chí Minh",
@@ -111718,7 +111748,7 @@
       "openingHours": null,
       "imageUrl": null,
       "activitySlugs": [
-        "the-thao-tap-gym"
+        "the-thao-khu-the-thao"
       ],
       "links": [],
       "sources": [
@@ -114603,7 +114633,7 @@
       "name": "Haidilao Hot Pot Gigamall",
       "description": "Chuỗi lẩu Haidilao nổi tiếng với dịch vụ chăm sóc tận tình, múa mì tại bàn, nước lẩu 4 ngăn và quầy nước chấm tự chọn.",
       "address": "Tầng 6, Gigamall, 240-242 Phạm Văn Đồng, Thành phố Thủ Đức, TP. Hồ Chí Minh",
-      "area": "Quận 5",
+      "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.8278,
       "longitude": 106.7216,
@@ -114805,8 +114835,8 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 660,
+          "close": 1380
         }
       },
       "imageUrl": null,
@@ -114819,6 +114849,11 @@
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/931/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -114826,7 +114861,7 @@
       "slug": "pizza-4p-s-hai-ba-trung",
       "name": "Pizza 4P's Hai Bà Trưng",
       "description": "Nhà hàng pizza kiểu Nhật - Ý nướng củi nổi tiếng với phô mai Burrata tự làm tại chỗ và không gian hẹn hò ấm cúng.",
-      "address": "151B Hai Bà Trưng, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+      "address": "151A–151B Hai Bà Trưng, Quận 3",
       "area": "Quận 3",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.7852,
@@ -114837,20 +114872,55 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 600,
+          "close": 1380
+        },
+        "1": {
+          "open": 660,
+          "close": 1380
+        },
+        "2": {
+          "open": 660,
+          "close": 1380
+        },
+        "3": {
+          "open": 660,
+          "close": 1380
+        },
+        "4": {
+          "open": 660,
+          "close": 1380
+        },
+        "5": {
+          "open": 660,
+          "close": 1380
+        },
+        "6": {
+          "open": 600,
+          "close": 1380
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/935/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/935/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -114901,20 +114971,31 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 600,
+          "close": 1320
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/679/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/679/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -114922,31 +115003,42 @@
       "slug": "pizza-4p-s-tran-ngoc-dien",
       "name": "Pizza 4P's Trần Ngọc Diện",
       "description": "Nhà hàng pizza kiểu Nhật - Ý nướng củi nổi tiếng với phô mai Burrata tự làm tại chỗ và không gian hẹn hò ấm cúng.",
-      "address": "48/1 Xuân Thủy / Trần Ngọc Diện, Thảo Điền, Thành phố Thủ Đức, TP. Hồ Chí Minh",
+      "address": "44 Trần Ngọc Diện, Phường An Khánh, Thành phố Thủ Đức",
       "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
-      "latitude": 10.8037,
-      "longitude": 106.7343,
+      "latitude": null,
+      "longitude": null,
       "priceMin": 250000,
       "priceMax": 500000,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 660,
+          "close": 1380
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/4086/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/4086/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -114965,20 +115057,55 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 570,
+          "close": 1320
+        },
+        "1": {
+          "open": 600,
+          "close": 1320
+        },
+        "2": {
+          "open": 600,
+          "close": 1320
+        },
+        "3": {
+          "open": 600,
+          "close": 1320
+        },
+        "4": {
+          "open": 600,
+          "close": 1320
+        },
+        "5": {
+          "open": 600,
+          "close": 1320
+        },
+        "6": {
+          "open": 570,
+          "close": 1320
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/2638/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/2638/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -114986,8 +115113,8 @@
       "slug": "pizza-4p-s-giga-mall",
       "name": "Pizza 4P's Giga Mall",
       "description": "Nhà hàng pizza kiểu Nhật - Ý nướng củi nổi tiếng với phô mai Burrata tự làm tại chỗ và không gian hẹn hò ấm cúng.",
-      "address": "Tầng 1, Gigamall, 240-242 Phạm Văn Đồng, Thành phố Thủ Đức, TP. Hồ Chí Minh",
-      "area": "Quận 5",
+      "address": "Tầng 4, Gigamall, 240–242 Phạm Văn Đồng, Thành phố Thủ Đức",
+      "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.8278,
       "longitude": 106.7215,
@@ -114997,20 +115124,55 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 540,
+          "close": 1320
+        },
+        "1": {
+          "open": 600,
+          "close": 1320
+        },
+        "2": {
+          "open": 600,
+          "close": 1320
+        },
+        "3": {
+          "open": 600,
+          "close": 1320
+        },
+        "4": {
+          "open": 600,
+          "close": 1320
+        },
+        "5": {
+          "open": 600,
+          "close": 1320
+        },
+        "6": {
+          "open": 540,
+          "close": 1320
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/940/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/940/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115029,20 +115191,31 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 660,
+          "close": 1380
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/939/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/939/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115061,20 +115234,31 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 660,
+          "close": 1380
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/936/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/936/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115082,31 +115266,42 @@
       "slug": "pizza-4p-s-le-dai-hanh",
       "name": "Pizza 4P's Lê Đại Hành",
       "description": "Nhà hàng pizza kiểu Nhật - Ý nướng củi nổi tiếng với phô mai Burrata tự làm tại chỗ và không gian hẹn hò ấm cúng.",
-      "address": "Tầng trệt, The Flemington, 182 Lê Đại Hành, Quận 11, TP. Hồ Chí Minh",
+      "address": "Tầng trệt, The Emporium, 184 Lê Đại Hành, Quận 11",
       "area": "Quận 11",
       "city": "TP. Hồ Chí Minh",
-      "latitude": 10.7647,
-      "longitude": 106.6562,
+      "latitude": null,
+      "longitude": null,
       "priceMin": 250000,
       "priceMax": 500000,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 660,
+          "close": 1320
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/937/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/937/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115114,7 +115309,7 @@
       "slug": "pizza-4p-s-sc-vivocity",
       "name": "Pizza 4P's SC VivoCity",
       "description": "Nhà hàng pizza kiểu Nhật - Ý nướng củi nổi tiếng với phô mai Burrata tự làm tại chỗ và không gian hẹn hò ấm cúng.",
-      "address": "Tầng 1, SC VivoCity, 1058 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh",
+      "address": "Tầng trệt, SC VivoCity, 1058 Nguyễn Văn Linh, Quận 7",
       "area": "Quận 7",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.7295,
@@ -115125,20 +115320,31 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 600,
+          "close": 1320
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/733/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/733/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115146,18 +115352,18 @@
       "slug": "pizza-4p-s-phu-my-hung-2",
       "name": "Pizza 4P's Phú Mỹ Hưng",
       "description": "Nhà hàng pizza kiểu Nhật - Ý nướng củi nổi tiếng với phô mai Burrata tự làm tại chỗ và không gian hẹn hò ấm cúng.",
-      "address": "MD2 Nguyễn Văn Linh, Phú Mỹ Hưng, Quận 7, TP. Hồ Chí Minh",
+      "address": "Tầng 1, Cobi Tower II, 2–4 Đường số 8, Quận 7",
       "area": "Quận 7",
       "city": "TP. Hồ Chí Minh",
-      "latitude": 10.7279,
-      "longitude": 106.7211,
+      "latitude": null,
+      "longitude": null,
       "priceMin": 250000,
       "priceMax": 500000,
       "priceUnit": "PERSON",
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
+          "open": 600,
           "close": 1350
         }
       },
@@ -115165,12 +115371,23 @@
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/932/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/932/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115189,20 +115406,55 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 630,
-          "close": 1350
+          "open": 540,
+          "close": 1320
+        },
+        "1": {
+          "open": 600,
+          "close": 1320
+        },
+        "2": {
+          "open": 600,
+          "close": 1320
+        },
+        "3": {
+          "open": 600,
+          "close": 1320
+        },
+        "4": {
+          "open": 600,
+          "close": 1320
+        },
+        "5": {
+          "open": 600,
+          "close": 1320
+        },
+        "6": {
+          "open": 540,
+          "close": 1320
         }
       },
       "imageUrl": null,
       "activitySlugs": [
         "an-uong-o-au"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://pizza4ps.com/vn/location/941/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "REFERENCE_GUIDE",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Pizza 4P's Official"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://pizza4ps.com/vn/location/941/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -115862,7 +116114,7 @@
       "durationMinutes": 90,
       "openingHours": {
         "0": {
-          "open": 600,
+          "open": 570,
           "close": 1320
         }
       },
@@ -115870,12 +116122,23 @@
       "activitySlugs": [
         "giai-tri-arcade"
       ],
-      "links": [],
+      "links": [
+        {
+          "platform": "WEBSITE",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/estella-place/",
+          "isOfficial": true
+        }
+      ],
       "sources": [
         {
           "sourceType": "MANUAL_IMPORT",
           "sourceUrl": null,
           "licenseInformation": "Nguồn ghi trong dữ liệu nhập · Curated HCMC"
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/estella-place/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -117998,7 +118261,7 @@
       "name": "Kichi-Kichi Vincom Mega Mall Grand Park",
       "description": "Chuỗi buffet lẩu băng chuyền Kichi-Kichi nổi tiếng với hơn 60 món nhúng tươi ngon.",
       "address": "L4-15, Tầng 4, TTTM Vincom Mega Mall Grand Park, 88 đường Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, Thành phố Hồ Chí Minh",
-      "area": "Quận Bình Thạnh",
+      "area": "Thành phố Thủ Đức",
       "city": "TP. Hồ Chí Minh",
       "latitude": 10.84294,
       "longitude": 106.842425,
@@ -120627,7 +120890,12 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 600,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120635,7 +120903,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/crescent-mall/",
           "isOfficial": true
         }
       ],
@@ -120644,6 +120912,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/crescent-mall/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -120660,7 +120933,36 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 540,
+          "close": 1320
+        },
+        "1": {
+          "open": 600,
+          "close": 1320
+        },
+        "2": {
+          "open": 600,
+          "close": 1320
+        },
+        "3": {
+          "open": 600,
+          "close": 1320
+        },
+        "4": {
+          "open": 600,
+          "close": 1320
+        },
+        "5": {
+          "open": 600,
+          "close": 1320
+        },
+        "6": {
+          "open": 540,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120668,7 +120970,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/aeon-mall-tan-phu-f2/",
           "isOfficial": true
         }
       ],
@@ -120677,6 +120979,16 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/aeon-mall-tan-phu-f2/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/aeon-mall-tan-phu-f3/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -120693,7 +121005,12 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 600,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120701,7 +121018,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/sc-vivocity/",
           "isOfficial": true
         }
       ],
@@ -120710,6 +121027,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/sc-vivocity/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -120726,7 +121048,36 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 540,
+          "close": 1320
+        },
+        "1": {
+          "open": 600,
+          "close": 1320
+        },
+        "2": {
+          "open": 600,
+          "close": 1320
+        },
+        "3": {
+          "open": 600,
+          "close": 1320
+        },
+        "4": {
+          "open": 600,
+          "close": 1320
+        },
+        "5": {
+          "open": 600,
+          "close": 1320
+        },
+        "6": {
+          "open": 540,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120734,7 +121085,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/parc-mall/",
           "isOfficial": true
         }
       ],
@@ -120743,6 +121094,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/parc-mall/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -120759,7 +121115,12 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 600,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120767,7 +121128,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/vincom-dong-khoi/",
           "isOfficial": true
         }
       ],
@@ -120776,6 +121137,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/vincom-dong-khoi/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -120792,7 +121158,12 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 600,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120800,7 +121171,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/thiso-mall-sala/",
           "isOfficial": true
         }
       ],
@@ -120809,6 +121180,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/thiso-mall-sala/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },
@@ -120825,7 +121201,36 @@
       "priceMax": null,
       "priceUnit": "PERSON",
       "durationMinutes": 60,
-      "openingHours": null,
+      "openingHours": {
+        "0": {
+          "open": 570,
+          "close": 1320
+        },
+        "1": {
+          "open": 600,
+          "close": 1320
+        },
+        "2": {
+          "open": 600,
+          "close": 1320
+        },
+        "3": {
+          "open": 600,
+          "close": 1320
+        },
+        "4": {
+          "open": 600,
+          "close": 1320
+        },
+        "5": {
+          "open": 600,
+          "close": 1320
+        },
+        "6": {
+          "open": 570,
+          "close": 1320
+        }
+      },
       "imageUrl": null,
       "activitySlugs": [
         "giai-tri-arcade"
@@ -120833,7 +121238,7 @@
       "links": [
         {
           "platform": "WEBSITE",
-          "url": "https://www.timezonegames.com/vi-vn/dia-diem/",
+          "url": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/vincom-grand-park/",
           "isOfficial": true
         }
       ],
@@ -120842,6 +121247,11 @@
           "sourceType": "OFFICIAL_WEBSITE",
           "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/",
           "licenseInformation": "Thông tin tham khảo từ www.timezonegames.com. Thời lượng là gợi ý cho buổi hẹn."
+        },
+        {
+          "sourceType": "OFFICIAL_WEBSITE",
+          "sourceUrl": "https://www.timezonegames.com/vi-vn/dia-diem/tphcm/vincom-grand-park/",
+          "licenseInformation": "Giờ hoạt động theo website chi nhánh. Lịch ngày lễ có thể thay đổi."
         }
       ]
     },

@@ -46,21 +46,26 @@ test('activities and curated collections lead to actual places', () => {
     expect(c.placeSlugs.every((s) => slugs.has(s))).toBe(true);
 });
 
-test('reference ranges are display-only and never override venue prices', () => {
+test('reference ranges filter by ceiling and never override venue prices', () => {
   const sample = places.find(
     (p) => p.referencePrice && !p.referencePrice.suggested,
   )!;
   expect(priceLabel(sample)).toContain('(Giá tham khảo)');
   expect(sample.priceMin).toBeNull();
   expect(sample.priceMax).toBeNull();
-  expect(filterPlaces([sample], { budget: 10000000 })).toEqual([]);
+  expect(
+    filterPlaces([sample], { budget: sample.referencePrice!.max }),
+  ).toEqual([sample]);
+  expect(
+    filterPlaces([sample], { budget: sample.referencePrice!.max - 1 }),
+  ).toEqual([]);
   expect(priceLabel({ ...sample, priceMin: 0, priceMax: 0 })).toBe('Miễn phí');
   expect(priceLabel({ ...sample, priceMin: 10000, priceMax: 20000 })).toMatch(
     /10.000.*20.000.*\(Giá tham khảo\)/,
   );
 });
 
-test('planning budgets cover remaining venues without affecting budget filters', () => {
+test('planning budgets cover remaining venues and participate in budget filters', () => {
   const missing = places.filter(
     (p) => p.priceMin == null && p.priceMax == null,
   );
@@ -74,7 +79,9 @@ test('planning budgets cover remaining venues without affecting budget filters',
   ).toBe(true);
   const suggested = missing.filter((p) => p.referencePrice?.suggested);
   expect(suggested.length).toBeGreaterThan(0);
-  expect(filterPlaces(suggested, { budget: 10000000 })).toEqual([]);
+  expect(filterPlaces(suggested, { budget: 10000000 })).toHaveLength(
+    suggested.length,
+  );
   const hotel = suggested.find(
     (p) => p.priceUnit === 'NIGHT' && p.activitySlugs[0].startsWith('an-uong-'),
   )!;

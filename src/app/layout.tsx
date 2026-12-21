@@ -1,3 +1,4 @@
+import { siteUrl } from '@/lib/site';
 import type { Metadata } from 'next';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
@@ -17,9 +18,7 @@ import '@fontsource/be-vietnam-pro/latin-800.css';
 import '@fontsource/be-vietnam-pro/vietnamese-800.css';
 import './globals.css';
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
-  ),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Hẹn Đâu Đây? — Hôm nay đi đâu?',
     template: '%s | Hẹn Đâu Đây?',

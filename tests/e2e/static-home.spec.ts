@@ -6,7 +6,9 @@ test('static home and place catalog load without a database', async ({
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
-  await expect(page.locator('h1')).toContainText('Không biết đi đâu?');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(
+    'Không biết đi đâu?',
+  );
   await expect(page.locator('.place-card').first()).toBeVisible();
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
@@ -18,8 +20,10 @@ test('home suggestions honor filters and can be dismissed with Escape', async ({
   page,
 }) => {
   await page.goto('/');
-  const input = page.locator('.quick-filter input[name=q]');
-  await page.locator('.quick-filter select[name=area]').selectOption('Quận 3');
+  const input = page.locator('.quick-filter:visible input[name=q]');
+  await page
+    .locator('.quick-filter:visible select[name=area]')
+    .selectOption('Quận 3');
   await input.fill('cafe');
   const rows = page.locator('.quick-filter-suggestion');
   await expect(rows.first()).toBeVisible();

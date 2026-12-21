@@ -215,8 +215,9 @@ function Explore() {
 
       {filters.budget !== undefined && (
         <p className="budget-note">
-          Lọc theo mức giá cao nhất ước tính cho mỗi người. Các nơi chưa rõ giá
-          được ẩn.
+          {filters.budget === 0
+            ? 'Chỉ hiển thị địa điểm có giá 0đ được ghi nhận.'
+            : 'Lọc theo mức cao nhất của khoảng giá tham khảo. Với nơi chỉ có giá khởi điểm hoặc chưa rõ giá, hãy hỏi trước khi đi.'}
         </p>
       )}
       <div className="explore-meta-row">

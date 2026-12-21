@@ -177,6 +177,19 @@
           <option value="NIGHT">Mỗi đêm</option>
         </select></label
       >
+      <label>Giờ mở cửa
+        <select name="hoursMode">
+          <option value="keep">Giữ lịch hiện tại</option>
+          <option value="daily">Cùng khung giờ mỗi ngày</option>
+          <option value="always">Mở cửa 24 giờ</option>
+          <option value="clear">Chưa cập nhật</option>
+        </select>
+      </label>
+      <div id="dailyHours" hidden>
+        <label>Mở cửa<input name="opens" type="time"></label>
+        <label>Đóng cửa<input name="closes" type="time"></label>
+        <small>Giờ đóng sớm hơn giờ mở được tính là qua đêm.</small>
+      </div>
       <label
         >Hoạt động<select name="activities" multiple required size="5"></select
       ></label>
@@ -231,6 +244,8 @@
         priceUnit,
         activitySlugs,
         imageUrl,
+        ...(p.openingHours === null || (p.openingHours && Object.keys(p.openingHours).length === 1 && p.openingHours[0])
+          ? { openingHours: p.openingHours } : {}),
         price: p.priceMax ?? p.priceMin,
         website:
           p.links.find((l) => l.isOfficial && l.url.startsWith('https://'))
@@ -293,6 +308,13 @@
             ? ''
             : 'Không tìm thấy địa điểm.');
     }
+    function displayHoursMode() {
+      const daily = fields.hoursMode.value === 'daily';
+      el('dailyHours').hidden = !daily;
+      fields.opens.required = fields.closes.required = daily;
+    }
+    fields.hoursMode.onchange = displayHoursMode;
+    const clockTime = minutes => String(Math.floor(minutes / 60) % 24).padStart(2,'0') + ':' + String(minutes % 60).padStart(2,'0');
     function openEditor(p) {
       current = p;
       form.reset();
@@ -317,6 +339,15 @@
         for (const o of fields.activities.options)
           o.selected = p.activitySlugs.includes(o.value);
       }
+      const slots = p?.openingHours;
+      const daily = slots && Object.keys(slots).length === 1 && slots[0];
+      fields.hoursMode.value = slots || p?.description.includes('Giờ mở cửa tham khảo: ') ? 'keep' : 'clear';
+      if (daily) {
+        fields.opens.value = clockTime(daily.open);
+        fields.closes.value = clockTime(daily.close);
+        fields.hoursMode.options[0].textContent = 'Giữ lịch · ' + (daily.close - daily.open === 1440 ? '24 giờ' : fields.opens.value + ' – ' + fields.closes.value);
+      } else fields.hoursMode.options[0].textContent = 'Giữ lịch hiện tại';
+      displayHoursMode();
       el('modal').showModal();
     }
     function changed() {
@@ -346,6 +377,15 @@
           if(username||password||(!['lh3.googleusercontent.com','commons.wikimedia.org','upload.wikimedia.org'].includes(hostname)&&!hostname.endsWith('.fbcdn.net')))return alert('Nguồn ảnh chưa được hỗ trợ. Để trống để dùng hình minh họa.');
         } catch {return alert('Link ảnh không hợp lệ');}
       }
+      const mode = fields.hoursMode.value;
+      let hours = null;
+      if (mode === 'daily') {
+        const open = fields.opens.valueAsNumber / 60000;
+        let close = fields.closes.valueAsNumber / 60000;
+        if (open === close) return alert('Nếu mở cả ngày, hãy chọn Mở cửa 24 giờ.');
+        if (close < open) close += 1440;
+        hours = {0: {open,close}};
+      } else if (mode === 'always') hours = {0:{open:0,close:1440}};
       const p = current || {
         slug,
         city: catalog.city,
@@ -360,6 +400,10 @@
       };
       for (const k of ['name', 'address', 'area', 'description', 'priceUnit'])
         p[k] = d.get(k).trim();
+      if (mode !== 'keep') {
+        p.openingHours = hours;
+        p.description = p.description.split('Giờ mở cửa tham khảo: ')[0].trim();
+      }
       if (String(p.priceMax ?? p.priceMin ?? '') !== d.get('price'))
         p.priceMax = p.priceMin =
           d.get('price') === '' ? null : Number(d.get('price'));

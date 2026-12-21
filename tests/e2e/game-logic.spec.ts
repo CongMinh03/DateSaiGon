@@ -1,3 +1,4 @@
+import { packCard } from '../../src/lib/catalog-wire';
 import { expect, test, type Page } from '@playwright/test';
 
 const local = 'an-uong-an-local';
@@ -20,7 +21,9 @@ async function setup(page: Page, mode: string, groups: string[][]) {
     openingHours: null,
     activitySlugs,
   }));
-  await page.route('**/catalog.json', (route) => route.fulfill({ json }));
+  await page.route('**/catalog-lite.json', (route) =>
+    route.fulfill({ json: json.map(packCard) }),
+  );
   await page.goto('/random?mode=' + mode);
 }
 

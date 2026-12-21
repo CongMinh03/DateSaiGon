@@ -24,6 +24,12 @@ import { QuickFilter } from '@/components/quick-filter';
 import { PlaceCard } from '@/components/place-card';
 import { homeData } from '@/lib/static-data';
 
+export const metadata = {
+  alternates: { canonical: '/' },
+  description:
+    'Tìm quán ăn, cà phê và hoạt động hẹn hò ở TP.HCM theo khu vực và ngân sách. Thử bốc địa điểm hoặc cùng nhau vuốt chọn một kèo.',
+};
+
 const icons: Record<string, typeof Coffee> = {
   cafe: Coffee,
   'ca-phe-tra-sua': Coffee,
@@ -58,8 +64,8 @@ export default async function Home() {
             </svg>
           </h1>
           <p>
-            Ăn gì, uống gì, chơi gì? Chọn khu vực, đặt ngân sách,
-            rồi bốc một chỗ để đi cùng người thương hoặc hội bạn.
+            Ăn gì, uống gì, chơi gì? Chọn khu vực, đặt ngân sách, rồi bốc một
+            chỗ để đi cùng người thương hoặc hội bạn.
           </p>
           <div className="hero-buttons">
             <Link href="/random" className="button button-primary">
@@ -92,7 +98,14 @@ export default async function Home() {
       <div className="page-shell">
         <QuickFilter areas={data.areas} />
         <section className="section">
-          <div className="section-heading"><div><h2>Chọn chỗ cũng vui mà!</h2><p>Đi một mình, đi hai người hay kéo cả hội — chọn kiểu bạn thích.</p></div></div>
+          <div className="section-heading">
+            <div>
+              <h2>Chọn chỗ cũng vui mà!</h2>
+              <p>
+                Đi một mình, đi hai người hay kéo cả hội — chọn kiểu bạn thích.
+              </p>
+            </div>
+          </div>
           <div className="discovery-games">
             {[
               [

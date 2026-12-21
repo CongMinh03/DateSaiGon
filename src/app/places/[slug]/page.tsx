@@ -1,9 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  ArrowLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { places, bySlug } from '@/lib/static-data';
 import { PlaceDetails } from '@/components/place-details';
 import { Suspense } from 'react';
@@ -17,7 +14,30 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  return { title: bySlug.get((await params).slug)?.name };
+  const p = bySlug.get((await params).slug);
+  if (!p) notFound();
+  const title = p.name + ' – ' + p.area;
+  const description = [
+    p.name,
+    p.activities.map((a) => a.activity.name).join(', '),
+    p.address,
+  ]
+    .join(' · ')
+    .slice(0, 160);
+  const url = '/places/' + p.slug;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      locale: 'vi_VN',
+      type: 'website',
+      siteName: 'Hẹn Đâu Đây?',
+    },
+  };
 }
 export default async function Page({
   params,
@@ -39,8 +59,16 @@ export default async function Page({
   return (
     <div className="page-shell content-page" style={{ paddingTop: 28 }}>
       <nav className="detail-breadcrumb" aria-label="Điều hướng">
-        <Suspense fallback={<Link href="/explore" className="breadcrumb-back">Khám phá</Link>}>
-          <ExploreBack><ArrowLeft size={15} /> Khám phá</ExploreBack>
+        <Suspense
+          fallback={
+            <Link href="/explore" className="breadcrumb-back">
+              Khám phá
+            </Link>
+          }
+        >
+          <ExploreBack>
+            <ArrowLeft size={15} /> Khám phá
+          </ExploreBack>
         </Suspense>
         <ChevronRight size={14} className="breadcrumb-sep" />
         <Link href={'/explore?area=' + encodeURIComponent(p.area)}>
@@ -92,7 +120,8 @@ export default async function Page({
         </p>
         {p.sources.map((s, index) => (
           <p key={index}>
-            {s.sourceType === 'ILLUSTRATIVE' || !s.sourceUrl?.startsWith('https://') ? (
+            {s.sourceType === 'ILLUSTRATIVE' ||
+            !s.sourceUrl?.startsWith('https://') ? (
               s.licenseInformation
             ) : (
               <>

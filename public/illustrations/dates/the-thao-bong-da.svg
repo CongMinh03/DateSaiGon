@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" stroke="#51243e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<title>Bóng đá</title>
+<rect width="800" height="500" fill="#ffe0df" stroke="none"/>
+<circle cx="668" cy="107" r="61" fill="#ffda84" stroke="none"/>
+<path fill="#b4e5cc" stroke="none" d="M0 252Q150 170 400 258T800 220V500H0Z"/>
+<ellipse cx="400" cy="391" rx="280" ry="30" fill="#81c7af" stroke="none"/>
+<path fill="#fff6ee" d="M122 352V155H455V352Z"/><path stroke="#f6b4ba" stroke-width="4" d="M150 155V350M200 155V350M250 155V350M300 155V350M350 155V350M400 155V350M122 205H455M122 255H455M122 305H455"/>
+<g transform="translate(477 253) rotate(12)">
+<circle r="156" fill="#fffbef"/><path d="M-41 -27L0 -60L53 -22L34 34L-29 34Z M-54 -145L-22 -105H25L53 -145Q0 -165 -54 -145 M-155 -5L-118 -53L-88 -16L-107 32L-150 41Z M155 -5L118 -53L88 -16L107 32L150 41Z M-98 121L-86 84L-39 89L-17 151Z M98 121L86 84L39 89L17 151Z" fill="#62344b"/><path d="M0 -60V-105M-41 -27L-88 -16M53 -22L88 -16M34 34L39 89M-29 34L-39 89" fill="none"/></g>
+<path fill="#fff6bc" stroke-width="5" d="M115 58l9 26 22 8-22 8-9 27-9-27-22-8 22-8ZM709 264l10 27 23 9-23 9-10 27-10-27-23-9 23-9Z"/>
+</svg>

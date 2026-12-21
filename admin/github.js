@@ -25,6 +25,21 @@ const fields = z
     address: text(300),
     area: text(100),
     description: text(5000),
+    openingHours: z
+      .object({
+        0: z
+          .object({
+            open: z.number().int().min(0).max(1439),
+            close: z.number().int().min(1).max(2879),
+          })
+          .strict()
+          .refine(
+            (slot) => slot.close > slot.open && slot.close - slot.open <= 1440,
+          ),
+      })
+      .strict()
+      .nullable()
+      .optional(),
     priceUnit: z.enum(['PERSON', 'COUPLE', 'HOUR', 'NIGHT', 'VISIT']),
     price: z.number().int().min(0).max(100000000).nullable(),
     activitySlugs: z.array(slug).min(1).max(100),

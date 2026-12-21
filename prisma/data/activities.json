@@ -672,6 +672,18 @@
         "name": "Trượt patin",
         "indoor": true,
         "description": "Gợi ý trượt patin cho một buổi hẹn đáng nhớ."
+      },
+      {
+        "slug": "the-thao-bong-da",
+        "name": "Bóng đá",
+        "indoor": false,
+        "description": "Cùng bạn bè ra sân đá bóng."
+      },
+      {
+        "slug": "the-thao-khu-the-thao",
+        "name": "Khu thể thao",
+        "indoor": null,
+        "description": "Khám phá sân vận động, nhà thi đấu và trung tâm thể thao."
       }
     ]
   },

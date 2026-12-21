@@ -1,9 +1,16 @@
-import { personCost, weightedPick } from '@/features/engine';
+import { fitsBudget, priceCeiling } from './place-budget';
+import { weightedPick } from '@/features/engine';
 import { activities, type PlaceView } from './static-catalog';
 
 // Same venues imported under different slugs. Group only inside each activity,
 // after filtering, so an excluded listing cannot hide a valid alternative.
 const aliases = new Map([
+  ['cua-hang-pizza-4p-s-quan-1', 'pizza-4p-s-le-thanh-ton'],
+  ['cua-hang-pizza-4p-s-thanh-pho-thu-duc', 'pizza-4ps-xuan-thuy-thao-dien'],
+  [
+    'bao-tang-my-thuat-thanh-pho-ho-chi-minh-quan-1',
+    'bao-tang-my-thuat-tphcm-q1',
+  ],
   ['toa-nha-saigon-centre-quan-1', 'saigon-centre-takashimaya-q1'],
   ['cho-dem-ho-thi-ky', 'cho-dem-ho-thi-ky-q10'],
   [
@@ -17,20 +24,6 @@ export function venueKey(place: PlaceView) {
   return aliases.get(place.slug) ?? place.slug;
 }
 
-function supportsActivity(place: PlaceView, id: string) {
-  if (id !== 'the-thao-tap-gym') return true;
-  if (/^(sân bóng|sân banh|sân vận động|nhà thi đấu)\b/iu.test(place.name))
-    return false;
-  return !/yoga/i.test(place.name) || /gym|fitness/i.test(place.name);
-}
-
-// Keep estimates separate from the catalog's venue-supplied prices.
-export function gamePriceCeiling(p: PlaceView) {
-  return (
-    p.priceMax ?? (p.priceMin == null ? (p.referencePrice?.max ?? null) : null)
-  );
-}
-
 export function gameOptions(
   places: PlaceView[],
   category: string,
@@ -40,7 +33,6 @@ export function gameOptions(
   const groups = new Map<string, Map<string, PlaceView>>();
   for (const place of places) {
     for (const id of place.activitySlugs) {
-      if (!supportsActivity(place, id)) continue;
       const group = groups.get(id) ?? new Map<string, PlaceView>();
       const key = venueKey(place);
       const existing = group.get(key);
@@ -58,29 +50,14 @@ export function gameOptions(
     if (!group || (category && category !== activity.category.slug)) return [];
     // Apply the budget after grouping so a duplicate without a price cannot
     // bring a known over-budget venue back into the suggestions.
-    const venues = [...group.values()].filter((place) => {
-      if (budget === undefined) return true;
-      if (budget === 0) return place.priceMax === 0;
-      const cost = personCost(
-        gamePriceCeiling(place),
-        place.priceUnit,
-        place.durationMinutes,
-      );
-      if (cost !== null) return cost <= budget;
-      const minimum = personCost(
-        place.priceMin ?? null,
-        place.priceUnit,
-        place.durationMinutes,
-      );
-      return (
-        budget > 0 && includeUnknown && (minimum === null || minimum <= budget)
-      );
-    });
+    const venues = [...group.values()].filter((p) =>
+      fitsBudget(p, budget, includeUnknown),
+    );
     if (!venues.length) return [];
     const uncertain =
       budget === undefined
         ? 0
-        : venues.filter((p) => gamePriceCeiling(p) === null).length;
+        : venues.filter((p) => priceCeiling(p) === null).length;
     return [{ ...activity, placeCount: venues.length, uncertain, venues }];
   });
 }
